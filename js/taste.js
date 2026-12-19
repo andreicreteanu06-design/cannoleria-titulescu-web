@@ -1,5 +1,6 @@
 import { getMenu, getJson, dishIndex, esc, price } from './data.js';
 import { waUrl } from './config.js';
+import { t } from './i18n.js';
 
 // Three answers pick three dishes from the printed menu, then become a WhatsApp table request.
 const WHEN = { pranz: 'la prânz', seara: 'seara', cafea: 'pentru o cafea' };
@@ -22,10 +23,10 @@ export async function initTaste() {
     const picks = names.map((n) => dishes.get(n)).filter(Boolean);
     first = picks[0];
     list.innerHTML = picks.map((d, i) => `<li class="pick" data-pick style="--i:${i}">
-      <p class="pick-line"><span class="pick-name">${esc(d.name)}</span><span class="pick-price">${esc(price(d.price))}</span></p>
+      <p class="pick-line"><span class="pick-name">${esc(d.label)}</span><span class="pick-price">${esc(price(d.price))}</span></p>
       ${d.desc || d.size ? `<p class="pick-desc">${esc([d.desc, d.size].filter(Boolean).join(', '))}</p>` : ''}
     </li>`).join('');
-    book.href = waUrl(`Bună ziua, aș vrea o masă ${WHEN[f.get('moment')]} pentru ${PARTY[f.get('party')]}. M-ar tenta: ${picks.map((d) => d.name).join(', ')}.`);
+    book.href = waUrl(t('Bună ziua, aș vrea o masă {when} pentru {party}. M-ar tenta: {dishes}.', { when: t(WHEN[f.get('moment')]), party: t(PARTY[f.get('party')]), dishes: picks.map((d) => d.label).join(', ') }));
   }
   form.addEventListener('change', render);
   toMenu.addEventListener('click', () => {

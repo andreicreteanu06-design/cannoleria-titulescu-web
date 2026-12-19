@@ -51,6 +51,11 @@
   letter-spacing: 0.01em;
 }
 @media (min-width: 64rem) { .wordmark-logo { height: 3rem; } }
+@media (max-width: 24rem) { /* narrow phones: less air round the divider, so Titulescu stays on the sign */
+  .wordmark { gap: 0.55rem; }
+  .wordmark-logo { height: 2.5rem; }
+  .wordmark-place { padding-left: 0.55rem; font-size: 1.125rem; }
+}
 @media (max-width: 22rem) { .wordmark-place { display: none; } }
 .site-menu .wordmark-place { display: none; } /* the panel is narrow: the mark alone, clear of the close button */
 
@@ -116,6 +121,11 @@
   .nav, .nav-cta { display: none; }
   .menu-toggle { display: block; order: -1; margin-left: -0.6875rem; } /* the menu sits left of the sign */
   .header-row { gap: var(--space-s); }
+  .lang { margin-left: auto; }
+  /* the phone row is tight: the flag alone names the language (the button keeps its full aria-label) */
+  .lang-btn { min-width: 2.75rem; justify-content: center; }
+  .lang-btn [data-lang-current], .lang-caret { display: none; }
+  .menu-toggle, .wordmark { flex-shrink: 0; }
   :root { --header-h: 4rem; }
 }
 
@@ -243,3 +253,60 @@
 @starting-style { .action-bar { translate: 0 100%; } }
 .action-bar .btn { min-height: 2.875rem; }
 @media (min-width: 64rem) { .action-bar { display: none !important; } }
+
+/* Language: a quiet corner control. The flag and code say where you are; the list names each language in itself. */
+.lang { position: relative; flex-shrink: 0; }
+.lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  margin-right: -0.5rem;
+  padding: 0 0.5rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  opacity: 0.85;
+  cursor: pointer;
+  transition: opacity var(--dur-ui) var(--ease-out), scale var(--dur-press) var(--ease-out);
+}
+.lang-btn:active { scale: 0.96; }
+.lang-btn[aria-expanded='true'] { opacity: 1; }
+@media (hover: hover) and (pointer: fine) { .lang-btn:hover { opacity: 1; } }
+.lang-flag { display: contents; }
+.flag { display: block; flex-shrink: 0; width: 1.125rem; height: 0.75rem; border-radius: 2px; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.18); }
+.lang-caret { width: 0.75rem; height: 0.75rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: rotate var(--dur-ui) var(--ease-out); }
+.lang-btn[aria-expanded='true'] .lang-caret { rotate: 180deg; }
+.lang-list {
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  right: -0.5rem;
+  min-width: 10.5rem;
+  padding: 0.375rem;
+  border-radius: 0.625rem;
+  background: var(--espresso);
+  box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 0.35), 0 0 0 1px rgb(244 235 221 / 0.1);
+  transform-origin: top right;
+  animation: lang-in 180ms var(--ease-out);
+}
+@keyframes lang-in { from { opacity: 0; scale: 0.96; } }
+.lang-list a {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border-radius: 0.375rem;
+  color: var(--cream);
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+.lang-list a:focus-visible, .lang-list a[aria-current='true'] { background: rgb(244 235 221 / 0.08); }
+@media (hover: hover) and (pointer: fine) { .lang-list a:hover { background: rgb(244 235 221 / 0.08); } }
+.lang-list a[aria-current='true'] { color: var(--terracotta); }
+@media (prefers-reduced-motion: reduce) { .lang-list { animation: none; } }

@@ -1,12 +1,13 @@
 import { assetUrl } from './config.js';
 import { getMenu, getJson, dishIndex, esc } from './data.js';
+import { t, AND } from './i18n.js';
 
 const TURN_MS = 3000; // one dish every three seconds
 
-// "a, b, c și d" -> rows; only the last "și" splits, so "carne de vită și porc" stays one row.
+// "a, b, c și d" -> rows; only the last "și" (or "and", "e") splits, so "carne de vită și porc" stays one row.
 function rows(desc) {
   const parts = desc.split(', ');
-  const last = parts.pop().split(' și ');
+  const last = parts.pop().split(AND);
   return [...parts, ...last];
 }
 
@@ -23,12 +24,12 @@ export async function initFavorites() {
   ring.innerHTML = list.map((d, i) => {
     const item = dishes.get(d.name);
     const img = (w) => assetUrl(`assets/img/preferate/${d.img}-${w}.webp`);
-    return `<li class="fav" data-fav role="group" aria-roledescription="preparat" aria-label="${i + 1} din ${n}" style="--g: var(--green-${(i % 5) + 1})">
-      <div class="fav-shot"><img src="${img(900)}" srcset="${img(480)} 480w, ${img(900)} 900w" sizes="(min-width: 64rem) 22rem, 64vw" alt="${esc(`${d.kind} ${d.name}`)}" loading="lazy" decoding="async"></div>
+    return `<li class="fav" data-fav role="group" aria-roledescription="${esc(t('preparat'))}" aria-label="${esc(t('{i} din {n}', { i: i + 1, n }))}" style="--g: var(--green-${(i % 5) + 1})">
+      <div class="fav-shot"><img src="${img(900)}" srcset="${img(480)} 480w, ${img(900)} 900w" sizes="(min-width: 64rem) 22rem, 64vw" alt="${esc(`${t(d.kind)} ${item.label}`)}" loading="lazy" decoding="async"></div>
       <div class="fav-table">
-        <div class="fav-col" data-fav-column><span>${esc(d.kind)}</span></div>
+        <div class="fav-col" data-fav-column><span>${esc(t(d.kind))}</span></div>
         <div class="fav-body">
-          <h3 class="fav-name" data-fav-name>${esc(d.name)}</h3>
+          <h3 class="fav-name" data-fav-name>${esc(item.label)}</h3>
           <ul class="fav-ing" role="list" data-fav-ingredients>${rows(item.desc).map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
         </div>
       </div>
@@ -54,13 +55,13 @@ export async function initFavorites() {
     });
     band.style.setProperty('--turn', `${turns * (360 / n)}deg`);
     stage.classList.remove('is-turning'); void stage.offsetWidth; stage.classList.add('is-turning');
-    if (announce) live.textContent = `${list[at].name}, ${at + 1} din ${n}`;
+    if (announce) live.textContent = `${dishes.get(list[at].name).label}, ${t('{i} din {n}', { i: at + 1, n })}`;
   }
   const go = (step, announce = true) => { at = (at + step + n) % n; turns += step; place(announce); };
 
   function setPaused(p) {
     paused = p;
-    play.setAttribute('aria-label', p ? 'Pornește rotirea' : 'Oprește rotirea');
+    play.setAttribute('aria-label', t(p ? 'Pornește rotirea' : 'Oprește rotirea'));
     root.classList.toggle('is-paused', p);
     schedule();
   }

@@ -12,6 +12,32 @@
   <meta property="og:description" content="Un piccolo angolo d'Italia, nel cuore di Bucarest. Șos. Nicolae Titulescu 92, Sectorul 1.">
   <meta property="og:image" content="assets/img/hero-poster-end.webp">
   <meta property="og:locale" content="ro_RO">
+  <!-- What Google reads: only facts printed on this page. No ratings or reviews here; those live on Google itself. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Cannoleria Titulescu",
+    "description": "Pinsa romana, antipasti și dolci în Sectorul 1. Prânz în timpul săptămânii, cină liniștită seara.",
+    "image": "assets/img/hero-poster-end.webp",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Șos. Nicolae Titulescu 92",
+      "addressLocality": "București",
+      "addressRegion": "Sector 1",
+      "addressCountry": "RO"
+    },
+    "telephone": "+40773957224",
+    "email": "titulescu@cannoleria.ro",
+    "servesCuisine": ["Italian", "Pinsa romana"],
+    "hasMenu": "#meniu",
+    "acceptsReservations": true,
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "10:30", "closes": "22:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday", "Sunday"], "opens": "12:30", "closes": "22:00" }
+    ]
+  }
+  </script>
   <link rel="icon" type="image/png" href="assets/img/logo-cannoleria.png">
   <link rel="preload" as="image" href="assets/img/hero-poster-start.webp" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/bodoni-moda-latin-normal.woff2" crossorigin>
@@ -51,6 +77,17 @@
         <span class="menu-toggle-bar" aria-hidden="true"></span>
         <span class="menu-toggle-bar" aria-hidden="true"></span>
       </button>
+      <div class="lang" data-lang>
+        <button class="lang-btn" type="button" aria-expanded="false" aria-controls="lang-list" aria-label="Limba: Română" data-lang-btn>
+          <span class="lang-flag" data-lang-flag><svg class="flag" viewBox="0 0 3 2" aria-hidden="true"><path fill="#002B7F" d="M0 0h1v2H0z"/><path fill="#FCD116" d="M1 0h1v2H1z"/><path fill="#CE1126" d="M2 0h1v2H2z"/></svg></span><span data-lang-current>RO</span>
+          <svg class="lang-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <ul class="lang-list" id="lang-list" role="list" data-lang-list hidden>
+          <li><a href="?lang=ro" hreflang="ro" lang="ro"><svg class="flag" viewBox="0 0 3 2" aria-hidden="true"><path fill="#002B7F" d="M0 0h1v2H0z"/><path fill="#FCD116" d="M1 0h1v2H1z"/><path fill="#CE1126" d="M2 0h1v2H2z"/></svg>Română</a></li>
+          <li><a href="?lang=en" hreflang="en" lang="en"><svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><path fill="#012169" d="M0 0h60v30H0z"/><path d="M0 0l60 30M60 0L0 30" stroke="#FFFFFF" stroke-width="6"/><path d="M0 0l60 30M60 0L0 30" stroke="#C8102E" stroke-width="2"/><path d="M30 0v30M0 15h60" stroke="#FFFFFF" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg>English</a></li>
+          <li><a href="?lang=it" hreflang="it" lang="it"><svg class="flag" viewBox="0 0 3 2" aria-hidden="true"><path fill="#009246" d="M0 0h1v2H0z"/><path fill="#FFFFFF" d="M1 0h1v2H1z"/><path fill="#CE2B37" d="M2 0h1v2H2z"/></svg>Italiano</a></li>
+        </ul>
+      </div>
     </div>
   </header>
 
@@ -132,10 +169,10 @@
         </div>
 
         <ol class="hero-steps" role="list" aria-hidden="true">
-          <li class="step"><span class="step-bar"><span class="step-fill"></span></span><span class="step-num">01</span><span class="step-name">La preparazione</span></li>
-          <li class="step"><span class="step-bar"><span class="step-fill"></span></span><span class="step-num">02</span><span class="step-name">Gli ingredienti</span></li>
-          <li class="step"><span class="step-bar"><span class="step-fill"></span></span><span class="step-num">03</span><span class="step-name">La tradizione</span></li>
-          <li class="step"><span class="step-bar"><span class="step-fill"></span></span><span class="step-num">04</span><span class="step-name">Il risultato</span></li>
+          <li class="step" lang="it"><span class="step-bar"><span class="step-fill"></span></span><span class="step-num">01</span><span class="step-name">La preparazione</span></li>
+          <li class="step" lang="it"><span class="step-bar"><span class="step-fill"></span></span><span class="step-num">02</span><span class="step-name">Gli ingredienti</span></li>
+          <li class="step" lang="it"><span class="step-bar"><span class="step-fill"></span></span><span class="step-num">03</span><span class="step-name">La tradizione</span></li>
+          <li class="step" lang="it"><span class="step-bar"><span class="step-fill"></span></span><span class="step-num">04</span><span class="step-name">Il risultato</span></li>
         </ol>
       </div>
     </section>

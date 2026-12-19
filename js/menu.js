@@ -1,4 +1,5 @@
-import { WHATSAPP_URL, assetUrl } from './config.js';
+import { whatsappUrl, assetUrl } from './config.js';
+import { t } from './i18n.js';
 import { getMenu } from './data.js';
 
 // The menu as a book: a cover, a contents page, the printed menu paginated to the paper size, a back cover.
@@ -12,7 +13,7 @@ const STILL = '(prefers-reduced-motion: reduce)';
 
 const leader = '<span class="dish-leader" aria-hidden="true"></span>';
 const dish = (i) => `<div class="dish">
-  <p class="dish-line"><span class="dish-name">${esc(i.name)}</span>${leader}<span class="dish-price">${esc(i.price)} lei</span></p>
+  <p class="dish-line"><span class="dish-name">${esc(i.label)}</span>${leader}<span class="dish-price">${esc(i.price)} lei</span></p>
   ${i.desc || i.size ? `<p class="dish-desc">${esc([i.desc, i.size].filter(Boolean).join(', '))}</p>` : ''}
 </div>`;
 
@@ -29,7 +30,7 @@ function blocks(menu) {
     }
   }
   const a = menu.allergens;
-  out.push({ start: 'alergeni', keep: true, html: '<h3 class="chapter-title">Alergeni</h3>' });
+  out.push({ start: 'alergeni', keep: true, html: `<h3 class="chapter-title">${esc(t('Alergeni'))}</h3>` });
   out.push({ keep: true, html: `<p class="allergen-intro">${esc(a.intro)}</p>` });
   a.groups.forEach((g, n) => out.push({ html: `<p class="allergen"><span class="allergen-n">${n + 1}</span>${esc(g)}</p>` }));
   out.push({ html: `<p class="allergen-notice">${esc(a.notice)}</p>` });
@@ -60,9 +61,9 @@ function paginate(probe, list) {
 const coverHtml = () => `<div class="cover-label"><img src="${assetUrl('assets/img/logo-cannoleria.png')}" width="236" height="116" alt="Cannoleria, La tradizione continua"></div>
   <p class="cover-place">Titulescu</p>
   <p class="cover-sub" lang="it">Il menù</p>
-  <button class="btn btn-olive btn-glow cover-cta" type="button" data-book-open>Deschide meniul</button>`;
-const backHtml = `<p class="back-name">Cannoleria Titulescu</p>
-  <p>Șos. Nicolae Titulescu 92<br>Sector 1, București</p>
+  <button class="btn btn-olive btn-glow cover-cta" type="button" data-book-open>${esc(t('Deschide meniul'))}</button>`;
+const backHtml = () => `<p class="back-name">Cannoleria Titulescu</p>
+  <p>Șos. Nicolae Titulescu 92<br>${esc(t('Sector 1, București'))}</p>
   <p>0773 957 224</p>`;
 
 export async function initMenu() {
@@ -73,19 +74,19 @@ export async function initMenu() {
   try {
     menu = await getMenu();
   } catch {
-    stage.innerHTML = `<p class="menu-error">Meniul nu s-a încărcat. Reîncarcă pagina sau <a class="link-quiet" data-whatsapp href="${WHATSAPP_URL}">întreabă-ne pe WhatsApp</a>.</p>`;
+    stage.innerHTML = `<p class="menu-error">${esc(t('Meniul nu s-a încărcat. Reîncarcă pagina sau'))} <a class="link-quiet" data-whatsapp href="${whatsappUrl()}">${esc(t('întreabă-ne pe WhatsApp'))}</a>.</p>`;
     return;
   }
   // Measure with the faces the pages are set in, including the Romanian letters from the extended subsets.
   await Promise.all(['500 1em "Bodoni Moda"', 'italic 500 1em "Bodoni Moda"', '600 1em "Bodoni Moda"', '400 1em "Hanken Grotesk"']
     .map((f) => document.fonts.load(f, 'Aăâîșț')));
 
-  stage.innerHTML = `<div class="book-shadow" aria-hidden="true"></div><div class="book" data-book aria-label="Meniul Cannoleria Titulescu" role="group" tabindex="-1"></div>
+  stage.innerHTML = `<div class="book-shadow" aria-hidden="true"></div><div class="book" data-book aria-label="${esc(t('Meniul Cannoleria Titulescu'))}" role="group" tabindex="-1"></div>
     <div class="book-controls">
-      <button class="book-btn" type="button" data-book-prev aria-label="Pagina anterioară"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="book-btn" type="button" data-book-prev aria-label="${esc(t('Pagina anterioară'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
       <p class="book-status" data-book-status role="status"></p>
-      <button class="book-btn" type="button" data-book-next aria-label="Pagina următoare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-      <button class="book-contents" type="button" data-book-contents>Cuprins</button>
+      <button class="book-btn" type="button" data-book-next aria-label="${esc(t('Pagina următoare'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="book-contents" type="button" data-book-contents>${esc(t('Cuprins'))}</button>
     </div>`;
   const book = stage.querySelector('[data-book]');
   const statusEl = stage.querySelector('[data-book-status]');
@@ -119,15 +120,15 @@ export async function initMenu() {
     if (!isSingle && faces.length % 2 === 0) faces.push({ kind: 'blank' }); // the back cover must land on a leaf's back
     faces.push({ kind: 'back' });
 
-    const toc = [...menu.chapters.map((c) => [c.id, c.name]), ['alergeni', 'Alergeni']]
+    const toc = [...menu.chapters.map((c) => [c.id, c.name]), ['alergeni', t('Alergeni')]]
       .map(([id, name]) => `<li><button type="button" data-goto="${esc(id)}"><span class="toc-name">${esc(name)}</span>${leader}<span class="toc-page" aria-hidden="true">${chapterFace[id]}</span></button></li>`)
       .join('');
     const face = (f, n, side) => {
       const base = `face face-${side}`;
       if (f.kind === 'cover') return `<div class="${base} cover" data-page="cover">${coverHtml()}</div>`;
-      if (f.kind === 'back') return `<div class="${base} cover cover-back" data-page="back">${backHtml}</div>`;
+      if (f.kind === 'back') return `<div class="${base} cover cover-back" data-page="back">${backHtml()}</div>`;
       if (f.kind === 'blank') return `<div class="${base} page" data-page="blank"></div>`;
-      const body = f.kind === 'toc' ? `<h3 class="chapter-title">Cuprins</h3><ol class="toc" role="list">${toc}</ol>` : f.html;
+      const body = f.kind === 'toc' ? `<h3 class="chapter-title">${esc(t('Cuprins'))}</h3><ol class="toc" role="list">${toc}</ol>` : f.html;
       return `<div class="${base} page${f.kind === 'toc' ? ' page-toc' : ''}" data-page="${n}">${body}<span class="folio" aria-hidden="true">${n}</span></div>`;
     };
     const pairs = isSingle
@@ -169,9 +170,9 @@ export async function initMenu() {
     book.dataset.state = stage.dataset.state = k === 0 ? 'closed' : !isSingle && k === n ? 'end' : 'open';
 
     const interior = faces.length - 2;
-    if (k === 0) statusEl.textContent = 'Coperta';
-    else if (isSingle) statusEl.textContent = k === faces.length - 1 ? 'Coperta din spate' : `Pagina ${k} din ${interior}`;
-    else statusEl.textContent = k === n ? 'Coperta din spate' : `Paginile ${2 * k - 1}–${2 * k} din ${interior}`;
+    if (k === 0) statusEl.textContent = t('Coperta');
+    else if (isSingle) statusEl.textContent = k === faces.length - 1 ? t('Coperta din spate') : t('Pagina {k} din {n}', { k, n: interior });
+    else statusEl.textContent = k === n ? t('Coperta din spate') : t('Paginile {a}–{b} din {n}', { a: 2 * k - 1, b: 2 * k, n: interior });
     prevBtn.disabled = k === 0;
     nextBtn.disabled = k === max();
   }

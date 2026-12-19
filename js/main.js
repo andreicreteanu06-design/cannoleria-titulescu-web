@@ -1,4 +1,4 @@
-import { WHATSAPP_URL } from './config.js';
+import { whatsappUrl } from './config.js';
 import { initNav, initHeaderState, initScrollSpy, initActionBar } from './nav.js';
 import { initHero } from './hero.js';
 import { initMenu } from './menu.js';
@@ -7,10 +7,12 @@ import { initTavolata, initTicker } from './tavolata.js';
 import { initPlanner } from './planner.js';
 import { initFavorites } from './favorites.js';
 import { initMotion } from './motion.js';
+import { initLanguage } from './i18n.js';
 
 const { gsap, ScrollTrigger } = window;
 
-for (const a of document.querySelectorAll('[data-whatsapp]')) a.href = WHATSAPP_URL;
+await initLanguage(); // the words first, so every block below draws and measures in the chosen language
+for (const a of document.querySelectorAll('[data-whatsapp]')) a.href = whatsappUrl();
 initNav();
 initHeaderState();
 initScrollSpy();

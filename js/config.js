@@ -1,3 +1,5 @@
+import { t } from './i18n.js';
+
 // Where media lives. Empty = served from this site. Later: the Cloudflare R2 public URL, e.g. 'https://media.example.com/'.
 export const ASSET_BASE = '';
 export const assetUrl = (path) => ASSET_BASE + path;
@@ -9,4 +11,5 @@ export const MENU_URL = 'data/menu.json';
 const WHATSAPP_NUMBER = '40773957224';
 const WHATSAPP_TEXT = 'Bună ziua, aș dori să rezerv o masă la Cannoleria Titulescu.';
 export const waUrl = (text) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
-export const WHATSAPP_URL = waUrl(WHATSAPP_TEXT);
+// A function, not a constant: the words are only known once the language has loaded.
+export const whatsappUrl = () => waUrl(t(WHATSAPP_TEXT));

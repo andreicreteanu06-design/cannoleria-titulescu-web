@@ -62,6 +62,26 @@ test.describe('page on desktop', () => {
     await expect(home).toContainText('Titulescu');
   });
 
+  test('tells Google what the page shows: one Restaurant, with no ratings of its own making', async ({ page }) => {
+    await page.goto('/');
+    const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+    expect(blocks).toHaveLength(1);
+    const r = JSON.parse(blocks[0]);
+    expect(r['@type']).toBe('Restaurant');
+    expect(r.name).toBe('Cannoleria Titulescu');
+    // every fact must be the one printed on the page, not a second copy that can drift
+    await expect(page.locator('footer')).toContainText(r.address.streetAddress.replace('Șoseaua', 'Șos.'));
+    await expect(page.locator(`a[href="tel:${r.telephone}"]`).first()).toBeAttached();
+    await expect(page.locator(`a[href="mailto:${r.email}"]`)).toBeAttached();
+    const faq = await page.locator('#intrebari').textContent(); // the answers sit in closed <details>
+    for (const h of r.openingHoursSpecification) expect(faq).toContain(`${h.opens} și ${h.closes}`);
+    expect(r.openingHoursSpecification.flatMap((h) => h.dayOfWeek).sort()).toEqual(
+      ['Friday', 'Monday', 'Saturday', 'Sunday', 'Thursday', 'Tuesday', 'Wednesday']);
+    await expect(page.locator(r.hasMenu)).toBeAttached();
+    // the brief: no review or rating markup that we did not earn on a real platform
+    expect(blocks[0]).not.toMatch(/aggregateRating|"review"|ratingValue|priceRange/);
+  });
+
   test('loads every section without errors or sideways scroll', async ({ page }) => {
     const errors = collectErrors(page);
     await page.goto('/');

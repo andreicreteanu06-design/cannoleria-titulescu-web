@@ -1,4 +1,5 @@
 import { MENU_URL } from './config.js';
+import { t } from './i18n.js';
 
 // One fetch per file, shared by the book, the recommender, the trays and the ticker.
 const cache = new Map();
@@ -11,7 +12,22 @@ export function getJson(url) {
   }
   return cache.get(url);
 }
-export const getMenu = () => getJson(MENU_URL);
+// The printed menu in the reader's language. `name` stays the Romanian key other files point at; `label` is what shows.
+let menuCopy;
+export const getMenu = () => (menuCopy ??= getJson(MENU_URL).then((m) => ({
+  ...m,
+  chapters: m.chapters.map((c) => ({
+    ...c,
+    name: t(c.name),
+    sections: c.sections.map((s) => ({
+      ...s,
+      title: t(s.title),
+      lead: s.lead && t(s.lead),
+      items: s.items.map((i) => ({ ...i, label: t(i.name), desc: i.desc && t(i.desc) })),
+    })),
+  })),
+  allergens: m.allergens && { intro: t(m.allergens.intro), groups: m.allergens.groups.map((g) => t(g)), notice: t(m.allergens.notice) },
+})));
 
 // Every dish by name, with the chapter it sits in.
 export function dishIndex(menu) {
