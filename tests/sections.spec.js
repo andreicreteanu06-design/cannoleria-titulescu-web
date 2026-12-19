@@ -43,9 +43,22 @@ test.describe('page on desktop', () => {
     await page.goto('/');
     const home = page.getByRole('banner').getByRole('link', { name: 'Cannoleria Titulescu, începutul paginii' });
     const logo = home.locator('img');
-    await expect(logo).toHaveAttribute('src', /logo-cannoleria-light/);
-    expect(await logo.evaluate((i) => i.complete && i.naturalWidth > 0)).toBe(true);
-    expect((await logo.boundingBox()).height).toBeGreaterThanOrEqual(36);
+    await expect(logo).toHaveAttribute('src', /assets\/branding\/cannoleria-logo-\d+\.webp$/);
+    const img = await logo.evaluate((i) => {
+      const cs = getComputedStyle(i);
+      return { ok: i.complete && i.naturalWidth > 0, nw: i.naturalWidth, nh: i.naturalHeight, fit: cs.objectFit, filter: cs.filter };
+    });
+    expect(img.ok).toBe(true);
+    expect(img.fit).toBe('contain');
+    expect(img.filter).toBe('none'); // the original mark in its own colours, no CSS recolouring
+    // the original has black ink, so it sits on a light ground, never straight on the dark header
+    const ground = await home.evaluate((a) => getComputedStyle(a).backgroundColor.match(/\d+/g).slice(0, 3).map(Number));
+    expect(Math.min(...ground)).toBeGreaterThan(200);
+    const box = await logo.boundingBox();
+    expect(Math.abs(box.width / box.height - img.nw / img.nh)).toBeLessThan(0.05); // original proportions
+    expect(box.height).toBeGreaterThanOrEqual(48);
+    const widest = Math.max(...(await logo.getAttribute('srcset')).match(/\d+(?=w)/g).map(Number));
+    expect(widest).toBeGreaterThanOrEqual(box.width * 3); // a file sharp enough for 3x screens
     await expect(home).toContainText('Titulescu');
   });
 
@@ -224,11 +237,11 @@ test.describe('page on a phone', () => {
     await page.waitForTimeout(600);
     const box = await panel.boundingBox();
     expect(box.width).toBeLessThan(390);
-    expect(box.x + box.width).toBeCloseTo(390, 0);
+    expect(box.x).toBeCloseTo(0, 0); // it opens from the left, under the menu button
     expect(box.height).toBeGreaterThan(800);
     await expect(panel.locator('.btn-glow')).toBeVisible();
 
-    await page.mouse.click(12, 420); // the dimmed page beside the panel
+    await page.mouse.click(378, 420); // the dimmed page beside the panel
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
 
     await toggle.click();

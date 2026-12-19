@@ -120,6 +120,19 @@ test.describe('mobile', () => {
     expect(errors).toEqual([]);
   });
 
+  test('keeps the menu button left of the logo and opens the panel from that side', async ({ page }) => {
+    await page.goto('/');
+    const toggle = page.getByRole('button', { name: 'Meniu de navigare' });
+    const t = await toggle.boundingBox();
+    const logo = await page.getByRole('banner').locator('.wordmark-logo').boundingBox();
+    expect(t.x + t.width).toBeLessThanOrEqual(logo.x);
+    await toggle.click();
+    const panel = page.locator('#site-menu');
+    await expect.poll(async () => (await panel.boundingBox()).x).toBeLessThanOrEqual(1);
+    const close = await panel.getByRole('button', { name: 'Închide meniul' }).boundingBox();
+    expect(close.x).toBeLessThan(60);
+  });
+
   test('opens and closes the side panel from the keyboard', async ({ page }) => {
     await page.goto('/');
     const toggle = page.getByRole('button', { name: 'Meniu de navigare' });

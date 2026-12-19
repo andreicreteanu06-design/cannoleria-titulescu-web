@@ -31,22 +31,26 @@
   display: inline-flex;
   align-items: center;
   gap: 0.8rem;
+  padding: 0.25rem 0.9rem 0.25rem 0.55rem;
+  border-radius: 0.5rem;
+  background: var(--cream);
+  color: var(--burgundy);
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.28);
   text-decoration: none;
   line-height: 1;
 }
-/* the brand's own mark, redrawn in cream for the dark header; the place sits beside it like a shop sign's second line */
-.wordmark-logo { width: auto; height: 2.75rem; }
+/* the original mark in its own colours: its ink is black, so it hangs on a cream sign with the place beside it */
+.wordmark-logo { width: auto; height: 2.75rem; aspect-ratio: 480 / 176; object-fit: contain; }
 .wordmark-place {
   padding: 0.35rem 0 0.35rem 0.8rem;
-  border-left: 1px solid rgb(244 235 221 / 0.3);
+  border-left: 1px solid rgb(85 30 38 / 0.25);
   font-family: var(--font-display);
   font-size: 1.25rem;
   font-style: italic;
   font-weight: 500;
   letter-spacing: 0.01em;
-  color: var(--cream);
 }
-@media (min-width: 64rem) { .wordmark-logo { height: 3.25rem; } }
+@media (min-width: 64rem) { .wordmark-logo { height: 3rem; } }
 @media (max-width: 22rem) { .wordmark-place { display: none; } }
 .site-menu .wordmark-place { display: none; } /* the panel is narrow: the mark alone, clear of the close button */
 
@@ -110,15 +114,16 @@
 
 @media (max-width: 63.99rem) {
   .nav, .nav-cta { display: none; }
-  .menu-toggle { display: block; }
+  .menu-toggle { display: block; order: -1; margin-left: -0.6875rem; } /* the menu sits left of the sign */
+  .header-row { gap: var(--space-s); }
   :root { --header-h: 4rem; }
 }
 
-/* Side panel: a native modal dialog anchored to the right edge, so focus, Escape and the inert page come from
+/* Side panel: a native modal dialog anchored to the left edge, under the menu button, so focus, Escape and the inert page come from
    the platform. It slides in from the edge it lives on and leaves the same way; the page behind dims and blurs. */
 .site-menu {
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-  inset: 0 0 0 auto;
+  inset: 0 auto 0 0;
   width: min(23rem, 86vw);
   max-width: none;
   height: 100dvh;
@@ -128,12 +133,12 @@
   border: 0;
   background: var(--espresso) repeating-conic-gradient(rgb(244 235 221 / 0.025) 0 25%, transparent 0 50%) 0 0 / 2.5rem 2.5rem;
   color: var(--cream);
-  box-shadow: -1.5rem 0 4rem rgb(0 0 0 / 0.4);
-  translate: 100% 0;
+  box-shadow: 1.5rem 0 4rem rgb(0 0 0 / 0.4);
+  translate: -100% 0;
   transition: translate 480ms var(--ease-drawer), overlay 480ms allow-discrete, display 480ms allow-discrete;
 }
 .site-menu[open] { translate: 0 0; }
-@starting-style { .site-menu[open] { translate: 100% 0; } }
+@starting-style { .site-menu[open] { translate: -100% 0; } }
 .site-menu::backdrop {
   background: rgb(18 16 15 / 0);
   -webkit-backdrop-filter: blur(0);
@@ -150,7 +155,8 @@
   overflow-y: auto;
   padding: 0 var(--space-l) max(var(--space-l), env(safe-area-inset-bottom));
 }
-.site-menu-top { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); flex-shrink: 0; }
+.site-menu-top { display: flex; align-items: center; gap: var(--space-s); height: var(--header-h); flex-shrink: 0; }
+.site-menu-top .menu-close { order: -1; margin: 0 0 0 -0.5rem; } /* the close button where the menu button was */
 .menu-close {
   display: grid;
   place-items: center;
