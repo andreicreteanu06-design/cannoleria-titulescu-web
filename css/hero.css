@@ -1,0 +1,164 @@
+/* Hero. The base rules are the still version (no JavaScript, or reduced motion): every line visible.
+   The film version lives under `.js` + no-preference, so the layout is settled before first paint. */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--espresso);
+}
+
+.hero-media, .hero-scrim { position: absolute; inset: 0; }
+.hero-media { z-index: -2; }
+.hero-video { width: 100%; height: 100%; object-fit: cover; }
+.hero-scrim {
+  z-index: -1;
+  background:
+    linear-gradient(to bottom, rgb(36 33 31 / 0.6) 0%, rgb(36 33 31 / 0) 24%),
+    linear-gradient(to top, rgb(36 33 31 / 0.94) 0%, rgb(36 33 31 / 0.62) 34%, rgb(36 33 31 / 0) 66%),
+    linear-gradient(to right, rgb(36 33 31 / 0.5) 0%, rgb(36 33 31 / 0) 58%);
+}
+
+.hero-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: end;
+  gap: var(--space-l);
+  min-height: 100svh;
+  padding-top: calc(var(--header-h) + var(--space-l));
+  padding-bottom: var(--space-l);
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: var(--step-5);
+  font-weight: 500;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+}
+.line { display: block; overflow: hidden; padding-bottom: 0.06em; }
+.line-inner { display: block; }
+
+.hero-sub {
+  margin-top: var(--space-m);
+  max-width: 34ch;
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-style: italic;
+  line-height: 1.25;
+  color: var(--cream-soft);
+}
+
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-m); }
+
+.hero-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-m);
+  font-size: var(--step--1);
+  line-height: 1.5;
+  color: var(--cream-soft);
+}
+.scroll-cue { display: flex; align-items: center; justify-content: flex-end; gap: var(--space-xs); }
+.scroll-cue-line { width: 2.5rem; height: 1px; background: currentColor; transform-origin: left; }
+
+/* Still version: the four stages read as a strip. */
+.hero-captions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-m);
+  padding-top: var(--space-m);
+  border-top: 1px solid var(--cream-line);
+}
+.caption-num {
+  display: block;
+  font-size: var(--step--1);
+  font-variant-numeric: tabular-nums;
+  color: var(--cream-soft);
+}
+.caption-title {
+  margin-top: 0.25rem;
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.1;
+}
+.caption-text {
+  margin-top: 0.4rem;
+  max-width: 32ch;
+  font-size: 0.9375rem;
+  color: var(--cream-soft);
+  text-wrap: pretty;
+}
+.hero-steps { display: none; }
+
+@media (max-width: 47.99rem) {
+  .hero-captions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .scroll-cue { display: none; }
+}
+
+/* Film version */
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero { height: 100svh; min-height: 0; }
+  .js .hero-stage {
+    height: 100%;
+    min-height: 0;
+    grid-template-rows: 1fr auto auto auto;
+    align-content: stretch;
+    gap: var(--space-l);
+    padding-bottom: var(--space-m);
+  }
+
+  /* Intro and captions share one cell, so each stage takes the place of the one before. */
+  .js .hero-intro, .js .hero-captions { grid-row: 2; grid-column: 1; align-self: end; }
+  .js .hero-actions, .js .hero-meta { grid-row: 3; grid-column: 1; align-self: end; }
+  .js .hero-steps { grid-row: 4; }
+
+  .js .hero-captions { display: grid; grid-template-columns: minmax(0, 1fr); padding: 0; border: 0; }
+  /* Opacity only, so a screen reader still reads all four stages in order. */
+  .js .caption { grid-area: 1 / 1; align-self: end; opacity: 0; }
+  .js .caption-num { display: none; }
+  .js .caption-title { font-size: var(--step-4); line-height: 1; letter-spacing: -0.02em; }
+  .js .caption-final .caption-title { font-size: clamp(3.2rem, 1.1rem + 7.4vw, 8rem); line-height: 0.95; }
+  /* Over a moving picture: a touch heavier and full cream, so the line holds when the frame behind it brightens. */
+  .js .caption-text { margin-top: var(--space-s); max-width: 30ch; font-size: var(--step-1); font-weight: 500; color: var(--cream); }
+  .js .hero-actions { visibility: hidden; opacity: 0; }
+
+  .js .hero-steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-s);
+  }
+  .step { display: grid; grid-template-columns: auto 1fr; column-gap: var(--space-xs); row-gap: 0.65rem; color: var(--cream-soft); transition: color var(--dur-ui) var(--ease-out); }
+  .step.is-active { color: var(--cream); }
+  .step-bar { grid-column: 1 / -1; height: 2px; background: var(--cream-line); overflow: hidden; }
+  .step-fill { display: block; height: 100%; background: var(--cream); transform: scaleX(0); transform-origin: left; }
+  .step.is-active .step-fill { background: var(--terracotta); }
+  .step-num { font-size: 0.8125rem; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
+  .step-name { font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* One entrance on load: the title lines rise out of their mask. */
+  .js .line-inner { animation: line-rise var(--dur-enter) var(--ease-out) backwards; }
+  .js .line + .line .line-inner { animation-delay: 90ms; }
+  .js .hero-sub { animation: fade-in 700ms var(--ease-out) 260ms backwards; }
+  .js .hero-meta { animation: fade-in 700ms var(--ease-out) 380ms backwards; }
+  .js .scroll-cue-line { animation: cue 2.4s var(--ease-in-out) 1.2s 3; }
+
+  @media (max-width: 47.99rem) {
+    .js .hero-steps { gap: var(--space-2xs); }
+    .step-name { display: none; }
+    .js .caption-text { font-size: var(--step-0); }
+  }
+}
+
+@keyframes line-rise { from { transform: translateY(105%); } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes cue {
+  0% { transform: scaleX(0); }
+  45% { transform: scaleX(1); transform-origin: left; }
+  55% { transform: scaleX(1); transform-origin: right; }
+  100% { transform: scaleX(0); transform-origin: right; }
+}

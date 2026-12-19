@@ -1,0 +1,20 @@
+{
+  "name": "cannoleria-titulescu-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cannoleria Titulescu website: static HTML, CSS and vanilla JS with GSAP.",
+  "scripts": {
+    "dev": "serve -l 4173 .",
+    "vendor": "node scripts/vendor.mjs",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource-variable/bodoni-moda": "^5.3.1",
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "gsap": "^3.15.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "serve": "^14.2.8"
+  }
+}

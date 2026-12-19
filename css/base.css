@@ -1,0 +1,178 @@
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-size-adjust: 100%;
+  scroll-padding-top: var(--header-h);
+  scrollbar-color: var(--terracotta) var(--espresso);
+  color-scheme: dark;
+}
+
+body {
+  background: var(--espresso);
+  color: var(--cream);
+  font-family: var(--font-text);
+  font-size: var(--step-0);
+  line-height: 1.55;
+  min-height: 100dvh;
+}
+
+img, video, svg { display: block; max-width: 100%; }
+ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+
+::selection { background: var(--terracotta); color: var(--espresso); }
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:focus-within { scroll-behavior: smooth; }
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.skip-link {
+  position: fixed;
+  top: var(--space-s);
+  left: var(--space-s);
+  z-index: 100;
+  padding: var(--space-xs) var(--space-s);
+  background: var(--cream);
+  color: var(--espresso);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+.skip-link:focus-visible { transform: none; }
+
+/* Buttons: one shape, two fills. Hover steps the colour, press scales down (Emil: 0.97, 160ms). */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.875rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--step-0);
+  font-weight: 600;
+  line-height: 1.1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--dur-ui) var(--ease-out), color var(--dur-ui) var(--ease-out),
+              scale var(--dur-press) var(--ease-out);
+}
+/* `scale`, not `transform`: the magnetic pull owns `transform` on the same buttons. */
+.btn:active { scale: 0.97; }
+.btn-primary { background: var(--terracotta); color: var(--espresso); }
+.btn-light { background: var(--cream); color: var(--espresso); }
+.btn-olive { background: var(--olive); color: var(--cream); }
+.btn-ghost { background: transparent; color: inherit; box-shadow: inset 0 0 0 1px currentColor; }
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover { background: #E57B45; }
+  .btn-light:hover { background: #FFF6E9; }
+  .btn-olive:hover { background: #355443; }
+  .btn-ghost:hover { background: rgb(127 127 127 / 0.12); }
+}
+
+/* The two calls to action that matter most give off light: a soft halo that breathes, a ring that leaves the edge,
+   and a sheen that crosses the face now and then. The fill moves to ::after so the halo can sit behind it. */
+.btn-primary { --fill: var(--terracotta); --fill-hover: #E57B45; --glow: rgb(255 146 84 / 0.85); --ring: rgb(217 106 50 / 0.5); }
+.btn-olive { --fill: var(--olive); --fill-hover: #355443; --glow: rgb(170 214 150 / 0.75); --ring: rgb(170 214 150 / 0.5); }
+.btn.btn-glow { position: relative; isolation: isolate; background: transparent; }
+.btn-glow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-color: var(--fill);
+  background-image: linear-gradient(105deg, transparent 40%, rgb(255 255 255 / 0.5) 50%, transparent 60%);
+  background-size: 260% 100%;
+  background-repeat: no-repeat;
+  background-position: 160% 0;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16);
+  transition: background-color var(--dur-ui) var(--ease-out);
+}
+.btn-glow::before {
+  content: '';
+  position: absolute;
+  inset: -0.6rem -0.9rem;
+  z-index: -2;
+  border-radius: inherit;
+  background: radial-gradient(closest-side, var(--glow), transparent);
+  filter: blur(10px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn.btn-glow:hover { background: transparent; }
+  .btn-glow:hover::after { background-color: var(--fill-hover); }
+  .btn-glow:hover::before { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn-glow { animation: glow-ring 2.8s var(--ease-out) infinite; }
+  .btn-glow::before { animation: glow-breathe 2.8s var(--ease-in-out) infinite; }
+  .btn-glow::after { animation: glow-sheen 4.6s var(--ease-in-out) infinite; }
+}
+@keyframes glow-breathe { 0%, 100% { opacity: 0.4; scale: 0.92; } 50% { opacity: 1; scale: 1.14; } }
+@keyframes glow-ring { 0% { box-shadow: 0 0 0 0 var(--ring); } 70%, 100% { box-shadow: 0 0 0 0.9rem transparent; } }
+@keyframes glow-sheen { 0%, 58% { background-position: 160% 0; } 88%, 100% { background-position: -60% 0; } }
+
+/* Quiet link: the underline draws in from the left on hover. */
+.link-quiet {
+  position: relative;
+  display: inline-block;
+  padding-block: 0.35rem;
+  font-weight: 500;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+}
+@media (hover: hover) and (pointer: fine) {
+  .link-quiet {
+    background-image: linear-gradient(currentColor, currentColor), linear-gradient(var(--cream-line), var(--cream-line));
+    background-size: 0% 1px, 100% 1px;
+    background-position: 0 100%, 0 100%;
+    transition: background-size var(--dur-ui) var(--ease-out);
+  }
+  .link-quiet:hover { background-size: 100% 1px, 100% 1px; }
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.lead {
+  font-size: var(--step-1);
+  line-height: 1.5;
+  max-width: 36rem;
+  text-wrap: pretty;
+}
+
+.anchor { position: absolute; top: 0; }
+
+.nowrap { white-space: nowrap; }
+
+/* Section grounds. Light sections retune the quiet-link track and secondary text for dark ink. */
+.on-light { background: var(--cream); color: var(--espresso); --cream-line: rgb(36 33 31 / 0.2); --soft: var(--espresso-soft); }
+.on-dark { --soft: var(--cream-soft); }
+
+/* Headings split into words for their entrance: each word rises out of its own mask. */
+.w { display: inline-block; overflow: clip; overflow-clip-margin: 0.12em; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+.wi { display: inline-block; transform-origin: 0 100%; }

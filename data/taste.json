@@ -1,0 +1,14 @@
+{
+  "note": "Recomandări din recomandator: fiecare nume trebuie să existe exact așa în data/menu.json. Cheia este momentul-pofta.",
+  "picks": {
+    "pranz-sarat": ["Margherita", "Panino Porchetta", "Salată Tricolore"],
+    "pranz-dulce": ["Cannolo sicilian", "Tiramisù autentic", "Espresso"],
+    "pranz-ambele": ["Crudo", "Cannolo sicilian", "Limonadă siciliană"],
+    "seara-sarat": ["Mortadella pistacchio e burrata", "Antipasto all’italiana", "Vin la carafă"],
+    "seara-dulce": ["Tiramisù autentic", "Babà napoletan", "Prosecco la pahar"],
+    "seara-ambele": ["Trufe, creveți și burrata", "Tiramisù autentic", "Hugo"],
+    "cafea-sarat": ["Focaccia", "Măsline siciliene", "Espresso tonic"],
+    "cafea-dulce": ["Cannolo sicilian", "Profiterol italian", "Cappuccino"],
+    "cafea-ambele": ["Panino Mortadella", "Cannolo sicilian", "Caffè latte"]
+  }
+}

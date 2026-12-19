@@ -1,0 +1,268 @@
+import { test, expect } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+
+const menu = JSON.parse(readFileSync('data/menu.json', 'utf8'));
+const taste = JSON.parse(readFileSync('data/taste.json', 'utf8'));
+const MENU_NAMES = new Set(menu.chapters.flatMap((c) => c.sections.flatMap((s) => s.items.map((i) => i.name))));
+const WA = /^https:\/\/wa\.me\/40773957224\?text=/;
+const only = (name) => ({}, info) => test.skip(info.project.name !== name, `${name} only`);
+
+function collectErrors(page) {
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  return errors;
+}
+// Every link we open in a new tab is captured instead of leaving the test page.
+async function stubOpen(page) {
+  await page.addInitScript(() => { window.__opened = []; window.open = (u) => { window.__opened.push(String(u)); return null; }; });
+}
+const opened = (page) => page.evaluate(() => window.__opened);
+const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+function nextDay(weekday) { // 0 Sunday .. 6 Saturday, always in the future
+  const d = new Date();
+  d.setDate(d.getDate() + 1);
+  while (d.getDay() !== weekday) d.setDate(d.getDate() + 1);
+  return ymd(d);
+}
+
+test.describe('data', () => {
+  test.beforeEach(only('desktop'));
+  test('every recommendation is a dish from the printed menu', () => {
+    for (const names of Object.values(taste.picks)) {
+      expect(names).toHaveLength(3);
+      for (const n of names) expect(MENU_NAMES.has(n), n).toBe(true);
+    }
+  });
+});
+
+test.describe('page on desktop', () => {
+  test.beforeEach(only('desktop'));
+
+  test('loads every section without errors or sideways scroll', async ({ page }) => {
+    const errors = collectErrors(page);
+    await page.goto('/');
+    for (const id of ['povestea', 'meniu', 'gusto', 'evenimente', 'galerie', 'rezervare', 'intrebari', 'contact']) {
+      await expect(page.locator(`#${id}`).getByRole('heading', { level: 2 }).first()).toBeAttached();
+    }
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await page.waitForTimeout(800);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(1440);
+    expect(errors).toEqual([]);
+  });
+
+  test('tells the story with the restaurant\'s own facts and film', async ({ page }) => {
+    await page.goto('/');
+    const story = page.locator('#povestea');
+    await expect(story).toContainText('2023');
+    await expect(story).toContainText('2024');
+    await expect(story).toContainText('100% italiene');
+    await expect(story).toContainText('Chef Andrea Di Russo');
+    const imgs = story.locator('img');
+    expect(await imgs.count()).toBeGreaterThanOrEqual(3);
+    for (const alt of await imgs.evaluateAll((els) => els.map((e) => e.alt))) expect(alt.length).toBeGreaterThan(10);
+  });
+
+  test('puts the green open button on the cover, under the logo and the title', async ({ page }) => {
+    await page.goto('/');
+    const cover = page.locator('#meniu [data-page="cover"]');
+    const btn = cover.getByRole('button', { name: 'Deschide meniul' });
+    await expect(btn).toBeVisible();
+    const [logo, title, b] = await Promise.all([cover.locator('img').boundingBox(), cover.getByText('Titulescu').boundingBox(), btn.boundingBox()]);
+    expect(b.y).toBeGreaterThan(title.y + title.height);
+    expect(title.y).toBeGreaterThan(logo.y);
+    expect(await btn.evaluate((el) => getComputedStyle(el, '::after').backgroundColor)).toBe('rgb(40, 61, 48)');
+    await expect(page.locator('#meniu .menu-aside [data-book-open]')).toHaveCount(0);
+    await btn.click();
+    await expect(page.locator('#meniu [data-book-status]')).toHaveText(/Paginile 1–2/);
+  });
+
+  test('lights up the two main calls to action', async ({ page }) => {
+    await page.goto('/');
+    for (const el of [page.locator('.nav-cta'), page.locator('#meniu [data-page="cover"] [data-book-open]')]) {
+      await expect(el).toHaveClass(/btn-glow/);
+      expect(await el.evaluate((e) => getComputedStyle(e, '::before').animationName)).not.toBe('none');
+    }
+  });
+
+  test('marks the section in view in the navigation', async ({ page }) => {
+    await page.goto('/');
+    await page.locator('#galerie').scrollIntoViewIfNeeded();
+    await page.evaluate(() => document.querySelector('#galerie').scrollIntoView());
+    await expect(page.getByRole('navigation', { name: 'Principală' }).getByRole('link', { name: 'Galerie', exact: true }))
+      .toHaveAttribute('aria-current', 'true');
+    // the planner has no nav link, so nothing stays marked while it is on screen
+    await page.evaluate(() => document.querySelector('#rezervare').scrollIntoView());
+    await expect(page.locator('.nav-link[aria-current]')).toHaveCount(0);
+  });
+
+  test('recommends three dishes from the menu and turns them into a table request', async ({ page }) => {
+    await page.goto('/');
+    const box = page.locator('#gusto');
+    await box.getByText('Seara', { exact: true }).click();
+    await box.getByText('Ceva dulce', { exact: true }).click();
+    await box.getByText('În doi', { exact: true }).click();
+    const cards = box.locator('[data-pick]');
+    await expect(cards).toHaveCount(3);
+    await expect(cards.first()).toContainText(taste.picks['seara-dulce'][0]);
+    for (const t of await cards.allTextContents()) expect(t).toMatch(/\d+ lei/);
+    const href = await box.getByRole('link', { name: /Rezervă/ }).getAttribute('href');
+    expect(href).toMatch(WA);
+    const text = decodeURIComponent(href.split('text=')[1]);
+    expect(text).toContain('seara');
+    expect(text).toContain('două persoane');
+    expect(text).toContain(taste.picks['seara-dulce'][0]);
+    await box.getByText('La prânz', { exact: true }).click();
+    await expect(cards.first()).toContainText(taste.picks['pranz-dulce'][0]);
+  });
+
+  test('opens the book at the recommended dish', async ({ page }) => {
+    await page.goto('/');
+    const box = page.locator('#gusto');
+    await box.getByText('La o cafea', { exact: true }).click();
+    await box.getByText('Ceva dulce', { exact: true }).click();
+    await box.getByRole('button', { name: 'Vezi în meniu' }).click();
+    await expect(page.locator('#meniu [data-page]:not([inert])').getByRole('heading', { name: 'Dolci & gelato' })).toBeVisible();
+  });
+
+  test('offers a table for groups with the mini cannoli trays from the menu', async ({ page }) => {
+    await page.goto('/');
+    const s = page.locator('#evenimente');
+    await expect(s).toContainText('100 lei');
+    await expect(s).toContainText('140 lei');
+    const href = await s.getByRole('link', { name: /grup/i }).getAttribute('href');
+    expect(href).toMatch(WA);
+  });
+
+  test('shows eight stills from the film, with no captions', async ({ page }) => {
+    await page.goto('/');
+    const imgs = page.locator('#galerie img');
+    await expect(imgs).toHaveCount(8);
+    for (const alt of await imgs.evaluateAll((els) => els.map((e) => e.alt))) expect(alt.length).toBeGreaterThan(10);
+    await expect(page.locator('#galerie figcaption')).toHaveCount(0);
+  });
+
+  test('books through the Cannoleria planner and hands the request to WhatsApp', async ({ page }) => {
+    await stubOpen(page);
+    await page.goto('/');
+    const s = page.locator('#rezervare');
+    const pickDay = async (date) => {
+      for (let i = 0; i < 3 && !(await s.locator(`[data-date="${date}"]`).count()); i++) await s.getByRole('button', { name: 'Luna următoare' }).click();
+      await s.locator(`[data-date="${date}"]`).click();
+    };
+    const today = new Date();
+    if (today.getDate() > 1) {
+      const y = new Date(today); y.setDate(today.getDate() - 1);
+      await expect(s.locator(`[data-date="${ymd(y)}"]`)).toBeDisabled();
+    }
+
+    await s.getByRole('button', { name: '4 persoane' }).click();
+    await pickDay(nextDay(6));
+    await expect(s.locator('[data-slot]').first()).toHaveText('12:30');
+    await pickDay(nextDay(1));
+    await expect(s.locator('[data-slot]').first()).toHaveText('10:30');
+    await s.locator('[data-slot="19:30"]').click();
+    await s.getByRole('button', { name: 'Continuă' }).click();
+
+    const send = s.getByRole('button', { name: 'Trimite cererea pe WhatsApp' });
+    await send.click();
+    await expect(s.getByLabel('Nume')).toHaveAttribute('aria-invalid', 'true');
+    expect(await opened(page)).toEqual([]);
+
+    await s.getByLabel('Nume').fill('Ioana Popescu');
+    await s.getByLabel(/Ceva ce trebuie să știm/).fill('O aniversare');
+    await send.click();
+    const [url] = await opened(page);
+    expect(url).toMatch(WA);
+    const text = decodeURIComponent(url.split('text=')[1]);
+    for (const part of ['Ioana Popescu', '4 persoane', '19:30', 'luni', 'O aniversare']) expect(text).toContain(part);
+    await expect(s.locator('[role="status"]')).toContainText('după ce îți răspundem');
+    await expect(page.locator('body')).not.toContainText(/rezervarea (este|a fost) confirmat/i);
+  });
+
+  test('answers the common questions from what we know', async ({ page }) => {
+    await page.goto('/');
+    const items = page.locator('#intrebari details');
+    expect(await items.count()).toBeGreaterThanOrEqual(5);
+    const first = items.first();
+    await first.locator('summary').click();
+    await expect(first).toHaveAttribute('open', '');
+    await expect(page.locator('#intrebari')).toContainText('0773 957 224');
+  });
+
+  test('shows the map and sends reviews to Google, without stars of our own', async ({ page }) => {
+    await page.goto('/');
+    const map = page.locator('#contact iframe');
+    await expect(map).toHaveAttribute('title', /Hartă/);
+    await expect(map).toHaveAttribute('loading', 'lazy');
+    await expect(page.locator('#contact').getByRole('link', { name: /recenzii/i })).toHaveAttribute('href', /google\.com\/maps/);
+    const html = await page.content();
+    expect(html).not.toMatch(/aggregateRating|★|\d[.,]\d\s*\/\s*5/);
+  });
+});
+
+test.describe('page on a phone', () => {
+  test.beforeEach(only('mobile'));
+
+  test('opens the side panel from the three lines and closes it every way', async ({ page }) => {
+    await page.goto('/');
+    const toggle = page.getByRole('button', { name: 'Meniu de navigare' });
+    await expect(toggle.locator('.menu-toggle-bar')).toHaveCount(3);
+    await toggle.click();
+    const panel = page.locator('#site-menu');
+    await expect(panel.getByRole('link', { name: 'Galerie', exact: true })).toBeVisible();
+    await page.waitForTimeout(600);
+    const box = await panel.boundingBox();
+    expect(box.width).toBeLessThan(390);
+    expect(box.x + box.width).toBeCloseTo(390, 0);
+    expect(box.height).toBeGreaterThan(800);
+    await expect(panel.locator('.btn-glow')).toBeVisible();
+
+    await page.mouse.click(12, 420); // the dimmed page beside the panel
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+
+    await toggle.click();
+    await panel.getByRole('link', { name: 'Galerie', exact: true }).click();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.locator('#galerie')).toBeInViewport();
+  });
+
+  test('keeps a reserve and call bar in reach after the film', async ({ page }) => {
+    await page.goto('/');
+    const bar = page.locator('[data-action-bar]');
+    await expect(bar).toBeHidden();
+    await page.evaluate(() => document.querySelector('#povestea').scrollIntoView());
+    await expect(bar).toBeVisible();
+    await expect(bar.getByRole('link', { name: /Rezervă/ })).toHaveAttribute('href', '#rezervare');
+    await expect(bar.getByRole('link', { name: /Sună/ })).toHaveAttribute('href', 'tel:+40773957224');
+    for (const b of await bar.getByRole('link').all()) expect((await b.boundingBox()).height).toBeGreaterThanOrEqual(44);
+  });
+
+  test('fits the phone and keeps form text at 16px', async ({ page }) => {
+    await page.goto('/');
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await page.waitForTimeout(800);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    for (const size of await page.locator('#rezervare input, #rezervare select, #rezervare textarea').evaluateAll((els) => els.map((e) => parseFloat(getComputedStyle(e).fontSize)))) {
+      expect(size).toBeGreaterThanOrEqual(16);
+    }
+  });
+});
+
+test.describe('page under reduced motion', () => {
+  test.beforeEach(only('reduced-motion'));
+
+  test('shows every heading and picture at rest, with no glow pulse', async ({ page }) => {
+    await page.goto('/');
+    for (const id of ['povestea', 'gusto', 'evenimente', 'galerie', 'rezervare', 'intrebari']) {
+      await page.evaluate((i) => document.getElementById(i).scrollIntoView(), id);
+      const h = page.locator(`#${id} h2`).first();
+      await expect(h).toBeVisible();
+      expect(await h.evaluate((e) => [...e.querySelectorAll('*')].concat(e).every((x) => getComputedStyle(x).opacity === '1' && !/matrix|translate/.test(getComputedStyle(x).transform.replace('none', ''))))).toBe(true);
+    }
+    for (const o of await page.locator('#galerie img, #povestea img').evaluateAll((els) => els.map((e) => getComputedStyle(e.parentElement).clipPath))) {
+      expect(o === 'none' || /inset\(0/.test(o)).toBe(true);
+    }
+    expect(await page.locator('.nav-cta').evaluate((e) => getComputedStyle(e, '::before').animationName)).toBe('none');
+  });
+});

@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.add('js')</script>
+  <title>Cannoleria Titulescu · Pinsa romana în Sectorul 1, București</title>
+  <meta name="description" content="Pinsa romana, antipasti și dolci pe Șos. Nicolae Titulescu 92, Sectorul 1. Prânz în timpul săptămânii, cină liniștită seara. Rezervări pe WhatsApp.">
+  <meta name="theme-color" content="#24211F">
+  <meta property="og:type" content="restaurant">
+  <meta property="og:title" content="Cannoleria Titulescu · L'arte della pinsa">
+  <meta property="og:description" content="Un piccolo angolo d'Italia, nel cuore di Bucarest. Șos. Nicolae Titulescu 92, Sectorul 1.">
+  <meta property="og:image" content="assets/img/hero-poster-end.webp">
+  <meta property="og:locale" content="ro_RO">
+  <link rel="icon" type="image/png" href="assets/img/logo-cannoleria.png">
+  <link rel="preload" as="image" href="assets/img/hero-poster-start.webp" fetchpriority="high">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/bodoni-moda-latin-normal.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/hanken-grotesk-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/more.css">
+  <script defer src="assets/vendor/gsap.min.js"></script>
+  <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#continut">Sari la conținut</a>
+
+  <header class="site-header" data-header>
+    <div class="wrap header-row">
+      <a class="wordmark" href="#acasa" aria-label="Cannoleria Titulescu, începutul paginii">
+        <span class="wordmark-name">Cannoleria</span>
+        <span class="wordmark-place">Titulescu</span>
+      </a>
+      <nav class="nav" aria-label="Principală">
+        <ul class="nav-list" role="list">
+          <li><a class="nav-link" href="#acasa">Acasă</a></li>
+          <li><a class="nav-link" href="#povestea">Povestea</a></li>
+          <li><a class="nav-link" href="#meniu">Meniu</a></li>
+          <li><a class="nav-link" href="#evenimente">Evenimente</a></li>
+          <li><a class="nav-link" href="#galerie">Galerie</a></li>
+          <li><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-primary btn-glow nav-cta" data-magnetic href="#rezervare" lang="it">Prenota un tavolo</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Meniu de navigare" data-menu-open>
+        <span class="menu-toggle-bar" aria-hidden="true"></span>
+        <span class="menu-toggle-bar" aria-hidden="true"></span>
+        <span class="menu-toggle-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <dialog class="site-menu" id="site-menu" aria-label="Meniu de navigare">
+    <div class="site-menu-inner">
+      <div class="site-menu-top">
+        <span class="wordmark" aria-hidden="true">
+          <span class="wordmark-name">Cannoleria</span>
+          <span class="wordmark-place">Titulescu</span>
+        </span>
+        <button class="menu-close" type="button" aria-label="Închide meniul" data-menu-close>
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <ul class="site-menu-list" role="list">
+        <li><a href="#acasa">Acasă</a></li>
+        <li><a href="#povestea">Povestea</a></li>
+        <li><a href="#meniu">Meniu</a></li>
+        <li><a href="#evenimente">Evenimente</a></li>
+        <li><a href="#galerie">Galerie</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="site-menu-foot">
+        <a class="btn btn-primary btn-glow" href="#rezervare" lang="it">Prenota un tavolo</a>
+        <p>Șos. Nicolae Titulescu 92, Sector 1<br>Luni–vineri <span class="nowrap">10:30–22:00</span><br>Sâmbătă–duminică <span class="nowrap">12:30–22:00</span></p>
+        <a class="link-quiet" href="tel:+40773957224">0773 957 224</a>
+      </div>
+    </div>
+  </dialog>
+
+  <main id="continut">
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <span class="anchor" id="acasa" aria-hidden="true"></span>
+      <div class="hero-media">
+        <video class="hero-video" muted playsinline preload="none" poster="assets/img/hero-poster-start.webp"
+               data-src="assets/video/hero-cannoleria.mp4" data-poster-end="assets/img/hero-poster-end.webp"
+               aria-hidden="true" tabindex="-1"></video>
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="wrap hero-stage">
+        <div class="hero-intro" data-hero-intro>
+          <h1 class="hero-title" id="hero-title" lang="it"><span class="line"><span class="line-inner">L'arte</span></span> <span class="line"><span class="line-inner">della pinsa</span></span></h1>
+          <p class="hero-sub" lang="it">Un piccolo angolo d'Italia, nel cuore di Bucarest.</p>
+        </div>
+
+        <ol class="hero-captions" role="list" aria-label="Cum se face pinsa">
+          <li class="caption" data-caption>
+            <span class="caption-num" aria-hidden="true">01</span>
+            <p class="caption-title" lang="it">La preparazione</p>
+            <p class="caption-text">Aluatul se întinde cu vârful degetelor.</p>
+          </li>
+          <li class="caption" data-caption>
+            <span class="caption-num" aria-hidden="true">02</span>
+            <p class="caption-title" lang="it">Gli ingredienti</p>
+            <p class="caption-text">Sos de roșii și mozzarella, din produse 100% italiene.</p>
+          </li>
+          <li class="caption" data-caption>
+            <span class="caption-num" aria-hidden="true">03</span>
+            <p class="caption-title" lang="it">La tradizione</p>
+            <p class="caption-text">Premiată cea mai bună pinsa romana din România, în 2023 și în 2024.</p>
+          </li>
+          <li class="caption caption-final" data-caption>
+            <span class="caption-num" aria-hidden="true">04</span>
+            <p class="caption-title" lang="it">Il risultato</p>
+            <p class="caption-text">La prânz, între două ședințe. Seara, cât ține conversația.</p>
+          </li>
+        </ol>
+
+        <div class="hero-actions" data-hero-actions>
+          <a class="btn btn-light" data-magnetic href="#meniu" lang="it">Scopri il menù</a>
+          <a class="link-quiet" href="#rezervare" lang="it">Prenota un tavolo</a>
+        </div>
+
+        <div class="hero-meta" data-hero-meta>
+          <p>Șos. Nicolae Titulescu 92<br>Sector 1, București</p>
+          <p>Luni–vineri <span class="nowrap">10:30–22:00</span><br>Sâmbătă–duminică <span class="nowrap">12:30–22:00</span></p>
+          <p class="scroll-cue" lang="en"><span class="scroll-cue-line" aria-hidden="true"></span>Scroll to discover</p>
+        </div>
+
+        <ol class="hero-steps" role="list" aria-hidden="true">
+          <li class="step"><span class="step-bar"><span class="step-fill"></span></span><span class="step-num">01</span><span class="step-name">La preparazione</span></li>
+          <li class="step"><span class="step-bar"><span class="step-fill"></span></span><span class="step-num">02</span><span class="step-name">Gli ingredienti</span></li>
+          <li class="step"><span class="step-bar"><span class="step-fill"></span></span><span class="step-num">03</span><span class="step-name">La tradizione</span></li>
+          <li class="step"><span class="step-bar"><span class="step-fill"></span></span><span class="step-num">04</span><span class="step-name">Il risultato</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <div class="checker-hem" aria-hidden="true"></div>
+
+    <section class="story on-light" id="povestea" aria-labelledby="povestea-title">
+      <div class="wrap story-grid">
+        <div class="story-text">
+          <h2 class="section-title" id="povestea-title" lang="it" data-split>Un tavolo a Titulescu</h2>
+          <p class="lead">O sală mică pe Titulescu, unde pinsa vine la masă cât e caldă și cannolo se umple abia când îl comanzi.</p>
+        </div>
+        <div class="story-collage">
+          <div class="frame frame-main" data-reveal><img src="assets/img/film/film-08-1600.webp" srcset="assets/img/film/film-08-800.webp 800w, assets/img/film/film-08-1600.webp 1600w" sizes="(min-width: 64rem) 50vw, 100vw" width="1600" height="900" loading="lazy" alt="Pinsa cu prosciutto, rucola și parmezan pe un fund de lemn, pe o față de masă în carouri roșii"></div>
+          <div class="frame frame-small" data-reveal><img src="assets/img/film/film-01-800.webp" width="800" height="450" loading="lazy" alt="Mâinile bucătarului întind aluatul de pinsa pe blatul înfăinat"></div>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <p class="statement" data-highlight>Sufrageria italiană a cartierului: o masă la care te așezi la prânz, între două ședințe, și la care rămâi seara, cât ține conversația.</p>
+      </div>
+
+      <div class="wrap facts" data-stagger>
+        <div class="fact">
+          <h3 class="fact-title" lang="it">Premiata</h3>
+          <p>Pinsa Cannoleria a fost premiată cea mai bună pinsa romana din România, în 2023 și în 2024.</p>
+        </div>
+        <div class="fact">
+          <h3 class="fact-title" lang="it">Dall'Italia</h3>
+          <p>Sosul de roșii și mozzarella sunt făcute din produse 100% italiene.</p>
+        </div>
+        <div class="fact">
+          <h3 class="fact-title" lang="it">Fatto da noi</h3>
+          <p>Cannolo se umple pe loc, cu creme făcute de noi. Tiramisù e rețeta pe care Chef Andrea Di Russo a luat-o de la bunica lui.</p>
+        </div>
+      </div>
+
+      <div class="wrap moments">
+        <article class="moment">
+          <div class="frame" data-reveal data-parallax><img src="assets/img/film/film-03-1600.webp" srcset="assets/img/film/film-03-800.webp 800w, assets/img/film/film-03-1600.webp 1600w" sizes="(min-width: 64rem) 45vw, 100vw" width="1600" height="900" loading="lazy" alt="Bucăți de mozzarella puse peste sosul de roșii, pe aluatul crud"></div>
+          <h3 class="moment-title" lang="it">Pranzo</h3>
+          <p>Lucrezi lângă Victoriei, Banu Manta sau Primăria Sectorului 1? Un panino din aluat de pinsa costă 37 de lei, o Margherita 48. Masa e destul de liniștită ca să vorbești cu colegii.</p>
+        </article>
+        <article class="moment">
+          <div class="frame" data-reveal data-parallax><img src="assets/img/film/film-05-1600.webp" srcset="assets/img/film/film-05-800.webp 800w, assets/img/film/film-05-1600.webp 1600w" sizes="(min-width: 64rem) 45vw, 100vw" width="1600" height="900" loading="lazy" alt="Pinsa intră în cuptor, cu flăcările în spate"></div>
+          <h3 class="moment-title" lang="it">Cena</h3>
+          <p>Seara, sala e a celor din cartier: o pinsa de împărțit, un pahar de vin al casei și un tiramisù la final. Suntem deschiși până la 22:00, în fiecare zi.</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true"><div class="ticker-track" data-ticker></div></div>
+
+    <section class="menu" id="meniu" aria-labelledby="meniu-title">
+      <div class="wrap menu-grid">
+        <div class="menu-aside">
+          <h2 class="section-title" id="meniu-title" lang="it" data-split>Il menù</h2>
+          <p class="lead">Meniul pe care îl primești la masă, cu prețuri: pinsa romana, paste al forno, cannoli umpluți pe loc, cafea, spritz și vinuri italiene.</p>
+          <div class="menu-actions">
+            <a class="link-quiet" href="#gusto">Nu știi ce să alegi? Te ajutăm noi</a>
+          </div>
+        </div>
+        <div class="book-stage" data-book-stage>
+          <noscript><p class="menu-error">Meniul se deschide cu JavaScript. Pentru prețuri, sună-ne la <a class="link-quiet" href="tel:+40773957224">0773 957 224</a>.</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="taste on-dark" id="gusto" aria-labelledby="gusto-title">
+      <div class="wrap taste-grid">
+        <div class="taste-ask">
+          <h2 class="section-title" id="gusto-title" lang="it" data-split>Cosa ti va?</h2>
+          <p class="lead">Trei întrebări și îți spunem ce să comanzi, din meniul de mai sus, cu prețurile lui.</p>
+          <form class="taste-form" data-taste>
+            <fieldset class="chips">
+              <legend>Când vii?</legend>
+              <label><input type="radio" name="moment" value="pranz"><span>La prânz</span></label>
+              <label><input type="radio" name="moment" value="seara" checked><span>Seara</span></label>
+              <label><input type="radio" name="moment" value="cafea"><span>La o cafea</span></label>
+            </fieldset>
+            <fieldset class="chips">
+              <legend>Ce ai poftă?</legend>
+              <label><input type="radio" name="crave" value="sarat"><span>Ceva sărat</span></label>
+              <label><input type="radio" name="crave" value="dulce"><span>Ceva dulce</span></label>
+              <label><input type="radio" name="crave" value="ambele" checked><span>Din amândouă</span></label>
+            </fieldset>
+            <fieldset class="chips">
+              <legend>Câți veniți?</legend>
+              <label><input type="radio" name="party" value="1"><span>Doar eu</span></label>
+              <label><input type="radio" name="party" value="2" checked><span>În doi</span></label>
+              <label><input type="radio" name="party" value="grup"><span>Cu prietenii</span></label>
+            </fieldset>
+          </form>
+        </div>
+        <div class="taste-result" aria-live="polite">
+          <ol class="picks" role="list" data-picks></ol>
+          <div class="taste-actions">
+            <a class="btn btn-primary" data-taste-book href="https://wa.me/40773957224">Rezervă cu alegerea asta</a>
+            <button class="btn btn-ghost" type="button" data-taste-menu>Vezi în meniu</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tavolata on-light" id="evenimente" aria-labelledby="evenimente-title">
+      <div class="wrap tavolata-grid">
+        <div>
+          <h2 class="section-title" id="evenimente-title" lang="it" data-split>Tavolata</h2>
+          <p class="lead">Vii cu colegii de birou, cu familia sau cu prietenii? Scrie-ne câți sunteți și ziua, iar noi îți spunem ce masă putem pregăti.</p>
+          <a class="btn btn-primary tavolata-cta" data-group href="https://wa.me/40773957224">Întreabă de o masă pentru grup</a>
+          <ul class="events" role="list" data-events hidden></ul>
+        </div>
+        <div class="trays" data-trays data-stagger></div>
+      </div>
+    </section>
+
+    <section class="gallery on-dark" id="galerie" aria-labelledby="galerie-title">
+      <div class="wrap gallery-head">
+        <h2 class="section-title" id="galerie-title" lang="it" data-split>Dalla cucina</h2>
+        <p class="lead">Aluatul, sosul, mozzarella și pinsa care iese din cuptor, în cadre din filmul nostru.</p>
+      </div>
+      <div class="gallery-viewport" role="region" aria-label="Fotografii din bucătărie" tabindex="0" data-gallery>
+        <ul class="gallery-track" role="list">
+          <li class="shot"><img src="assets/img/film/film-01-1600.webp" srcset="assets/img/film/film-01-800.webp 800w, assets/img/film/film-01-1600.webp 1600w" sizes="(min-width: 64rem) 42vw, 85vw" width="1600" height="900" loading="lazy" alt="Bucătarul apasă aluatul cu vârful degetelor"></li>
+          <li class="shot"><img src="assets/img/film/film-02-1600.webp" srcset="assets/img/film/film-02-800.webp 800w, assets/img/film/film-02-1600.webp 1600w" sizes="(min-width: 64rem) 42vw, 85vw" width="1600" height="900" loading="lazy" alt="Sosul de roșii întins cu lingura pe aluatul crud"></li>
+          <li class="shot"><img src="assets/img/film/film-03-1600.webp" srcset="assets/img/film/film-03-800.webp 800w, assets/img/film/film-03-1600.webp 1600w" sizes="(min-width: 64rem) 42vw, 85vw" width="1600" height="900" loading="lazy" alt="Mozzarella pusă cu mâna peste sosul de roșii"></li>
+          <li class="shot"><img src="assets/img/film/film-04-1600.webp" srcset="assets/img/film/film-04-800.webp 800w, assets/img/film/film-04-1600.webp 1600w" sizes="(min-width: 64rem) 42vw, 85vw" width="1600" height="900" loading="lazy" alt="Pinsa crudă pe lopată, în fața cuptorului"></li>
+          <li class="shot"><img src="assets/img/film/film-05-1600.webp" srcset="assets/img/film/film-05-800.webp 800w, assets/img/film/film-05-1600.webp 1600w" sizes="(min-width: 64rem) 42vw, 85vw" width="1600" height="900" loading="lazy" alt="Pinsa intră în cuptor, cu flăcările în spate"></li>
+          <li class="shot"><img src="assets/img/film/film-06-1600.webp" srcset="assets/img/film/film-06-800.webp 800w, assets/img/film/film-06-1600.webp 1600w" sizes="(min-width: 64rem) 42vw, 85vw" width="1600" height="900" loading="lazy" alt="Pinsa coaptă, cu marginea rumenă, scoasă pe un fund de lemn"></li>
+          <li class="shot"><img src="assets/img/film/film-07-1600.webp" srcset="assets/img/film/film-07-800.webp 800w, assets/img/film/film-07-1600.webp 1600w" sizes="(min-width: 64rem) 42vw, 85vw" width="1600" height="900" loading="lazy" alt="Felii de prosciutto și rucola puse pe pinsa caldă"></li>
+          <li class="shot"><img src="assets/img/film/film-08-1600.webp" srcset="assets/img/film/film-08-800.webp 800w, assets/img/film/film-08-1600.webp 1600w" sizes="(min-width: 64rem) 42vw, 85vw" width="1600" height="900" loading="lazy" alt="Pinsa gata, pe fața de masă în carouri roșii"></li>
+        </ul>
+      </div>
+      <div class="wrap"><div class="gallery-progress" aria-hidden="true"><span data-gallery-progress></span></div></div>
+    </section>
+
+    <section class="reserve on-light" id="rezervare" aria-labelledby="rezervare-title">
+      <div class="wrap">
+        <h2 class="section-title" id="rezervare-title" lang="it" data-split>Prenota un tavolo</h2>
+        <p class="lead">Alegi ziua și ora, iar cererea pleacă la noi pe WhatsApp. Masa e a ta după ce îți răspundem acolo.</p>
+        <div class="planner" data-planner>
+          <aside class="planner-side">
+            <img class="planner-logo" src="assets/img/logo-cannoleria.png" width="236" height="116" alt="Cannoleria, La tradizione continua" loading="lazy">
+            <p class="planner-name">Masă la Cannoleria Titulescu</p>
+            <p class="planner-note">Cerere de rezervare. Îți răspundem pe WhatsApp.</p>
+            <dl class="planner-summary">
+              <div><dt>Persoane</dt><dd data-sum-people>Alege</dd></div>
+              <div><dt>Ziua</dt><dd data-sum-date>Alege</dd></div>
+              <div><dt>Ora</dt><dd data-sum-time>Alege</dd></div>
+            </dl>
+            <p class="planner-hours">Luni–vineri <span class="nowrap">10:30–22:00</span><br>Sâmbătă–duminică <span class="nowrap">12:30–22:00</span></p>
+            <p class="planner-call">Preferi să suni? <a class="link-quiet" href="tel:+40773957224">0773 957 224</a></p>
+          </aside>
+          <div class="planner-main" data-planner-main>
+            <noscript><p>Programarea merge cu JavaScript. Scrie-ne pe WhatsApp sau sună la 0773 957 224.</p></noscript>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq on-dark" id="intrebari" aria-labelledby="intrebari-title">
+      <div class="wrap faq-grid">
+        <h2 class="section-title" id="intrebari-title" lang="it" data-split>Domande</h2>
+        <div class="faq-list">
+          <details>
+            <summary>Cum rezerv o masă?</summary>
+            <div class="faq-a"><p>Din programatorul de mai sus sau direct pe WhatsApp, la 0773 957 224. Masa e rezervată după ce îți răspundem.</p></div>
+          </details>
+          <details>
+            <summary>Care e programul?</summary>
+            <div class="faq-a"><p>De luni până vineri, între 10:30 și 22:00. Sâmbătă și duminică, între 12:30 și 22:00.</p></div>
+          </details>
+          <details>
+            <summary>Cât costă o pinsa?</summary>
+            <div class="faq-a"><p>Pinsa romana costă între 48 și 62 de lei, pinsa gourmet și cea cu fructe de mare între 58 și 64 de lei. Toate prețurile sunt în meniu.</p></div>
+          </details>
+          <details>
+            <summary>Aveți preparate vegane sau de post?</summary>
+            <div class="faq-a"><p>Da. Meniul are o pagină de pinsa vegană, una de pinsa de post și un panino vegan.</p></div>
+          </details>
+          <details>
+            <summary>Unde găsesc alergenii?</summary>
+            <div class="faq-a"><p>Pe ultima pagină a meniului. Dacă ai o alergie, spune-ne înainte să comanzi. Unele produse pot fi congelate, în funcție de sezon.</p></div>
+          </details>
+          <details>
+            <summary>Putem veni cu un grup?</summary>
+            <div class="faq-a"><p>Scrie-ne pe WhatsApp câți sunteți și ziua, iar noi îți spunem ce masă putem pregăti.</p></div>
+          </details>
+          <details>
+            <summary>Unde vă găsesc?</summary>
+            <div class="faq-a"><p>Pe Șos. Nicolae Titulescu 92, în Sectorul 1. Harta e mai jos.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact" aria-labelledby="contact-title">
+    <div class="wrap footer-grid">
+      <h2 class="section-title footer-title" id="contact-title" lang="it" data-split>Vieni a trovarci</h2>
+      <div class="footer-col">
+        <h3 class="footer-label">Adresa</h3>
+        <p>Șos. Nicolae Titulescu 92<br>Sector 1, București</p>
+        <a class="link-quiet" href="https://www.google.com/maps/search/?api=1&amp;query=Cannoleria%20Titulescu%2C%20%C8%98os.%20Nicolae%20Titulescu%2092%2C%20Bucure%C8%99ti" target="_blank" rel="noopener">Indicații în Google Maps</a>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-label">Program</h3>
+        <p>Luni–vineri <span class="nowrap">10:30–22:00</span><br>Sâmbătă–duminică <span class="nowrap">12:30–22:00</span></p>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-label">Rezervări</h3>
+        <p><a class="link-quiet" data-whatsapp href="https://wa.me/40773957224">WhatsApp</a><br>
+          <a class="link-quiet" href="tel:+40773957224">0773 957 224</a><br>
+          <a class="link-quiet" href="mailto:titulescu@cannoleria.ro">titulescu@cannoleria.ro</a></p>
+      </div>
+      <img class="footer-logo" src="assets/img/logo-cannoleria.png" width="236" height="116" alt="Cannoleria, La tradizione continua" loading="lazy">
+      <div class="map-frame">
+        <iframe title="Hartă: Cannoleria Titulescu, Șos. Nicolae Titulescu 92" src="https://www.google.com/maps?q=Cannoleria%20Titulescu%2C%20%C8%98os.%20Nicolae%20Titulescu%2092%2C%20Bucure%C8%99ti&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <p class="footer-reviews">Ai fost la noi? <a class="link-quiet" href="https://www.google.com/maps/search/?api=1&amp;query=Cannoleria%20Titulescu%2C%20%C8%98os.%20Nicolae%20Titulescu%2092%2C%20Bucure%C8%99ti" target="_blank" rel="noopener">Citește și lasă recenzii pe Google</a></p>
+    </div>
+  </footer>
+
+  <nav class="action-bar" aria-label="Rezervare rapidă" data-action-bar hidden>
+    <a class="btn btn-primary" href="#rezervare">Rezervă o masă</a>
+    <a class="btn btn-ghost" href="tel:+40773957224">Sună</a>
+  </nav>
+</body>
+</html>

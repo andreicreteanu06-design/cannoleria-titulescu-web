@@ -1,0 +1,294 @@
+{
+  "source": "Meniul tipărit din local (7 fotografii trimise de Cannoleria Titulescu)",
+  "retrieved": "2026-12-18",
+  "note": "Transcris de pe meniul tipărit. Prețuri în lei. Gramajul și volumul sunt în câmpul size; greșelile de tipar evidente (Trebbiano, Cappuccino, Corretto) sunt corectate. Creveți A.O.P. apare și pe cardul La scarpetta cu 53 lei și 350 g; aici e varianta din meniul principal.",
+  "allergens": {
+    "intro": "Conform Directivei 2000/13/CE a Parlamentului European și a Consiliului din 20 martie 2000, alergenii din alimente se pot încadra în următoarele grupe:",
+    "groups": [
+      "cereale care conțin gluten (grâu, secară, orz, ovăz, grâu spelt, grâu mare sau hibrizi ai acestora) și produse derivate",
+      "crustacee și produse derivate",
+      "ouă și produse derivate",
+      "pește și produse derivate",
+      "arahide și produse derivate",
+      "soia și produse derivate",
+      "lapte și produse derivate",
+      "fructe cu coajă lemnoasă",
+      "țelină și produse derivate",
+      "muștar și produse derivate",
+      "semințe de susan și produse derivate",
+      "dioxid de sulf și sulfiți în concentrații mai mari de 10 mg/kg sau 10 mg/litru",
+      "lupin și produse derivate",
+      "moluște și produse derivate"
+    ],
+    "notice": "Dacă suferiți de o alergie, vă rugăm să cereți informații suplimentare înainte de a comanda. Unele produse pot fi congelate, în funcție de sezon."
+  },
+  "chapters": [
+    {
+      "id": "pinsa",
+      "name": "Pinsa",
+      "sections": [
+        {
+          "title": "Pinsa romana",
+          "items": [
+            { "name": "Margherita", "desc": "Sos de roșii și mozzarella", "size": "380 g", "price": 48 },
+            { "name": "Napoli", "desc": "Sos de roșii, mozzarella, anșoa și oregano", "size": "390 g", "price": 58 },
+            { "name": "Diavola", "desc": "Sos de roșii, mozzarella, salam picant ventricina, peperoncino și pătrunjel", "size": "450 g", "price": 59 },
+            { "name": "Cotto și funghi", "desc": "Mozzarella, prosciutto cotto, ciuperci și pătrunjel", "size": "450 g", "price": 58 },
+            { "name": "Crudo", "desc": "Sos de roșii, mozzarella, rucola, roșii cherry, prosciutto crudo, parmezan și ulei de măsline", "size": "490 g", "price": 62 },
+            { "name": "Boscaiola", "desc": "Mozzarella, ciuperci, salsiccia romana (cârnați proaspeți ca la Roma), piper și pătrunjel", "size": "440 g", "price": 62 },
+            { "name": "4 Formaggi", "desc": "Mozzarella, gorgonzola, mix de parmezan parmigiano reggiano, pecorino romano și edam", "size": "400 g", "price": 58 },
+            { "name": "Ortolana", "desc": "Mozzarella, pecorino, zucchine, vinete, ardei copți, piper și pătrunjel", "size": "400 g", "price": 56 },
+            { "name": "Salsiccia și cartofi la cuptor", "desc": "Mozzarella, cremă de trufe, salsiccia romana (cârnați proaspeți ca la Roma), cartofi cu rozmarin, parmezan și pătrunjel", "size": "460 g", "price": 60 },
+            { "name": "Basilico, burrata și roșii cherry", "desc": "Sos de roșii, burrata artizanală, busuioc, roșii cherry, ulei de măsline", "size": "400 g", "price": 56 }
+          ]
+        },
+        {
+          "title": "Pinsa gourmet",
+          "items": [
+            { "name": "Salsiccia, pecorino și sparanghel", "desc": "Mozzarella, salsiccia romana (cârnați proaspeți ca la Roma), cremă de sparanghel, parmezan, pecorino și piper", "size": "450 g", "price": 60 },
+            { "name": "Vinete, salam picant", "desc": "Mozzarella, vinete, salam picant, cremă burrata artizanală, oregano, pătrunjel și peperoncino", "size": "490 g", "price": 62 },
+            { "name": "Trufe, cotto", "desc": "Mozzarella, cremă de trufe, prosciutto cotto, cremă burrata artizanală, pătrunjel și peperoncino", "size": "450 g", "price": 64 },
+            { "name": "Anșoa și zucchine", "desc": "Mozzarella, anșoa, zucchine, parmezan parmigiano reggiano, piper și pătrunjel", "size": "380 g", "price": 58 },
+            { "name": "Gricia", "desc": "Mozzarella, guanciale, pecorino romano, mix de parmezan parmigiano reggiano, piper și pătrunjel", "size": "420 g", "price": 64 },
+            { "name": "Speck și zucchine", "desc": "Mozzarella, speck, gorgonzola, zucchine, mix de parmezan parmigiano reggiano", "size": "450 g", "price": 64 },
+            { "name": "Mortadella pistacchio e burrata", "desc": "Mozzarella, mortadella, cremă de burrata artizanală, pesto de fistic și pătrunjel", "size": "470 g", "price": 64 },
+            { "name": "Guanciale și cartofi la cuptor", "desc": "Mozzarella, guanciale, cartofi la cuptor cu rozmarin, parmezan, piper și pătrunjel", "size": "490 g", "price": 64 },
+            { "name": "Tonno", "desc": "Ton, sos de roșii, salată iceberg, ceapă roșie, maioneză, pătrunjel", "size": "440 g", "price": 62 }
+          ]
+        },
+        {
+          "title": "Pinsa cu fructe de mare",
+          "items": [
+            { "name": "Trufe, creveți și burrata", "desc": "Mozzarella, cremă de trufe, creveți, cremă de burrata artizanală, peperoncino și pătrunjel", "size": "475 g", "price": 64 },
+            { "name": "Creveți, pesto de fistic și burrata", "desc": "Mozzarella, creveți, pesto de fistic, cremă de burrata artizanală, pătrunjel", "size": "500 g", "price": 64 },
+            { "name": "Creveți, cremă de trufe și zucchine", "desc": "Cremă de trufe, creveți, zucchine, roșii cherry, pătrunjel și peperoncino", "size": "450 g", "price": 64 }
+          ]
+        },
+        {
+          "title": "Pinsa vegană",
+          "items": [
+            { "name": "Focaccia", "desc": "Rozmarin și ulei de măsline", "size": "220 g", "price": 23 },
+            { "name": "Vegana", "desc": "Cremă de sparanghel, ciuperci, vinete, zucchine, ardei copt și pătrunjel", "size": "400 g", "price": 58 },
+            { "name": "Cartofi și cremă de trufe", "desc": "Cartofi la cuptor cu rozmarin, cremă de trufe, piper și pătrunjel", "size": "320 g", "price": 56 },
+            { "name": "Ulei picant", "price": 5 }
+          ]
+        },
+        {
+          "title": "Pinsa de post",
+          "items": [
+            { "name": "Marinara", "desc": "Sos de roșii, usturoi și oregano", "size": "320 g", "price": 48 },
+            { "name": "Vegana", "desc": "Cremă de sparanghel, ciuperci, vinete, zucchine, ardei copt și pătrunjel", "size": "400 g", "price": 58 },
+            { "name": "Vinete și pesto de pătrunjel", "desc": "Sos de roșii, vinete, roșii cherry, usturoi și pătrunjel", "size": "400 g", "price": 52 },
+            { "name": "Cartofi și trufe", "desc": "Cartofi la cuptor, cremă de trufe, piper și pătrunjel", "size": "400 g", "price": 56 },
+            { "name": "Ciuperci și pesto de pătrunjel", "desc": "Sos de roșii, ciuperci, usturoi și pătrunjel", "size": "350 g", "price": 52 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "panino",
+      "name": "Panino",
+      "sections": [
+        {
+          "title": "Panino din aluat de pinsa",
+          "items": [
+            { "name": "Panino Picante", "desc": "Salam picant ventricina, rucola, vinete, cremă de burrata artizanală, ardei copt, sos verde", "size": "200 g", "price": 37 },
+            { "name": "Panino Porchetta", "desc": "Porchetta, cremă de burrata artizanală, cremă de cartofi, sos verde", "size": "250 g", "price": 37 },
+            { "name": "Panino Mortadella", "desc": "Mortadella, cremă de burrata artizanală, baby spanac, pesto de fistic", "size": "260 g", "price": 37 },
+            { "name": "Vegan", "desc": "Cremă de ardei copți, ciuperci, zucchine, vinete, sos verde, rucola", "size": "220 g", "price": 37 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "antipasti",
+      "name": "Antipasti & salate",
+      "sections": [
+        {
+          "title": "Antipasti & salate",
+          "items": [
+            { "name": "Antipasto all’italiana", "desc": "Rucola, prosciutto crudo, prosciutto cotto, salam picant ventricina, pecorino, măsline verzi, roșii semi dry și focaccia", "size": "300 g", "price": 56 },
+            { "name": "Salată Tricolore", "desc": "Rucola, salată iceberg, baby spanac, roșii cherry, cremă de burrata artizanală, oțet balsamic, ulei de măsline, oregano și focaccia", "size": "280 g", "price": 42 },
+            { "name": "Salată Crudo", "desc": "Rucola, roșii cherry, prosciutto crudo, baby spanac, salată iceberg, Grana Padano felii, ulei de măsline, suc de lămâie și focaccia", "size": "280 g", "price": 42 },
+            { "name": "Salată cu creveți", "desc": "Rucola, baby spanac, salată iceberg, creveți, roșii semi dry, ceapă roșie, peperoncino, lămâie, ulei de măsline și focaccia", "size": "240 g", "price": 48 },
+            { "name": "Măsline siciliene", "size": "100 g", "price": 17 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forno",
+      "name": "Al forno",
+      "sections": [
+        {
+          "title": "Al forno",
+          "items": [
+            { "name": "Lasagna alla bolognese", "desc": "Sos de roșii, paste de ou, carne de vită și porc, mozzarella, mix de parmezan Grana Padano, sos beșamel și condimente", "size": "320 g", "price": 56 },
+            { "name": "Ravioli", "desc": "Paste umplute cu rasol de vită, cremă de pecorino și piper", "size": "300 g", "price": 55 },
+            { "name": "Agnolotti", "desc": "Paste umplute cu burrata și busuioc în sos de roșii", "size": "320 g", "price": 55 },
+            { "name": "Agnolotti pistacchio e burrata", "desc": "Paste umplute cu burrata, sos de roșii, busuioc și pesto de fistic", "size": "330 g", "price": 58 },
+            { "name": "Cannelloni cu ricotta și spanac", "desc": "Paste umplute cu ricotta și spanac", "size": "450 g", "price": 55 },
+            { "name": "Creveți A.O.P.", "desc": "Creveți, usturoi, ulei de măsline, peperoncino și focaccia", "size": "200 g", "price": 54 },
+            { "name": "Parmigiana de vinete", "desc": "Sos de roșii, mozzarella, parmezan, vinete și condimente, focaccia", "size": "350 g", "price": 52 },
+            { "name": "Arrosticini de oaie", "desc": "Frigărui tradiționale din zona Abruzzo, focaccia", "size": "220 g", "price": 53 },
+            { "name": "Ossobuco de vită", "desc": "Ossobuco în sos de hribi, Grana Padano, lapte, unt, smântână, făină de orez și focaccia", "size": "400 g", "price": 74 },
+            { "name": "Cartofi la cuptor", "desc": "Cartofi la cuptor cu rozmarin", "size": "150 g", "price": 18 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dolci",
+      "name": "Dolci & gelato",
+      "sections": [
+        {
+          "title": "Dolci",
+          "items": [
+            { "name": "Cannolo sicilian", "desc": "Umplut pe loc cu creme proaspete făcute de noi. Întrebați de gusturile zilei.", "size": "100 g", "price": 26 },
+            { "name": "Mini cannoli, 12 bucăți, 4 arome", "price": 100 },
+            { "name": "Mini cannoli, 20 bucăți, 5 arome", "price": 140 },
+            { "name": "Tiramisù autentic", "desc": "Rețetă preluată de Chef Andrea Di Russo de la bunica lui", "size": "130 g", "price": 28 },
+            { "name": "Profiterol italian", "desc": "Cu ciocolată gianduia și vanilie", "size": "130 g", "price": 25 },
+            { "name": "Babà napoletan", "desc": "Desert din zona Napoli, însiropat în rom (clasic) sau cu cremă de fistic", "size": "230 g", "price": 32 },
+            { "name": "Torta della nonna", "desc": "Cu muguri de pin și cremă de vanilie", "size": "100 g", "price": 24 },
+            { "name": "Tartă cu lămâie", "desc": "Cu cremă de lămâie", "size": "100 g", "price": 24 },
+            { "name": "Millefoglie", "desc": "Cu cremă de ricotta și cremă de vanilie", "size": "200 g", "price": 30 },
+            { "name": "Desertul zilei", "desc": "Întrebați ce aromă avem azi", "size": "130 g", "price": 28 }
+          ]
+        },
+        {
+          "title": "Gelato",
+          "items": [
+            { "name": "Sapori d’Italia", "desc": "Întrebați ce arome avem azi", "size": "135 g", "price": 36 },
+            { "name": "Affogato al caffè", "desc": "Espresso, înghețată", "size": "110 g", "price": 34 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "caffe",
+      "name": "Caffè & bar",
+      "sections": [
+        {
+          "title": "Espresso",
+          "items": [
+            { "name": "Espresso", "size": "30 ml", "price": 12 },
+            { "name": "Espresso doppio", "size": "60 ml", "price": 18 },
+            { "name": "Espresso tonic", "desc": "Espresso, apă tonică, gheață", "size": "150 ml", "price": 21 },
+            { "name": "Cappuccino", "desc": "Espresso, lapte", "size": "140 ml", "price": 18 },
+            { "name": "Caffè macchiato", "desc": "Espresso, lapte", "size": "35 ml", "price": 13 },
+            { "name": "Caffè corretto cu digestiv", "desc": "Espresso, grappa sau sambuca", "size": "50 ml", "price": 18 },
+            { "name": "Caffè latte", "desc": "Espresso, lapte", "size": "180 ml", "price": 21 },
+            { "name": "Caffè latte mandorla", "desc": "Espresso doppio, lapte, sirop de migdale, gheață", "size": "180 ml", "price": 22 },
+            { "name": "Ceai", "desc": "Întrebați ce arome avem", "size": "200 ml", "price": 17 }
+          ]
+        },
+        {
+          "title": "Bar fără alcool",
+          "items": [
+            { "name": "Apă plată sau minerală italiană", "size": "250 ml / 750 ml", "price": "12 / 25" },
+            { "name": "San Pellegrino, apă tonică", "size": "200 ml", "price": 14 },
+            { "name": "Pepsi / Pepsi Max", "size": "250 ml", "price": 17 },
+            { "name": "Cola siciliană", "size": "270 ml", "price": 18 },
+            { "name": "Succo di frutta", "desc": "Suc de fructe (produs ambalat). Întrebați ce arome avem.", "size": "330 ml", "price": 18 },
+            { "name": "Cocco e limone", "desc": "Suc de cocos și lime", "size": "270 ml", "price": 18 },
+            { "name": "Limonadă clasică", "desc": "Apă, suc de lămâie, sirop de zahăr, gheață", "size": "350 ml", "price": 23 },
+            { "name": "Limonadă fragola", "desc": "Apă, suc de lămâie, sirop de fragola, gheață", "size": "350 ml", "price": 25 },
+            { "name": "Limonadă siciliană", "desc": "Apă, suc de lămâie, sirop de zahăr, Sanbitter, apă tonică, gheață", "size": "350 ml", "price": 25 },
+            { "name": "Limonadă milaneză", "desc": "Apă, suc de lămâie, sirop de zahăr, sirop de migdale, Crodino, apă tonică, gheață", "size": "350 ml", "price": 25 }
+          ]
+        },
+        {
+          "title": "Cocktailuri fără alcool",
+          "items": [
+            { "name": "Hugo Zero", "desc": "Sirop de soc, prosecco 0, apă minerală, lime, gheață", "size": "250 ml", "price": 38 },
+            { "name": "Limoncello Spritz Zero", "desc": "Limoncello 0, prosecco 0, apă minerală, felie de lămâie, gheață", "size": "250 ml", "price": 38 },
+            { "name": "Arancia Spritz Zero", "desc": "Aperitiv 0, prosecco 0, apă minerală, felie de portocală, gheață", "size": "250 ml", "price": 38 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aperitivo",
+      "name": "Aperitivo & cocktail",
+      "sections": [
+        {
+          "title": "Aperitivo Cannoleria",
+          "items": [
+            { "name": "Chinotto aperitiv", "desc": "Cu portocale amare din Sicilia", "size": "200 ml", "price": 17 },
+            { "name": "Crodino aperitiv", "desc": "Ierburi, rădăcini, cel mai popular aperitiv din Italia", "size": "100 ml", "price": 15 },
+            { "name": "Sanbitter aperitiv", "desc": "Un bitter fără alcool", "size": "100 ml", "price": 15 }
+          ]
+        },
+        {
+          "title": "Prosecco & frizzante",
+          "items": [
+            { "name": "Prosecco la pahar", "size": "150 ml", "price": 21 },
+            { "name": "Grande Vento", "desc": "Extra dry", "size": "200 ml", "price": 25 },
+            { "name": "Foss Marai D.O.C.G.", "desc": "Brut", "size": "750 ml", "price": 180 },
+            { "name": "Camul D.O.C.G.", "desc": "Extra dry", "size": "750 ml", "price": 175 }
+          ]
+        },
+        {
+          "title": "Spritz & gin",
+          "items": [
+            { "name": "Gin tonic clasic", "desc": "Gin italian, apă tonică, lime, piper, rozmarin, gheață", "size": "250 ml", "price": 38 },
+            { "name": "Fresco Gin", "desc": "Gin italian, lichior de soc, apă tonică, busuioc, gheață", "size": "250 ml", "price": 38 },
+            { "name": "Blackcurrant Gin", "desc": "Gin italian infuzat cu coacăze, apă tonică, mentă, gheață", "size": "250 ml", "price": 38 },
+            { "name": "Clementine Gin", "desc": "Gin italian infuzat cu clementine, apă tonică, felie de portocală, gheață", "size": "250 ml", "price": 38 },
+            { "name": "Frutti di Bosco Gin", "desc": "Gin italian infuzat cu fructe de pădure, apă tonică, mentă, gheață", "size": "250 ml", "price": 38 },
+            { "name": "Vino Spritz", "desc": "Vinul casei alb, lichior de piersică, suc de lămâie, apă minerală, felie de lămâie, gheață", "size": "250 ml", "price": 38 },
+            { "name": "Aperol Siciliano", "desc": "Aperol, prosecco, suc de portocale roșii, felie de portocală, gheață", "size": "250 ml", "price": 38 },
+            { "name": "Dolce Negroni", "desc": "Gin italian infuzat cu clementine, Campari, vermouth rosso, felie de portocală, gheață", "size": "90 ml", "price": 38 },
+            { "name": "Sarti Spritz", "desc": "Sarti, prosecco, apă minerală, felie de lime, gheață", "size": "250 ml", "price": 38 },
+            { "name": "Aperol / Campari / Limoncello Spritz", "desc": "Aperol, Campari sau Limoncello, prosecco, apă minerală, felie de portocală sau lămâie, gheață", "size": "250 ml", "price": 38 },
+            { "name": "Negroni clasic / Sbagliato", "desc": "Gin sau prosecco, Campari, vermouth rosso, felie de portocală, gheață", "size": "90 ml", "price": 38 },
+            { "name": "Hugo", "desc": "Prosecco, sirop de soc, mentă, lime, apă minerală, gheață", "size": "250 ml", "price": 38 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vino",
+      "name": "Vini, birre & digestivi",
+      "sections": [
+        {
+          "title": "Vinul casei",
+          "lead": "Chardonnay Trevenezie, Cabernet Sauvignon Veneto, Raboso",
+          "items": [
+            { "name": "Vin la pahar", "desc": "Alb, roșu sau rosé", "size": "150 ml", "price": 22 },
+            { "name": "Vin la carafă", "desc": "Alb, roșu sau rosé", "size": "500 ml", "price": 43 }
+          ]
+        },
+        {
+          "title": "Vin la sticlă",
+          "items": [
+            { "name": "Cantina Frentana, „Una storia dal sapore antico”", "desc": "Alb: Trebbiano d’Abruzzo sau Pecorino Abruzzo D.O.C. Roșu: Montepulciano d’Abruzzo. Rosé: Cerasuolo d’Abruzzo.", "size": "750 ml", "price": 125 },
+            { "name": "Morellino di Scansano D.O.C.G.", "desc": "Roșu, Sangiovese Roggiano", "size": "750 ml", "price": 155 },
+            { "name": "Mirata Fiano D.O.P.", "desc": "Alb, Sannio", "size": "750 ml", "price": 140 },
+            { "name": "Cantine Leonardo da Vinci", "desc": "Alb: Trebbiano Duomo di Faenza 1502. Roșu: Sangiovese Riserva Roca di Casena 1502. Rosé: Sangiovese Portocanale 1502.", "size": "750 ml", "price": 125 }
+          ]
+        },
+        {
+          "title": "Bere",
+          "items": [
+            { "name": "Messina, cristalli di sale", "desc": "Bere siciliană cu cristale de sare", "size": "500 ml", "price": 25 },
+            { "name": "Ichnusa", "desc": "Bere blondă nefiltrată din Sardinia", "size": "500 ml", "price": 25 },
+            { "name": "Raffo Grezza", "desc": "Bere blondă nefiltrată din Puglia", "size": "450 ml", "price": 25 },
+            { "name": "Birra Moretti Draft", "size": "400 ml", "price": 18 },
+            { "name": "Peroni Nastro Azzurro", "desc": "Cu sau fără alcool", "size": "330 ml", "price": 17 },
+            { "name": "Bere cu ghimbir fără alcool", "size": "270 ml", "price": 16 }
+          ]
+        },
+        {
+          "title": "Digestive",
+          "items": [
+            { "name": "Limoncello, Grappa, Sambuca, Amaro, Amaretto, Fernet, Brandy Vecchia Romagna", "size": "50 ml", "price": 20 },
+            { "name": "Whiskey", "size": "50 ml", "price": 25 },
+            { "name": "Vodka", "size": "50 ml", "price": 20 }
+          ]
+        }
+      ]
+    }
+  ]
+}

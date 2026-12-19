@@ -1,0 +1,305 @@
+/* The hem of the tablecloth from the film's last frame, cut between the hero and the menu. */
+.checker-hem {
+  height: 0.875rem;
+  background: repeating-conic-gradient(var(--burgundy) 0 25%, var(--cream) 0 50%) 0 0 / 1.75rem 1.75rem;
+}
+
+/* Menu: the printed menu as a book on a cream tablecloth. The only red is the cover. */
+.menu {
+  --cream-line: rgb(36 33 31 / 0.22); /* quiet-link track, retuned for a light ground */
+  --paper: #FBF6EC;
+  --ease-flip: cubic-bezier(0.55, 0.08, 0.25, 1);
+  position: relative;
+  overflow-x: clip; /* a page turning toward the reader may reach past the edge on a phone */
+  padding-block: var(--space-2xl);
+  background: var(--cream) repeating-conic-gradient(rgb(85 30 38 / 0.035) 0 25%, transparent 0 50%) 0 0 / 3.5rem 3.5rem;
+  color: var(--espresso);
+}
+.menu-grid { display: grid; gap: var(--space-xl); align-items: center; }
+.menu-aside .lead { margin-top: var(--space-m); color: var(--espresso-soft); }
+.menu-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-m); margin-top: var(--space-l); }
+.menu-error { color: var(--espresso-soft); }
+@media (min-width: 80rem) {
+  .menu-grid { grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); }
+}
+
+/* The paper follows the screen: as tall as the viewport allows, two pages wide, one on phones. */
+.book-stage {
+  --page-w: min(27rem, calc((100svh - 13rem) / 1.42));
+  --page-h: calc(var(--page-w) * 1.42);
+  display: grid;
+  justify-items: center;
+  gap: var(--space-m);
+  perspective: 2600px;
+}
+@media (max-width: 79.99rem) {
+  .book-stage { --page-w: min(27rem, calc((100vw - 2 * var(--gutter)) / 2), calc((100svh - 13rem) / 1.42)); }
+}
+/* A phone page is a little taller than A-paper, closer to the screen it sits on. */
+@media (max-width: 39.99rem) {
+  .book-stage {
+    --page-w: min(calc(100vw - 2 * var(--gutter)), calc((100svh - 11rem) / 1.5));
+    --page-h: calc(var(--page-w) * 1.5);
+  }
+}
+
+/* One flat shadow under the book, outside the 3D scene: per-page shadows rasterise into steps. */
+.book-shadow {
+  grid-area: 1 / 1;
+  width: var(--page-w);
+  height: var(--page-h);
+  border-radius: 4px;
+  box-shadow: 0 1.75rem 3rem -1.25rem rgb(36 33 31 / 0.55), 0 0.25rem 0.75rem rgb(36 33 31 / 0.12);
+  transition: width 800ms var(--ease-flip);
+}
+.book-stage[data-state="open"]:not([data-mode="single"]) .book-shadow { width: calc(var(--page-w) * 2); }
+.book {
+  grid-area: 1 / 1;
+  position: relative;
+  width: calc(var(--page-w) * 2);
+  height: var(--page-h);
+  transform-style: preserve-3d;
+  touch-action: pan-y;
+  user-select: none;
+  transition: translate 800ms var(--ease-flip);
+}
+/* The book takes focus only to keep the arrow keys alive after a contents jump; the page status speaks for it. */
+.book:focus { outline: none; }
+/* Closed, the cover sits in the middle; open, the spread does; at the end, the back cover. */
+.book[data-state="closed"] { translate: calc(var(--page-w) * -0.5) 0; }
+.book[data-state="end"] { translate: calc(var(--page-w) * 0.5) 0; }
+.book[data-mode="single"] { width: var(--page-w); translate: none; }
+
+.leaf {
+  position: absolute;
+  inset: 0 0 0 50%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  cursor: pointer;
+  transition: transform 900ms var(--ease-flip), rotate 500ms var(--ease-out);
+}
+.book[data-mode="single"] .leaf { inset: 0; }
+/* On a phone a turned page has nowhere to lie: it leaves the screen, then hides once the turn ends. */
+.book[data-mode="single"] .leaf.is-turned { visibility: hidden; transition: transform 900ms var(--ease-flip), visibility 0s 900ms; }
+.face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.face-back { transform: rotateY(180deg); }
+
+/* An invitation to open: the cover lifts once on arrival, and a little under a hovering pointer. */
+@keyframes cover-peek { 40% { rotate: y -16deg; } }
+.leaf.is-peeking { animation: cover-peek 1.4s var(--ease-in-out) 0.3s; }
+@media (hover: hover) and (pointer: fine) {
+  .book[data-state="closed"] .leaf:first-child:hover { rotate: y -7deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .book, .leaf, .book-shadow, .book[data-mode="single"] .leaf.is-turned { transition: none; }
+  .leaf.is-peeking { animation: none; }
+}
+
+/* Paper: the inner edge darkens toward the spine, like a bound page. */
+.page {
+  padding: 2.25rem 2rem 2.75rem;
+  background: var(--paper);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+.face-front.page { background-image: linear-gradient(90deg, rgb(36 33 31 / 0.13), transparent 2.5rem); border-radius: 0 3px 3px 0; }
+.face-back.page { background-image: linear-gradient(270deg, rgb(36 33 31 / 0.13), transparent 2.5rem); border-radius: 3px 0 0 3px; }
+.book[data-mode="single"] .page { border-radius: 3px; padding: 1.75rem 1.25rem 2.5rem; }
+/* The contents keep 44px rows for thumbs, so their page gives up some margin instead. */
+.book .page.page-toc { padding-block: 1.5rem 1.25rem; }
+.page-toc .folio { display: none; }
+.book[data-mode="single"] .page-toc .chapter-title { font-size: 1.5rem; }
+
+.chapter-title {
+  margin-bottom: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.875rem;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--burgundy);
+}
+.sect-title {
+  margin: 1rem 0 0.5rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid rgb(85 30 38 / 0.22);
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.chapter-title + .sect-title { margin-top: 0.5rem; }
+.sect-lead { margin: -0.15rem 0 0.5rem; font-size: 0.8125rem; color: var(--espresso-soft); }
+
+.dish { margin-bottom: 0.55rem; }
+.dish-line, .toc button { display: flex; align-items: baseline; gap: 0.4rem; }
+.dish-line { font-size: 0.9375rem; font-weight: 600; line-height: 1.25; }
+.dish-leader { flex: 1 1 1rem; min-width: 1rem; border-bottom: 1px dotted rgb(36 33 31 / 0.35); translate: 0 -0.25em; }
+.dish-price, .toc-page { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dish-price { color: var(--burgundy); }
+.dish-desc { margin-top: 0.1rem; font-size: 0.8125rem; line-height: 1.4; color: var(--espresso-soft); text-wrap: pretty; }
+
+.toc { margin-top: 0.25rem; }
+.toc button {
+  width: 100%;
+  /* 44px rows, shrinking only on the smallest phones so nine chapters still fit one page. */
+  min-height: clamp(2rem, calc((var(--page-h) - 5.5rem) / 9), 2.75rem);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  text-align: start;
+  cursor: pointer;
+  transition: color var(--dur-ui) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .toc button:hover { color: var(--burgundy); }
+}
+
+.allergen-intro, .allergen-notice { margin-bottom: 0.5rem; font-size: 0.8125rem; color: var(--espresso-soft); }
+.allergen-notice { margin-top: 0.75rem; color: var(--espresso); font-weight: 600; }
+.allergen { display: flex; gap: 0.5rem; margin-bottom: 0.2rem; font-size: 0.8125rem; line-height: 1.35; }
+.allergen-n { min-width: 1.1rem; font-variant-numeric: tabular-nums; color: var(--burgundy); }
+
+.folio {
+  position: absolute;
+  bottom: 1rem;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--espresso-soft);
+}
+.face-front .folio { right: 1.5rem; }
+.face-back .folio { left: 1.5rem; }
+
+/* The cover: burgundy cloth with a cream label, the way a trattoria menu is bound. */
+.cover {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2.5rem 2rem;
+  border-radius: 2px 6px 6px 2px;
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / 0.32), rgb(0 0 0 / 0) 1.4rem),
+    repeating-linear-gradient(45deg, rgb(255 255 255 / 0.025) 0 2px, transparent 2px 5px),
+    var(--burgundy);
+  color: var(--cream);
+  text-align: center;
+}
+.cover::before {
+  content: '';
+  position: absolute;
+  inset: 0.9rem 0.9rem 0.9rem 1.6rem;
+  border: 1px solid rgb(244 235 221 / 0.35);
+  pointer-events: none;
+}
+.cover-label {
+  width: 72%;
+  padding: 0.6rem 0.9rem;
+  border-radius: 0.375rem;
+  background: var(--cream);
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.25), inset 0 0 0 1px rgb(85 30 38 / 0.15);
+}
+.cover-label img { width: 100%; height: auto; }
+.cover-place {
+  font-family: var(--font-display);
+  font-size: calc(var(--page-w) * 0.13);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.cover-sub { font-size: 1rem; color: var(--cream-soft); }
+.cover-back {
+  justify-content: flex-end;
+  gap: 0.35rem;
+  border-radius: 6px 2px 2px 6px;
+  background:
+    linear-gradient(270deg, rgb(0 0 0 / 0.32), rgb(0 0 0 / 0) 1.4rem),
+    repeating-linear-gradient(45deg, rgb(255 255 255 / 0.025) 0 2px, transparent 2px 5px),
+    var(--burgundy);
+  font-size: 0.875rem;
+  color: var(--cream-soft);
+}
+.cover-back::before { inset: 0.9rem 1.6rem 0.9rem 0.9rem; }
+.back-name { font-family: var(--font-display); font-size: 1.25rem; font-style: italic; color: var(--cream); }
+
+.book-controls { grid-row: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-xs) var(--space-s); }
+.book-btn {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid rgb(36 33 31 / 0.25);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--espresso);
+  cursor: pointer;
+  transition: background-color var(--dur-ui) var(--ease-out), scale var(--dur-press) var(--ease-out);
+}
+.book-btn svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.book-btn:active:not(:disabled) { scale: 0.94; }
+.book-btn:disabled { opacity: 0.35; cursor: default; }
+@media (hover: hover) and (pointer: fine) {
+  .book-btn:not(:disabled):hover { background: #fff; }
+}
+.book-status { min-width: 11rem; font-size: var(--step--1); font-variant-numeric: tabular-nums; text-align: center; color: var(--espresso-soft); }
+.book-contents {
+  min-height: 2.75rem;
+  padding: 0 var(--space-s);
+  border: 0;
+  background: none;
+  color: var(--espresso);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 1px;
+  cursor: pointer;
+}
+
+.site-footer {
+  background: var(--olive);
+  padding-block: var(--space-2xl) var(--space-xl);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  gap: var(--space-l) var(--space-xl);
+  align-items: start;
+}
+.footer-title { grid-column: 1 / -1; }
+.footer-label {
+  margin-bottom: var(--space-xs);
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--cream-soft);
+}
+.footer-col p { line-height: 1.7; }
+.footer-col .link-quiet { margin-top: var(--space-2xs); }
+.footer-logo {
+  width: 9rem;
+  height: auto;
+  padding: var(--space-xs);
+  background: var(--cream);
+}
+
+@media (max-width: 63.99rem) {
+  .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 39.99rem) {
+  .footer-grid { grid-template-columns: minmax(0, 1fr); }
+  .menu-actions .btn { width: 100%; }
+}
