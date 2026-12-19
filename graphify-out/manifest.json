@@ -1,0 +1,416 @@
+{
+  "css/base.css": {
+    "mtime": 1797676605.0204096,
+    "seen": 1797688480.555248,
+    "ast_hash": "89b3672ee19ddc3fcfef64624ce3e6a3",
+    "semantic_hash": ""
+  },
+  "css/hero.css": {
+    "mtime": 1797599353.4668956,
+    "seen": 1797688480.555248,
+    "ast_hash": "5c8f7f02cda72acd2c97c1bc0dc12515",
+    "semantic_hash": ""
+  },
+  "css/more.css": {
+    "mtime": 1797679441.495872,
+    "seen": 1797688480.555248,
+    "ast_hash": "aaec00836834b77679697fe423d4fdb6",
+    "semantic_hash": ""
+  },
+  "css/nav.css": {
+    "mtime": 1797688153.0290024,
+    "seen": 1797688480.555248,
+    "ast_hash": "3468256465996cc65d661cb6e893ea12",
+    "semantic_hash": ""
+  },
+  "css/sections.css": {
+    "mtime": 1797624794.386935,
+    "seen": 1797688480.555248,
+    "ast_hash": "c5f8e4ca770d98be40ce337fb176f0c6",
+    "semantic_hash": ""
+  },
+  "css/tokens.css": {
+    "mtime": 1797678801.4593315,
+    "seen": 1797688480.555248,
+    "ast_hash": "147dd94733136ffd8e9e514a9c766103",
+    "semantic_hash": ""
+  },
+  "data/events.json": {
+    "mtime": 1797676040.023,
+    "seen": 1797688480.555248,
+    "ast_hash": "5ec01139c81e7f3cdcafcbf61d7329d3",
+    "semantic_hash": ""
+  },
+  "data/favorites.json": {
+    "mtime": 1797678618.3050272,
+    "seen": 1797688480.555248,
+    "ast_hash": "288de330347149ecb29fcc06a80bd02a",
+    "semantic_hash": ""
+  },
+  "data/menu.json": {
+    "mtime": 1797623711.5874403,
+    "seen": 1797688480.555248,
+    "ast_hash": "104e5a5657671354d93fd676e218ccc4",
+    "semantic_hash": ""
+  },
+  "data/taste.json": {
+    "mtime": 1797676039.9896965,
+    "seen": 1797688480.555248,
+    "ast_hash": "87b42d2b33a7982660cc12eb1f81a1d3",
+    "semantic_hash": ""
+  },
+  "js/config.js": {
+    "mtime": 1797687670.1520593,
+    "seen": 1797688480.555248,
+    "ast_hash": "ec5cf072dbf28cdb968b35282024de7c",
+    "semantic_hash": ""
+  },
+  "js/data.js": {
+    "mtime": 1797687670.1769624,
+    "seen": 1797688480.555248,
+    "ast_hash": "bc6c81b8029c549a6115e2423e743403",
+    "semantic_hash": ""
+  },
+  "js/favorites.js": {
+    "mtime": 1797687670.1791205,
+    "seen": 1797688480.555248,
+    "ast_hash": "1cf09bbb7902e9fa98200dba0a43bcb4",
+    "semantic_hash": ""
+  },
+  "js/hero.js": {
+    "mtime": 1797599103.259516,
+    "seen": 1797688480.555248,
+    "ast_hash": "77d4d87a6b5cb633221bf2795d69e828",
+    "semantic_hash": ""
+  },
+  "js/i18n.js": {
+    "mtime": 1797687752.3800223,
+    "seen": 1797688480.555248,
+    "ast_hash": "132d5a90d7e0d5d975fb93e11aa3907a",
+    "semantic_hash": ""
+  },
+  "js/main.js": {
+    "mtime": 1797687670.1759412,
+    "seen": 1797688480.555248,
+    "ast_hash": "155a7779b3c5b12f2c285678a0affc93",
+    "semantic_hash": ""
+  },
+  "js/menu.js": {
+    "mtime": 1797687670.1781213,
+    "seen": 1797688480.555248,
+    "ast_hash": "2a7ac50bbd6a3cf8ed4bb242b4a89300",
+    "semantic_hash": ""
+  },
+  "js/motion.js": {
+    "mtime": 1797676513.240151,
+    "seen": 1797688480.555248,
+    "ast_hash": "3b071669b5a87e70a93154eca7168e3d",
+    "semantic_hash": ""
+  },
+  "js/nav.js": {
+    "mtime": 1797677152.0064275,
+    "seen": 1797688480.555248,
+    "ast_hash": "27deeb8e925b9599006276522567001f",
+    "semantic_hash": ""
+  },
+  "js/planner.js": {
+    "mtime": 1797687689.0683362,
+    "seen": 1797688480.555248,
+    "ast_hash": "6ab5bce67539da0679b23f7f1b4767d3",
+    "semantic_hash": ""
+  },
+  "js/taste.js": {
+    "mtime": 1797687670.1811264,
+    "seen": 1797688480.555248,
+    "ast_hash": "0cfeea426dc3836beb909c1d27501e86",
+    "semantic_hash": ""
+  },
+  "js/tavolata.js": {
+    "mtime": 1797687670.1811264,
+    "seen": 1797688480.555248,
+    "ast_hash": "1c2e67aeec4801dbb001740e6027051c",
+    "semantic_hash": ""
+  },
+  "package.json": {
+    "mtime": 1797597820.874789,
+    "seen": 1797688480.555248,
+    "ast_hash": "62a5e58843f9f7677a4cd7dd194fedd2",
+    "semantic_hash": ""
+  },
+  "playwright.config.js": {
+    "mtime": 1797597899.591999,
+    "seen": 1797688480.555248,
+    "ast_hash": "ef46d16837d5dc6eef78ed082a699bec",
+    "semantic_hash": ""
+  },
+  "scripts/vendor.mjs": {
+    "mtime": 1797597841.2653465,
+    "seen": 1797688480.555248,
+    "ast_hash": "25f7bab3af708dd4bf9fbecabbde2873",
+    "semantic_hash": ""
+  },
+  "tests/favorites.spec.js": {
+    "mtime": 1797679531.528631,
+    "seen": 1797688480.555248,
+    "ast_hash": "06db11200e879bbcbbc011fb063388bb",
+    "semantic_hash": ""
+  },
+  "tests/hero.spec.js": {
+    "mtime": 1797686207.1689363,
+    "seen": 1797688480.555248,
+    "ast_hash": "68b735b4bf2d5e44977630c8652aaf57",
+    "semantic_hash": ""
+  },
+  "tests/i18n.spec.js": {
+    "mtime": 1797688138.505983,
+    "seen": 1797688480.555248,
+    "ast_hash": "6df9fd8a537dd7b9b3ea79f19be831ca",
+    "semantic_hash": ""
+  },
+  "tests/menu.spec.js": {
+    "mtime": 1797624845.7382815,
+    "seen": 1797688480.555248,
+    "ast_hash": "db7bf586d222b14ecc3fc243fd0c1154",
+    "semantic_hash": ""
+  },
+  "tests/sections.spec.js": {
+    "mtime": 1797687250.181121,
+    "seen": 1797688480.555248,
+    "ast_hash": "63b9fa9ef60a54bb0a846367525a7f95",
+    "semantic_hash": ""
+  },
+  "PRODUCT.md": {
+    "mtime": 1797597707.5451405,
+    "seen": 1797688480.555248,
+    "ast_hash": "af3f5308e8c72894c7e4f10494c91d00",
+    "semantic_hash": ""
+  },
+  "index.html": {
+    "mtime": 1797687747.9883237,
+    "seen": 1797688480.555248,
+    "ast_hash": "39493c9a5432c39cbc422647aa7bd85f",
+    "semantic_hash": ""
+  },
+  "assets/branding/cannoleria-logo-480.webp": {
+    "mtime": 1797686241.2342443,
+    "seen": 1797688480.555248,
+    "ast_hash": "c2e265482024929fbd23a51e84731c06",
+    "semantic_hash": ""
+  },
+  "assets/branding/cannoleria-logo-960.webp": {
+    "mtime": 1797686245.1936245,
+    "seen": 1797688480.555248,
+    "ast_hash": "23fd54abe85766c711d95cfc2d8a8620",
+    "semantic_hash": ""
+  },
+  "assets/branding/cannoleria-logo-original-transparent.png": {
+    "mtime": 1797685333.921094,
+    "seen": 1797688480.555248,
+    "ast_hash": "7712742f9e1af3804164052ac32db987",
+    "semantic_hash": ""
+  },
+  "assets/img/film/film-01-1600.webp": {
+    "mtime": 1797675889.4252737,
+    "seen": 1797688480.555248,
+    "ast_hash": "51c0f0a6319d90876c62a67c169e95f1",
+    "semantic_hash": ""
+  },
+  "assets/img/film/film-01-800.webp": {
+    "mtime": 1797675889.6051433,
+    "seen": 1797688480.555248,
+    "ast_hash": "c560809e9a24ac051b31feb5c5ffa20d",
+    "semantic_hash": ""
+  },
+  "assets/img/film/film-02-1600.webp": {
+    "mtime": 1797675890.157596,
+    "seen": 1797688480.555248,
+    "ast_hash": "631397037a47b054f39cc0a405b01443",
+    "semantic_hash": ""
+  },
+  "assets/img/film/film-02-800.webp": {
+    "mtime": 1797675890.3442078,
+    "seen": 1797688480.555248,
+    "ast_hash": "b16bbd8660939325ddbe3a0959871e8d",
+    "semantic_hash": ""
+  },
+  "assets/img/film/film-03-1600.webp": {
+    "mtime": 1797675890.8919373,
+    "seen": 1797688480.555248,
+    "ast_hash": "61efbb166b1c450f50f5fb3f6bbb0874",
+    "semantic_hash": ""
+  },
+  "assets/img/film/film-03-800.webp": {
+    "mtime": 1797675891.091941,
+    "seen": 1797688480.555248,
+    "ast_hash": "2a38278f4c30c289b59e349028ca3429",
+    "semantic_hash": ""
+  },
+  "assets/img/film/film-04-1600.webp": {
+    "mtime": 1797675891.6046207,
+    "seen": 1797688480.555248,
+    "ast_hash": "db0b50011ce6d6c07e6684e0a5edf2c0",
+    "semantic_hash": ""
+  },
+  "assets/img/film/film-04-800.webp": {
+    "mtime": 1797675891.7796323,
+    "seen": 1797688480.555248,
+    "ast_hash": "fd7fa316f4322213a2f2ae74b93bcd92",
+    "semantic_hash": ""
+  },
+  "assets/img/film/film-05-1600.webp": {
+    "mtime": 1797675892.3025222,
+    "seen": 1797688480.555248,
+    "ast_hash": "94e7fdcda81a26029fbc7b935f346903",
+    "semantic_hash": ""
+  },
+  "assets/img/film/film-05-800.webp": {
+    "mtime": 1797675892.4775684,
+    "seen": 1797688480.555248,
+    "ast_hash": "8c49cb702f04019e4d8fe2479b820daf",
+    "semantic_hash": ""
+  },
+  "assets/img/film/film-06-1600.webp": {
+    "mtime": 1797675893.092071,
+    "seen": 1797688480.555248,
+    "ast_hash": "4c4941878f17dc48f1e76599cd2ae3be",
+    "semantic_hash": ""
+  },
+  "assets/img/film/film-06-800.webp": {
+    "mtime": 1797675893.3119025,
+    "seen": 1797688480.555248,
+    "ast_hash": "df6d2a3341350ca862ab4c9d75597dae",
+    "semantic_hash": ""
+  },
+  "assets/img/film/film-07-1600.webp": {
+    "mtime": 1797675893.9463406,
+    "seen": 1797688480.555248,
+    "ast_hash": "fd66d1d20366f6d927f5c80bd69521ab",
+    "semantic_hash": ""
+  },
+  "assets/img/film/film-07-800.webp": {
+    "mtime": 1797675894.1460097,
+    "seen": 1797688480.555248,
+    "ast_hash": "8758cf84a0233ece5a309c6cbf27a07e",
+    "semantic_hash": ""
+  },
+  "assets/img/film/film-08-1600.webp": {
+    "mtime": 1797675894.8254018,
+    "seen": 1797688480.555248,
+    "ast_hash": "02215c85a9542d1f7439802f14ebf080",
+    "semantic_hash": ""
+  },
+  "assets/img/film/film-08-800.webp": {
+    "mtime": 1797675895.0289044,
+    "seen": 1797688480.555248,
+    "ast_hash": "1161c95c8dee1fcc44569cd8014a25a6",
+    "semantic_hash": ""
+  },
+  "assets/img/hero-poster-end-960.webp": {
+    "mtime": 1797597801.1641624,
+    "seen": 1797688480.555248,
+    "ast_hash": "db27236892c96e968d2beea0c707ff4a",
+    "semantic_hash": ""
+  },
+  "assets/img/hero-poster-end.webp": {
+    "mtime": 1797597800.5308275,
+    "seen": 1797688480.555248,
+    "ast_hash": "aef4a1eb9d93cc8450528d42066bf10a",
+    "semantic_hash": ""
+  },
+  "assets/img/hero-poster-start-960.webp": {
+    "mtime": 1797597801.5256677,
+    "seen": 1797688480.555248,
+    "ast_hash": "b6fe0e71ea1c91d506ea1f43756d6e22",
+    "semantic_hash": ""
+  },
+  "assets/img/hero-poster-start.jpg": {
+    "mtime": 1797597799.6642308,
+    "seen": 1797688480.555248,
+    "ast_hash": "d85f819a9ddc3a7890813f2b85b2bdda",
+    "semantic_hash": ""
+  },
+  "assets/img/hero-poster-start.webp": {
+    "mtime": 1797597799.4308193,
+    "seen": 1797688480.555248,
+    "ast_hash": "97ee8d525145ec59e48fa540a9acd40b",
+    "semantic_hash": ""
+  },
+  "assets/img/logo-cannoleria.png": {
+    "mtime": 1797597798.7391384,
+    "seen": 1797688480.555248,
+    "ast_hash": "f26a31a805544d890bd48f7aae77d7f8",
+    "semantic_hash": ""
+  },
+  "assets/img/preferate/crudo-480.webp": {
+    "mtime": 1797678594.9183455,
+    "seen": 1797688480.555248,
+    "ast_hash": "a7abb3c224b5d7c8006908a00a024157",
+    "semantic_hash": ""
+  },
+  "assets/img/preferate/crudo-900.webp": {
+    "mtime": 1797678591.1582508,
+    "seen": 1797688480.555248,
+    "ast_hash": "740fe933dda4346235808d0a7166a72f",
+    "semantic_hash": ""
+  },
+  "assets/img/preferate/lasagna-480.webp": {
+    "mtime": 1797678600.448026,
+    "seen": 1797688480.555248,
+    "ast_hash": "b51bbddffa82c9f74b7423c8c7722bae",
+    "semantic_hash": ""
+  },
+  "assets/img/preferate/lasagna-900.webp": {
+    "mtime": 1797678597.458743,
+    "seen": 1797688480.555248,
+    "ast_hash": "98a3df812ac08151b8fc70a73f16ccce",
+    "semantic_hash": ""
+  },
+  "assets/img/preferate/mortadella-480.webp": {
+    "mtime": 1797678587.1669075,
+    "seen": 1797688480.555248,
+    "ast_hash": "33f58f17259818e000498f538c846b0f",
+    "semantic_hash": ""
+  },
+  "assets/img/preferate/mortadella-900.webp": {
+    "mtime": 1797678583.493584,
+    "seen": 1797688480.555248,
+    "ast_hash": "8af4a6ef20a916d10ac509fc05ba3886",
+    "semantic_hash": ""
+  },
+  "assets/img/preferate/trufe-cotto-480.webp": {
+    "mtime": 1797678572.8568633,
+    "seen": 1797688480.555248,
+    "ast_hash": "18d92a48b9934a24897c3e6dcda1d1bc",
+    "semantic_hash": ""
+  },
+  "assets/img/preferate/trufe-cotto-900.webp": {
+    "mtime": 1797678568.8034527,
+    "seen": 1797688480.555248,
+    "ast_hash": "fb5a33539a4cacf121b72e9ba7879424",
+    "semantic_hash": ""
+  },
+  "assets/img/preferate/trufe-creveti-480.webp": {
+    "mtime": 1797678580.096929,
+    "seen": 1797688480.555248,
+    "ast_hash": "a638bd8b34baeb044589f760e922f7e0",
+    "semantic_hash": ""
+  },
+  "assets/img/preferate/trufe-creveti-900.webp": {
+    "mtime": 1797678576.6932273,
+    "seen": 1797688480.555248,
+    "ast_hash": "86cabf339302e426e0fa0d4fcab588cf",
+    "semantic_hash": ""
+  },
+  "assets/video/hero-cannoleria.mp4": {
+    "mtime": 1797597798.6907382,
+    "seen": 1797688480.555248,
+    "ast_hash": "098f60c7855aad0b72a86520c51f3833",
+    "semantic_hash": ""
+  },
+  "package-lock.json": {
+    "mtime": 1797597820.89808,
+    "seen": 1797688480.555248,
+    "ast_hash": "a26f5a837cc5d661c47fdd747e14cea2",
+    "semantic_hash": ""
+  }
+}
