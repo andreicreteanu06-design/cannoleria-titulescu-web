@@ -1,0 +1,10 @@
+{
+  "note": "Cele mai îndrăgite preparate, alese de restaurant. Numele trebuie să existe în menu.json; ingredientele se iau de acolo.",
+  "dishes": [
+    { "name": "Trufe, cotto", "img": "trufe-cotto", "kind": "Pinsa romana" },
+    { "name": "Trufe, creveți și burrata", "img": "trufe-creveti", "kind": "Pinsa romana" },
+    { "name": "Mortadella pistacchio e burrata", "img": "mortadella", "kind": "Pinsa romana" },
+    { "name": "Crudo", "img": "crudo", "kind": "Pinsa romana" },
+    { "name": "Lasagna alla bolognese", "img": "lasagna", "kind": "Al forno" }
+  ]
+}

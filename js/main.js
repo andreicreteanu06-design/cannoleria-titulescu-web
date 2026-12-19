@@ -5,6 +5,7 @@ import { initMenu } from './menu.js';
 import { initTaste } from './taste.js';
 import { initTavolata, initTicker } from './tavolata.js';
 import { initPlanner } from './planner.js';
+import { initFavorites } from './favorites.js';
 import { initMotion } from './motion.js';
 
 const { gsap, ScrollTrigger } = window;
@@ -16,7 +17,7 @@ initScrollSpy();
 initActionBar();
 initPlanner();
 // Every block that fills itself from the data changes the page height; the scroll triggers measure again after.
-const filled = Promise.allSettled([initMenu(), initTaste(), initTavolata(), initTicker()]).then(() => {
+const filled = Promise.allSettled([initFavorites(), initMenu(), initTaste(), initTavolata(), initTicker()]).then(() => {
   document.querySelector('[data-trays]')?.dispatchEvent(new Event('filled'));
 });
 

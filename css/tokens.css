@@ -55,6 +55,12 @@
   --terracotta: #D96A32;
   --terracotta-deep: #C25A26;
   --olive: #283D30;
+  /* the greens of the site, darkest to lightest; one per favourites table */
+  --green-1: #1F3127;
+  --green-2: #283D30;
+  --green-3: #2F4838;
+  --green-4: #355443;
+  --green-5: #3E614D;
   --espresso: #24211F;
   --cream-soft: rgb(244 235 221 / 0.74);   /* secondary text on dark grounds */
   --cream-line: rgb(244 235 221 / 0.22);

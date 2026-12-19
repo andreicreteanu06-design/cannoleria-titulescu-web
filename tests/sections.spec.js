@@ -39,6 +39,16 @@ test.describe('data', () => {
 test.describe('page on desktop', () => {
   test.beforeEach(only('desktop'));
 
+  test('signs the header with the Cannoleria logo, not plain text', async ({ page }) => {
+    await page.goto('/');
+    const home = page.getByRole('banner').getByRole('link', { name: 'Cannoleria Titulescu, începutul paginii' });
+    const logo = home.locator('img');
+    await expect(logo).toHaveAttribute('src', /logo-cannoleria-light/);
+    expect(await logo.evaluate((i) => i.complete && i.naturalWidth > 0)).toBe(true);
+    expect((await logo.boundingBox()).height).toBeGreaterThanOrEqual(36);
+    await expect(home).toContainText('Titulescu');
+  });
+
   test('loads every section without errors or sideways scroll', async ({ page }) => {
     const errors = collectErrors(page);
     await page.goto('/');

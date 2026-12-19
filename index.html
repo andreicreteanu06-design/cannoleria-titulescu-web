@@ -32,7 +32,7 @@
   <header class="site-header" data-header>
     <div class="wrap header-row">
       <a class="wordmark" href="#acasa" aria-label="Cannoleria Titulescu, începutul paginii">
-        <span class="wordmark-name">Cannoleria</span>
+        <img class="wordmark-logo" src="assets/img/logo-cannoleria-light.png" width="214" height="72" alt="">
         <span class="wordmark-place">Titulescu</span>
       </a>
       <nav class="nav" aria-label="Principală">
@@ -58,7 +58,7 @@
     <div class="site-menu-inner">
       <div class="site-menu-top">
         <span class="wordmark" aria-hidden="true">
-          <span class="wordmark-name">Cannoleria</span>
+          <img class="wordmark-logo" src="assets/img/logo-cannoleria-light.png" width="214" height="72" alt="">
           <span class="wordmark-place">Titulescu</span>
         </span>
         <button class="menu-close" type="button" aria-label="Închide meniul" data-menu-close>
@@ -138,6 +138,26 @@
           <li class="step"><span class="step-bar"><span class="step-fill"></span></span><span class="step-num">04</span><span class="step-name">Il risultato</span></li>
         </ol>
       </div>
+    </section>
+
+    <section class="favs on-dark" id="preferate" aria-labelledby="preferate-title">
+      <div class="wrap favs-head">
+        <h2 class="section-title" id="preferate-title" lang="it" data-split>I preferiti</h2>
+        <p class="lead">Cele mai îndrăgite cinci de la noi: patru pinse romane și lasagna din cuptor.</p>
+      </div>
+      <div class="favs-stage" data-favs role="region" aria-roledescription="carusel" aria-label="Preparatele preferate">
+        <div class="favs-lights" aria-hidden="true">
+          <span class="spot" data-spot></span><span class="spot spot-main" data-spot></span><span class="spot" data-spot></span>
+        </div>
+        <div class="favs-turntable" aria-hidden="true"><span data-favs-band></span></div>
+        <ul class="favs-ring" role="list" data-favs-ring></ul>
+      </div>
+      <div class="favs-controls">
+        <button class="favs-btn" type="button" data-favs-prev aria-label="Preparatul anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="favs-btn favs-play" type="button" data-favs-play aria-label="Oprește rotirea"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M9 6v12M15 6v12"/><path class="i-play" d="M8 5.5v13l11-6.5z"/></svg></button>
+        <button class="favs-btn" type="button" data-favs-next aria-label="Preparatul următor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <p class="sr-only" aria-live="polite" data-favs-live></p>
     </section>
 
     <div class="checker-hem" aria-hidden="true"></div>

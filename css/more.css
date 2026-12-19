@@ -357,3 +357,150 @@
 .map-frame { grid-column: 1 / -1; overflow: hidden; border-radius: 14px; background: rgb(0 0 0 / 0.15); }
 .map-frame iframe { display: block; width: 100%; height: clamp(16rem, 12rem + 12vw, 24rem); border: 0; filter: grayscale(0.35) contrast(1.05); }
 .footer-reviews { grid-column: 1 / -1; color: var(--cream-soft); }
+
+/* I preferiti: five dishes on a turntable under three spotlights. */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.favs {
+  --card: min(20rem, 66vw);
+  --step: calc(var(--card) * 1.1);
+  --turn-ease: cubic-bezier(0.65, 0, 0.35, 1);
+  position: relative;
+  overflow: clip;
+  padding-block: var(--space-2xl) var(--space-xl);
+  /* espresso warmed toward the brand's burgundy, with terracotta where the lights land */
+  background:
+    radial-gradient(60% 50% at 50% 64%, color-mix(in oklab, var(--terracotta) 26%, #3E2826), transparent 75%),
+    linear-gradient(color-mix(in oklab, var(--burgundy) 45%, #3A2C27), color-mix(in oklab, var(--burgundy) 30%, var(--espresso)));
+}
+.favs .lead { color: var(--cream-soft); max-width: 34rem; }
+.favs-stage { position: relative; height: clamp(33rem, 30rem + 5vw, 37rem); margin-top: var(--space-l); perspective: 1400px; }
+.favs-stage:focus-visible { outline: 2px solid var(--cream); outline-offset: -0.5rem; border-radius: 1rem; }
+
+/* the lamps hang over the three places on the turntable; the middle one is the brightest */
+.favs-lights { position: absolute; inset: 0; z-index: 0; pointer-events: none; } /* the beams fall behind the dishes, not across the tables */
+.spot { --s: -1; position: absolute; top: 0; bottom: 3rem; left: calc(50% + var(--s) * var(--step)); width: calc(var(--card) * 1.35); translate: -50% 0; opacity: 0.5; }
+.spot-main { --s: 0; opacity: 1; }
+.spot + .spot + .spot { --s: 1; }
+.spot::before {
+  content: '';
+  position: absolute;
+  top: -0.25rem;
+  left: 50%;
+  width: 2.6rem;
+  height: 1.1rem;
+  translate: -50% 0;
+  border-radius: 0.3rem 0.3rem 50% 50% / 0.3rem 0.3rem 100% 100%;
+  background: linear-gradient(#3A3430, #141211);
+  box-shadow: 0 0.35rem 0.9rem rgb(255 214 160 / 0.65), inset 0 -2px 0 rgb(255 226 186 / 0.9);
+}
+.spot::after {
+  content: '';
+  position: absolute;
+  inset: 0.7rem 0 0;
+  background: linear-gradient(rgb(255 232 198 / 0.34), rgb(255 232 198 / 0.12) 55%, rgb(255 232 198 / 0) 92%);
+  clip-path: polygon(45% 0, 55% 0, 100% 100%, 0 100%);
+  filter: blur(5px);
+  mix-blend-mode: screen;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .favs-stage.is-turning .spot { animation: spot-dip 900ms var(--turn-ease); }
+}
+@keyframes spot-dip { 35% { opacity: 0.25; } }
+.favs-stage.is-turning .spot:not(.spot-main) { --dip: 0.2; }
+
+/* the band under them: a turntable seen at an angle, its ticks turning with the dishes */
+.favs-turntable {
+  position: absolute;
+  left: 50%;
+  bottom: 0.5rem;
+  width: calc(var(--step) * 2.7);
+  aspect-ratio: 1;
+  translate: -50% 50%;
+  transform: rotateX(80deg);
+  pointer-events: none; /* it reaches under the controls */
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 224 180 / 0.22), rgb(255 224 180 / 0.05) 45%, transparent 70%);
+  box-shadow: inset 0 0 0 1px rgb(244 235 221 / 0.16);
+}
+.favs-turntable span {
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(rgb(244 235 221 / 0.26) 0 0.6deg, transparent 0.6deg 9deg);
+  -webkit-mask: radial-gradient(closest-side, transparent 90%, #000 91% 99%, transparent);
+  mask: radial-gradient(closest-side, transparent 90%, #000 91% 99%, transparent);
+  rotate: var(--turn, 0deg);
+  transition: rotate 900ms var(--turn-ease);
+}
+
+.favs-ring { position: absolute; inset: 0; margin: 0; perspective: 1600px; }
+.fav {
+  position: absolute;
+  top: 3.5rem;
+  left: 50%;
+  width: var(--card);
+  margin-left: calc(var(--card) / -2);
+  z-index: calc(10 - var(--d, 0));
+  transform: translateX(calc(var(--o, 0) * var(--step))) translateZ(calc(var(--d, 0) * -8rem)) rotateY(calc(var(--o, 0) * -22deg));
+  opacity: clamp(0, 1 - var(--d, 0) * 0.15 - max(0, var(--d, 0) - 1) * 0.9, 1);
+  filter: brightness(calc(1 - var(--d, 0) * 0.3));
+  transition: transform 900ms var(--turn-ease), opacity 600ms var(--turn-ease), filter 600ms var(--turn-ease);
+}
+.fav-shot { height: clamp(9.5rem, 7rem + 6vw, 13rem); }
+.fav-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+  filter: drop-shadow(0 1.2rem 1rem rgb(0 0 0 / 0.6));
+  scale: 0.94;
+  transition: scale 900ms var(--turn-ease);
+}
+.fav.is-current .fav-shot img { scale: 1.04; }
+.fav-table {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  margin-top: var(--space-s);
+  overflow: hidden;
+  border-radius: 10px;
+  background: #FBF6EC;
+  color: var(--espresso);
+  box-shadow: 0 1.5rem 3rem -1.25rem rgb(0 0 0 / 0.75);
+}
+.fav-col { display: grid; place-items: center; padding-block: var(--space-s); background: var(--g); color: var(--cream); }
+.fav-col span { writing-mode: vertical-rl; rotate: 180deg; font-family: var(--font-display); font-size: 1rem; font-style: italic; letter-spacing: 0.02em; white-space: nowrap; }
+.fav-body { padding: 0.9rem 1.1rem 0.7rem; }
+.fav-name { padding-bottom: 0.55rem; border-bottom: 2px solid var(--g); font-family: var(--font-display); font-size: 1.375rem; font-weight: 500; line-height: 1.12; text-wrap: balance; }
+.fav-ing li { padding-block: 0.3rem; border-bottom: 1px solid rgb(36 33 31 / 0.1); color: var(--espresso-soft); font-size: 0.875rem; line-height: 1.35; }
+.fav-ing li:last-child { border-bottom: 0; }
+.fav-ing li::first-letter { text-transform: uppercase; }
+
+.favs-controls { position: relative; z-index: 4; display: flex; justify-content: center; gap: var(--space-xs); margin-top: var(--space-m); }
+.favs-btn {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--cream-line);
+  color: var(--cream);
+  cursor: pointer;
+  transition: background-color var(--dur-ui) var(--ease-out), scale var(--dur-press) var(--ease-out);
+}
+.favs-btn:active { scale: 0.94; }
+.favs-btn svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.favs-play .i-play { display: none; fill: currentColor; stroke: none; }
+.favs.is-paused .favs-play .i-play { display: block; }
+.favs.is-paused .favs-play .i-pause { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .favs-btn:hover { background: rgb(244 235 221 / 0.1); }
+}
+@media (max-width: 47.99rem) {
+  .favs { --card: min(17rem, 72vw); --step: calc(var(--card) * 0.92); }
+  .fav { top: 3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fav, .fav-shot img, .favs-turntable span { transition-duration: 1ms; }
+}
