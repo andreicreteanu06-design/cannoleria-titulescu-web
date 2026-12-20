@@ -60,9 +60,9 @@
     "semantic_hash": ""
   },
   "js/config.js": {
-    "mtime": 1797687670.1520593,
-    "seen": 1797688480.555248,
-    "ast_hash": "ec5cf072dbf28cdb968b35282024de7c",
+    "mtime": 1797776936.065356,
+    "seen": 1797778193.1561594,
+    "ast_hash": "0fa77542a115b443d378d5cff1e1c8fb",
     "semantic_hash": ""
   },
   "js/data.js": {
@@ -84,9 +84,9 @@
     "semantic_hash": ""
   },
   "js/i18n.js": {
-    "mtime": 1797687752.3800223,
-    "seen": 1797688480.555248,
-    "ast_hash": "132d5a90d7e0d5d975fb93e11aa3907a",
+    "mtime": 1797689617.2466595,
+    "seen": 1797689853.1263225,
+    "ast_hash": "159a8c95d39d91b6e01d37febcb2a3bb",
     "semantic_hash": ""
   },
   "js/main.js": {
@@ -162,9 +162,9 @@
     "semantic_hash": ""
   },
   "tests/i18n.spec.js": {
-    "mtime": 1797688138.505983,
-    "seen": 1797688480.555248,
-    "ast_hash": "6df9fd8a537dd7b9b3ea79f19be831ca",
+    "mtime": 1797689459.2289476,
+    "seen": 1797689853.1263225,
+    "ast_hash": "2096ea7bb5c0ae562c40954b1e44deb8",
     "semantic_hash": ""
   },
   "tests/menu.spec.js": {
@@ -174,9 +174,9 @@
     "semantic_hash": ""
   },
   "tests/sections.spec.js": {
-    "mtime": 1797687250.181121,
-    "seen": 1797688480.555248,
-    "ast_hash": "63b9fa9ef60a54bb0a846367525a7f95",
+    "mtime": 1797689585.9397392,
+    "seen": 1797689853.1263225,
+    "ast_hash": "33e79127c3d5ed1dd83977ef1327a0ee",
     "semantic_hash": ""
   },
   "PRODUCT.md": {
@@ -186,9 +186,9 @@
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1797687747.9883237,
-    "seen": 1797688480.555248,
-    "ast_hash": "39493c9a5432c39cbc422647aa7bd85f",
+    "mtime": 1797689617.2456572,
+    "seen": 1797689853.1263225,
+    "ast_hash": "30d7f9a35a43bac8384ffefd7a13ac55",
     "semantic_hash": ""
   },
   "assets/branding/cannoleria-logo-480.webp": {
@@ -342,27 +342,27 @@
     "semantic_hash": ""
   },
   "assets/img/preferate/crudo-480.webp": {
-    "mtime": 1797678594.9183455,
-    "seen": 1797688480.555248,
-    "ast_hash": "a7abb3c224b5d7c8006908a00a024157",
+    "mtime": 1797777826.4513106,
+    "seen": 1797778193.1561594,
+    "ast_hash": "a84c03a528e35f290baa73e00a2a9713",
     "semantic_hash": ""
   },
   "assets/img/preferate/crudo-900.webp": {
-    "mtime": 1797678591.1582508,
-    "seen": 1797688480.555248,
-    "ast_hash": "740fe933dda4346235808d0a7166a72f",
+    "mtime": 1797777826.4613426,
+    "seen": 1797778193.1561594,
+    "ast_hash": "83c07997192881ca36f7b2c1d63c85bd",
     "semantic_hash": ""
   },
   "assets/img/preferate/lasagna-480.webp": {
-    "mtime": 1797678600.448026,
-    "seen": 1797688480.555248,
-    "ast_hash": "b51bbddffa82c9f74b7423c8c7722bae",
+    "mtime": 1797777826.4854233,
+    "seen": 1797778193.1561594,
+    "ast_hash": "f3ee61dfde68718ac820f85f7200af30",
     "semantic_hash": ""
   },
   "assets/img/preferate/lasagna-900.webp": {
-    "mtime": 1797678597.458743,
-    "seen": 1797688480.555248,
-    "ast_hash": "98a3df812ac08151b8fc70a73f16ccce",
+    "mtime": 1797777826.4979947,
+    "seen": 1797778193.1561594,
+    "ast_hash": "c0b42f5005a0188759be9ee981224c31",
     "semantic_hash": ""
   },
   "assets/img/preferate/mortadella-480.webp": {
@@ -378,15 +378,15 @@
     "semantic_hash": ""
   },
   "assets/img/preferate/trufe-cotto-480.webp": {
-    "mtime": 1797678572.8568633,
-    "seen": 1797688480.555248,
-    "ast_hash": "18d92a48b9934a24897c3e6dcda1d1bc",
+    "mtime": 1797777826.4189956,
+    "seen": 1797778193.1561594,
+    "ast_hash": "f32f37a262366ed13991484e79f8b69d",
     "semantic_hash": ""
   },
   "assets/img/preferate/trufe-cotto-900.webp": {
-    "mtime": 1797678568.8034527,
-    "seen": 1797688480.555248,
-    "ast_hash": "fb5a33539a4cacf121b72e9ba7879424",
+    "mtime": 1797777826.4300165,
+    "seen": 1797778193.1561594,
+    "ast_hash": "f67466620172f2c88ebbaf940624ab11",
     "semantic_hash": ""
   },
   "assets/img/preferate/trufe-creveti-480.webp": {
@@ -405,6 +405,84 @@
     "mtime": 1797597798.6907382,
     "seen": 1797688480.555248,
     "ast_hash": "098f60c7855aad0b72a86520c51f3833",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1797689874.1589985,
+    "seen": 1797778193.1561594,
+    "ast_hash": "bb13496723c7df26e30c5de0135b0b07",
+    "semantic_hash": ""
+  },
+  "css/consent.css": {
+    "mtime": 1797776935.8377497,
+    "seen": 1797778193.1561594,
+    "ast_hash": "cd377d48fcd99e1221cd20ee5b644a39",
+    "semantic_hash": ""
+  },
+  "css/legal.css": {
+    "mtime": 1797777171.567822,
+    "seen": 1797778193.1561594,
+    "ast_hash": "118b93057c5213e3e63ef03dfedc39d5",
+    "semantic_hash": ""
+  },
+  "js/consent.js": {
+    "mtime": 1797776936.237766,
+    "seen": 1797778193.1561594,
+    "ast_hash": "736c62a8bf6637dae250603b2411ef44",
+    "semantic_hash": ""
+  },
+  "js/integrations.js": {
+    "mtime": 1797776936.4053886,
+    "seen": 1797778193.1561594,
+    "ast_hash": "8e288c88b643836f4438d70e8615fc4d",
+    "semantic_hash": ""
+  },
+  "js/legal.js": {
+    "mtime": 1797776936.580664,
+    "seen": 1797778193.1561594,
+    "ast_hash": "248a2a03ce3f6a38f342d4c0fd142a82",
+    "semantic_hash": ""
+  },
+  "tests/legal.spec.js": {
+    "mtime": 1797777186.239474,
+    "seen": 1797778193.1561594,
+    "ast_hash": "f83b215bd61a82c9f5aba8ce54bf558d",
+    "semantic_hash": ""
+  },
+  "accesibilitate.html": {
+    "mtime": 1797777031.8558822,
+    "seen": 1797778193.1561594,
+    "ast_hash": "da580369ac707569cf2ceca4209207eb",
+    "semantic_hash": ""
+  },
+  "informatii-juridice.html": {
+    "mtime": 1797777030.5836804,
+    "seen": 1797778193.1561594,
+    "ast_hash": "b19ae4ebe656d91c6690835127b4fd0c",
+    "semantic_hash": ""
+  },
+  "politica-de-confidentialitate.html": {
+    "mtime": 1797777030.808133,
+    "seen": 1797778193.1561594,
+    "ast_hash": "7fe717cad4a9fb066c036c2cc3ef9a0b",
+    "semantic_hash": ""
+  },
+  "politica-de-cookies.html": {
+    "mtime": 1797777031.179998,
+    "seen": 1797778193.1561594,
+    "ast_hash": "f5fe3ef6b9313ffbb3c595935b165d0f",
+    "semantic_hash": ""
+  },
+  "politica-de-rezervari.html": {
+    "mtime": 1797777031.657103,
+    "seen": 1797778193.1561594,
+    "ast_hash": "9d42c60ab852e7d8ed533b79895412a6",
+    "semantic_hash": ""
+  },
+  "termeni-si-conditii.html": {
+    "mtime": 1797777031.4322212,
+    "seen": 1797778193.1561594,
+    "ast_hash": "809db9fdb34058acabb77ae1ca60fc90",
     "semantic_hash": ""
   },
   "package-lock.json": {

@@ -1,6 +1,11 @@
 {
   "communities": {
     "0": [
+      "js_config",
+      "js_config_asset_base",
+      "js_config_asseturl",
+      "js_config_consent_services",
+      "js_config_menu_url",
       "js_config_waurl",
       "js_data",
       "js_data_cache",
@@ -15,6 +20,9 @@
       "js_favorites_initfavorites_schedule",
       "js_favorites_initfavorites_setpaused",
       "js_favorites_rows",
+      "js_hero",
+      "js_hero_inithero",
+      "js_hero_starts",
       "js_taste",
       "js_taste_inittaste",
       "js_taste_inittaste_render",
@@ -28,6 +36,7 @@
     "1": [
       "playwright_config",
       "playwright_config_browser",
+      "ref",
       "ref_node_fs",
       "ref_playwright_test",
       "scripts_vendor",
@@ -47,19 +56,80 @@
       "tests_i18n_spec_only",
       "tests_i18n_spec_switcher",
       "tests_i18n_spec_visiteverything",
-      "tests_menu_spec",
-      "tests_menu_spec_allitems",
-      "tests_menu_spec_book",
-      "tests_menu_spec_menu",
-      "tests_menu_spec_next",
-      "tests_menu_spec_only",
-      "tests_menu_spec_openbook",
-      "tests_menu_spec_overflowing",
-      "tests_menu_spec_prev",
-      "tests_menu_spec_shown",
-      "tests_menu_spec_status"
+      "tests_legal_spec",
+      "tests_legal_spec_forbidden_trackers",
+      "tests_legal_spec_legal_pages",
+      "tests_legal_spec_only",
+      "tests_sections_spec",
+      "tests_sections_spec_collecterrors",
+      "tests_sections_spec_menu",
+      "tests_sections_spec_menu_names",
+      "tests_sections_spec_nextday",
+      "tests_sections_spec_only",
+      "tests_sections_spec_opened",
+      "tests_sections_spec_stubopen",
+      "tests_sections_spec_taste",
+      "tests_sections_spec_ymd"
     ],
     "2": [
+      "js_i18n",
+      "js_i18n_and",
+      "js_i18n_attrs",
+      "js_i18n_dict",
+      "js_i18n_fill",
+      "js_i18n_fromurl",
+      "js_i18n_initlanguage",
+      "js_i18n_initswitcher",
+      "js_i18n_lang",
+      "js_i18n_langs",
+      "js_i18n_norm",
+      "js_i18n_setcanonical",
+      "js_i18n_skip",
+      "js_i18n_stored",
+      "js_i18n_translatetree",
+      "js_legal",
+      "js_legal_langnote",
+      "js_main",
+      "js_main_filled",
+      "js_main_initmagnetic",
+      "js_motion",
+      "js_motion_initmotion",
+      "js_motion_splitwords",
+      "js_nav",
+      "js_nav_initactionbar",
+      "js_nav_initheaderstate",
+      "js_nav_initnav",
+      "js_nav_initscrollspy"
+    ],
+    "3": [
+      "js_consent",
+      "js_consent_clearstored",
+      "js_consent_consent_categories",
+      "js_consent_consent_storage_key",
+      "js_consent_consent_version",
+      "js_consent_consentmanager",
+      "js_consent_createconsentmanager",
+      "js_consent_createconsentmanager_acceptall",
+      "js_consent_createconsentmanager_buildbanner",
+      "js_consent_createconsentmanager_builddialog",
+      "js_consent_createconsentmanager_commit",
+      "js_consent_createconsentmanager_destroy",
+      "js_consent_createconsentmanager_ensuredialog",
+      "js_consent_createconsentmanager_getstate",
+      "js_consent_createconsentmanager_hasconsent",
+      "js_consent_createconsentmanager_mount",
+      "js_consent_createconsentmanager_onchange",
+      "js_consent_createconsentmanager_openpreferences",
+      "js_consent_createconsentmanager_rejectall",
+      "js_consent_createconsentmanager_revoke",
+      "js_consent_createconsentmanager_save",
+      "js_consent_createconsentmanager_syncui",
+      "js_consent_default_prefs",
+      "js_consent_readstored",
+      "js_consent_writestored"
+    ],
+    "4": [
+      "js_i18n_locale",
       "js_planner",
       "js_planner_arrow",
       "js_planner_cap",
@@ -84,7 +154,7 @@
       "js_planner_totime",
       "js_planner_ymd"
     ],
-    "3": [
+    "5": [
       "package",
       "package_dependencies",
       "package_dependencies_fontsource_variable_bodoni_moda",
@@ -106,44 +176,22 @@
       "ref_gsap",
       "ref_serve"
     ],
-    "4": [
-      "js_config",
-      "js_config_asset_base",
-      "js_config_asseturl",
-      "js_config_menu_url",
-      "js_hero",
-      "js_hero_inithero",
-      "js_hero_starts",
-      "js_main",
-      "js_main_filled",
-      "js_main_initmagnetic",
-      "js_motion",
-      "js_motion_initmotion",
-      "js_motion_splitwords",
-      "js_nav",
-      "js_nav_initactionbar",
-      "js_nav_initheaderstate",
-      "js_nav_initnav",
-      "js_nav_initscrollspy"
-    ],
-    "5": [
-      "js_i18n",
-      "js_i18n_and",
-      "js_i18n_attrs",
-      "js_i18n_dict",
-      "js_i18n_fill",
-      "js_i18n_fromurl",
-      "js_i18n_initlanguage",
-      "js_i18n_initswitcher",
-      "js_i18n_lang",
-      "js_i18n_langs",
-      "js_i18n_locale",
-      "js_i18n_norm",
-      "js_i18n_skip",
-      "js_i18n_stored",
-      "js_i18n_translatetree"
-    ],
     "6": [
+      "js_consent_clearcookiesbyprefix",
+      "js_integrations",
+      "js_integrations_applyclaritymasking",
+      "js_integrations_initclarity",
+      "js_integrations_initclarityconsentapiv2",
+      "js_integrations_initga4",
+      "js_integrations_initgoogleconsentmodev2",
+      "js_integrations_initgooglemapsfacade",
+      "js_integrations_initgooglemapsfacade_renderfacade",
+      "js_integrations_initgooglemapsfacade_renderiframe",
+      "js_integrations_initintegrations",
+      "js_integrations_initmetapixel",
+      "js_integrations_injectscriptonce"
+    ],
+    "7": [
       "product",
       "product_accessibility_inclusion",
       "product_brand_commitments",
@@ -158,7 +206,7 @@
       "product_stack",
       "product_users"
     ],
-    "7": [
+    "8": [
       "js_config_whatsappurl",
       "js_i18n_t",
       "js_menu",
@@ -172,35 +220,50 @@
       "js_menu_initmenu_show",
       "js_menu_paginate"
     ],
-    "8": [
-      "tests_sections_spec",
-      "tests_sections_spec_collecterrors",
-      "tests_sections_spec_menu",
-      "tests_sections_spec_menu_names",
-      "tests_sections_spec_nextday",
-      "tests_sections_spec_only",
-      "tests_sections_spec_opened",
-      "tests_sections_spec_stubopen",
-      "tests_sections_spec_taste",
-      "tests_sections_spec_ymd"
+    "9": [
+      "tests_menu_spec",
+      "tests_menu_spec_allitems",
+      "tests_menu_spec_book",
+      "tests_menu_spec_menu",
+      "tests_menu_spec_next",
+      "tests_menu_spec_only",
+      "tests_menu_spec_openbook",
+      "tests_menu_spec_overflowing",
+      "tests_menu_spec_prev",
+      "tests_menu_spec_shown",
+      "tests_menu_spec_status"
+    ],
+    "10": [
+      "agents",
+      "agents_languages",
+      "agents_page_section_markup_style_script",
+      "agents_the_code_map_graphify",
+      "agents_where_things_are"
     ]
   },
   "cohesion": {
-    "0": 0.23715415019762845,
-    "1": 0.06854838709677419,
-    "2": 0.22529644268774704,
-    "3": 0.12105263157894737,
-    "4": 0.17647058823529413,
-    "5": 0.17142857142857143,
-    "6": 0.15384615384615385,
-    "7": 0.4696969696969697,
-    "8": 0.2222222222222222
+    "0": 0.16559139784946236,
+    "1": 0.06031746031746032,
+    "2": 0.11375661375661375,
+    "3": 0.15333333333333332,
+    "4": 0.21014492753623187,
+    "5": 0.12105263157894737,
+    "6": 0.3333333333333333,
+    "7": 0.15384615384615385,
+    "8": 0.4696969696969697,
+    "9": 0.2,
+    "10": 0.4
   },
   "gods": [
     {
       "id": "js_i18n_t",
       "label": "t()",
-      "degree": 35
+      "degree": 43
+    },
+    {
+      "id": "js_consent_createconsentmanager",
+      "label": "createConsentManager()",
+      "degree": 18
     },
     {
       "id": "js_planner_initplanner",
@@ -238,17 +301,23 @@
       "degree": 10
     },
     {
-      "id": "js_planner_initplanner_slots",
-      "label": "slots()",
+      "id": "js_consent_createconsentmanager_commit",
+      "label": "commit()",
       "degree": 9
-    },
-    {
-      "id": "js_data_getjson",
-      "label": "getJson()",
-      "degree": 8
     }
   ],
   "surprises": [
+    {
+      "source": "Languages",
+      "target": "t()",
+      "source_files": [
+        "AGENTS.md",
+        "js/i18n.js"
+      ],
+      "confidence": "INFERRED",
+      "relation": "references",
+      "why": "inferred connection - not explicitly stated in source; crosses file types (code ↔ doc); connects across different repos/directories; bridges separate communities; peripheral node `Languages` unexpectedly reaches hub `t()`"
+    },
     {
       "source": "place()",
       "target": "t()",
@@ -259,6 +328,17 @@
       "confidence": "EXTRACTED",
       "relation": "calls",
       "why": "bridges separate communities; peripheral node `place()` unexpectedly reaches hub `t()`"
+    },
+    {
+      "source": "coverHtml()",
+      "target": "assetUrl()",
+      "source_files": [
+        "js/menu.js",
+        "js/config.js"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities"
     },
     {
       "source": "initPlanner()",
@@ -281,55 +361,43 @@
       "confidence": "EXTRACTED",
       "relation": "calls",
       "why": "bridges separate communities"
-    },
-    {
-      "source": "initPlanner()",
-      "target": "esc()",
-      "source_files": [
-        "js/planner.js",
-        "js/data.js"
-      ],
-      "confidence": "EXTRACTED",
-      "relation": "calls",
-      "why": "bridges separate communities"
-    },
-    {
-      "source": "details()",
-      "target": "esc()",
-      "source_files": [
-        "js/planner.js",
-        "js/data.js"
-      ],
-      "confidence": "EXTRACTED",
-      "relation": "calls",
-      "why": "bridges separate communities"
     }
   ],
   "questions": [
     {
       "type": "bridge_node",
-      "question": "Why does `@playwright/test` connect `Playwright tests and tooling` to `npm package and dependencies`, `Section tests (sections.spec.js)`?",
-      "why": "High betweenness centrality (0.092) - this node is a cross-community bridge."
+      "question": "Why does `t()` connect `3D menu book (menu.js)` to `Menu data, config and dish sections (data.js, favorites, taste, tavolata, hero)`, `Start-up, language, nav, scroll motion, legal pages (main.js, i18n.js)`, `Cookie consent (consent.js)`, `Table planner (planner.js)`, `Third-party integrations behind consent (integrations.js)`, `Agent guide (AGENTS.md)`?",
+      "why": "High betweenness centrality (0.197) - this node is a cross-community bridge."
+    },
+    {
+      "type": "verify_inferred",
+      "question": "Are the 9 inferred relationships involving `createConsentManager()` (e.g. with `acceptAll()` and `destroy()`) actually correct?",
+      "why": "`createConsentManager()` has 9 INFERRED edges - model-reasoned connections that need verification."
     },
     {
       "type": "low_cohesion",
       "question": "Should `Playwright tests and tooling` be split into smaller, more focused modules?",
-      "why": "Cohesion score 0.06854838709677419 - nodes in this community are weakly interconnected."
+      "why": "Cohesion score 0.06031746031746032 - nodes in this community are weakly interconnected."
     },
     {
       "type": "bridge_node",
-      "question": "Why does `t()` connect `3D menu book (menu.js)` to `Menu data and dish sections (data.js, favorites, taste, tavolata)`, `Table planner (planner.js)`, `Page shell: config, hero film, scroll motion, nav`, `Language switcher and translation (i18n.js)`?",
-      "why": "High betweenness centrality (0.082) - this node is a cross-community bridge."
+      "question": "Why does `@playwright/test` connect `Playwright tests and tooling` to `npm package and dependencies`, `Menu book tests (menu.spec.js)`?",
+      "why": "High betweenness centrality (0.066) - this node is a cross-community bridge."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `Start-up, language, nav, scroll motion, legal pages (main.js, i18n.js)` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.11375661375661375 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `createConsentManager()` connect `Cookie consent (consent.js)` to `3D menu book (menu.js)`?",
+      "why": "High betweenness centrality (0.057) - this node is a cross-community bridge."
     },
     {
       "type": "low_cohesion",
       "question": "Should `npm package and dependencies` be split into smaller, more focused modules?",
       "why": "Cohesion score 0.12105263157894737 - nodes in this community are weakly interconnected."
-    },
-    {
-      "type": "bridge_node",
-      "question": "Why does `initPlanner()` connect `Table planner (planner.js)` to `Menu data and dish sections (data.js, favorites, taste, tavolata)`, `Page shell: config, hero film, scroll motion, nav`, `3D menu book (menu.js)`?",
-      "why": "High betweenness centrality (0.016) - this node is a cross-community bridge."
     }
   ]
 }

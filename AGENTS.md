@@ -19,6 +19,8 @@ Static site, no build step: `index.html` + `css/` + ES modules in `js/` + conten
 | `#rezervare` table planner (WhatsApp request) | `css/more.css` (Prenota) | `js/planner.js` | |
 | `#intrebari` FAQ, `#contact` footer, phone action bar | `css/more.css`, `css/nav.css` | | |
 
+Legal pages (written by the owner, not generated: edit only on request; one HTML file each at the root: `informatii-juridice`, `politica-de-confidentialitate`, `politica-de-cookies`, `termeni-si-conditii`, `politica-de-rezervari`, `accesibilitate`): style `css/legal.css`, start-up `js/legal.js`, cookie consent `js/consent.js` + `css/consent.css`, third-party scripts that wait for consent `js/integrations.js`. Tests: `tests/legal.spec.js`. At the moment only the legal pages load the consent scripts; `index.html` does not.
+
 Shared: tokens `css/tokens.css`, buttons and grounds `css/base.css`, config and WhatsApp links `js/config.js`, JSON loading `js/data.js`, start-up order `js/main.js`. Tests: `tests/*.spec.js` (Playwright, `npx playwright test`, one run at a time).
 
 ## Languages
@@ -36,11 +38,11 @@ graphify query "how is the WhatsApp message built" --budget 800
 graphify explain "getMenu()"
 ```
 
-Open `graphify-out/graph.html` in a browser for the picture. Refresh after code changes (group names in `graphify-out/.graphify_labels.json` are kept):
+Open `graphify-out/graph.html` in a browser for the picture. Refresh after code changes:
 
 ```
 graphify update . --no-cluster --force
 graphify cluster-only . --no-label
 ```
 
-`--no-label` matters: without it Graphify may name the groups with an AI model and spend credits. `.graphifyignore` keeps the minified GSAP files and the translation text out of the map.
+If the groups shift, Graphify names them after a file (`main.js`, `t`): rename them in `graphify-out/.graphify_labels.json` and run `cluster-only` again. `--no-label` matters: without it Graphify may name the groups with an AI model and spend credits. `.graphifyignore` keeps the minified GSAP files and the translation text out of the map.
