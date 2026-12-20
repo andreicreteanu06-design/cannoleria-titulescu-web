@@ -51,3 +51,5 @@ If the groups shift, Graphify names them after a file (`main.js`, `t`): rename t
 
 - Legal pages: the Romanian `<article class="legal-doc">` is the binding text. Each page also carries `<template data-legal-lang="en">` and `"it"` translations that `js/legal.js` swaps in. When the owner changes the Romanian text, update both templates too; `tests/legal.spec.js` checks they keep the same section ids, links, numbers and open gaps.
 - Closed days (holidays from the Google Maps listing) live in `CLOSED_DAYS` in `js/config.js`; the open-now line and the reservation calendar both read it. Cookie consent expires after `CONSENT_MAX_AGE_DAYS` (182) in `js/consent.js`, as the privacy policy states.
+
+- Publishing: `npm run build` makes `dist/` (pages, assets, css, js, data, `_headers`) for Cloudflare Pages; `SITE_DIR=dist npx playwright test` checks that folder.

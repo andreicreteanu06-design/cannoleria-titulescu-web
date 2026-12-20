@@ -5,6 +5,7 @@
   "description": "Cannoleria Titulescu website: static HTML, CSS and vanilla JS with GSAP.",
   "scripts": {
     "dev": "serve -l 4173 .",
+    "build": "node scripts/build.mjs",
     "vendor": "node scripts/vendor.mjs",
     "test": "playwright test"
   },

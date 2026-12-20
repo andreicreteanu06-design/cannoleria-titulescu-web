@@ -18,7 +18,7 @@ export default defineConfig({
     storageState: { cookies: [], origins: [{ origin: 'http://localhost:4173', localStorage: [{ name: 'cannoleria_consent_v1', value: JSON.stringify({ version: 1, preferences: { necessary: true, preferences: false, analytics: false, marketing: false } }) }] }] },
   },
   webServer: {
-    command: 'npx serve -l 4173 .',
+    command: `npx serve -l 4173 ${process.env.SITE_DIR || '.'}`, // SITE_DIR=dist checks the folder that gets published
     url: 'http://localhost:4173',
     reuseExistingServer: true,
   },

@@ -1,0 +1,10 @@
+# Cloudflare Pages response headers (copied into dist/ by scripts/build.mjs).
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Images, video, fonts and GSAP rarely change; a week in the visitor's cache. File names are not hashed, so not longer.
+/assets/*
+  Cache-Control: public, max-age=604800
