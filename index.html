@@ -353,6 +353,7 @@
               <div><dt>Ora</dt><dd data-sum-time>Alege</dd></div>
             </dl>
             <p class="planner-hours">Luni–vineri <span class="nowrap">10:30–22:00</span><br>Sâmbătă–duminică <span class="nowrap">12:30–22:00</span></p>
+            <p class="open-now" data-open-now hidden></p>
             <p class="planner-call">Preferi să suni? <a class="link-quiet" href="tel:+40773957224">0773 957 224</a></p>
           </aside>
           <div class="planner-main" data-planner-main>
@@ -366,31 +367,31 @@
       <div class="wrap faq-grid">
         <h2 class="section-title" id="intrebari-title" lang="it" data-split>Domande</h2>
         <div class="faq-list">
-          <details>
+          <details data-faq="reserve">
             <summary>Cum rezerv o masă?</summary>
             <div class="faq-a"><p>Din programatorul de mai sus sau direct pe WhatsApp, la 0773 957 224. Masa e rezervată după ce îți răspundem.</p></div>
           </details>
-          <details>
+          <details data-faq="hours">
             <summary>Care e programul?</summary>
             <div class="faq-a"><p>De luni până vineri, între 10:30 și 22:00. Sâmbătă și duminică, între 12:30 și 22:00.</p></div>
           </details>
-          <details>
+          <details data-faq="price">
             <summary>Cât costă o pinsa?</summary>
             <div class="faq-a"><p>Pinsa romana costă între 48 și 62 de lei, pinsa gourmet și cea cu fructe de mare între 58 și 64 de lei. Toate prețurile sunt în meniu.</p></div>
           </details>
-          <details>
+          <details data-faq="vegan">
             <summary>Aveți preparate vegane sau de post?</summary>
             <div class="faq-a"><p>Da. Meniul are o pagină de pinsa vegană, una de pinsa de post și un panino vegan.</p></div>
           </details>
-          <details>
+          <details data-faq="allergens">
             <summary>Unde găsesc alergenii?</summary>
             <div class="faq-a"><p>Pe ultima pagină a meniului. Dacă ai o alergie, spune-ne înainte să comanzi. Unele produse pot fi congelate, în funcție de sezon.</p></div>
           </details>
-          <details>
+          <details data-faq="group">
             <summary>Putem veni cu un grup?</summary>
             <div class="faq-a"><p>Scrie-ne pe WhatsApp câți sunteți și ziua, iar noi îți spunem ce masă putem pregăti.</p></div>
           </details>
-          <details>
+          <details data-faq="address">
             <summary>Unde vă găsesc?</summary>
             <div class="faq-a"><p>Pe Șos. Nicolae Titulescu 92, în Sectorul 1. Harta e mai jos.</p></div>
           </details>
@@ -405,20 +406,25 @@
       <div class="footer-col">
         <h3 class="footer-label">Adresa</h3>
         <p>Șos. Nicolae Titulescu 92<br>Sector 1, București</p>
-        <a class="link-quiet" href="https://www.google.com/maps/search/?api=1&amp;query=Cannoleria%20Titulescu%2C%20%C8%98os.%20Nicolae%20Titulescu%2092%2C%20Bucure%C8%99ti" target="_blank" rel="noopener">Indicații în Google Maps</a>
+        <a class="link-quiet" href="https://www.google.com/maps/dir/?api=1&amp;destination=Cannoleria%20Titulescu%2C%20%C8%98os.%20Nicolae%20Titulescu%2092%2C%20Bucure%C8%99ti" target="_blank" rel="noopener">Indicații în Google Maps</a>
       </div>
       <div class="footer-col">
         <h3 class="footer-label">Program</h3>
         <p>Luni–vineri <span class="nowrap">10:30–22:00</span><br>Sâmbătă–duminică <span class="nowrap">12:30–22:00</span></p>
+        <p class="open-now" data-open-now hidden></p>
       </div>
       <div class="footer-col">
         <h3 class="footer-label">Rezervări</h3>
+        <a class="btn btn-primary footer-cta" href="#rezervare">Rezervă o masă</a>
         <p><a class="link-quiet" data-whatsapp href="https://wa.me/40773957224">WhatsApp</a><br>
           <a class="link-quiet" href="tel:+40773957224">0773 957 224</a><br>
           <a class="link-quiet" href="mailto:titulescu@cannoleria.ro">titulescu@cannoleria.ro</a></p>
       </div>
       <img class="footer-logo" src="assets/img/logo-cannoleria.png" width="236" height="116" alt="Cannoleria, La tradizione continua" loading="lazy">
-      <div class="map-frame" data-consent-map data-consent-src="https://www.google.com/maps?q=Cannoleria%20Titulescu%2C%20%C8%98os.%20Nicolae%20Titulescu%2092%2C%20Bucure%C8%99ti&amp;output=embed" data-map-title="Hartă: Cannoleria Titulescu, Șos. Nicolae Titulescu 92" data-map-external-url="https://www.google.com/maps/search/?api=1&amp;query=Cannoleria%20Titulescu%2C%20%C8%98os.%20Nicolae%20Titulescu%2092%2C%20Bucure%C8%99ti"></div>
+      <a class="map-frame" href="https://www.google.com/maps/dir/?api=1&amp;destination=Cannoleria%20Titulescu%2C%20%C8%98os.%20Nicolae%20Titulescu%2092%2C%20Bucure%C8%99ti" target="_blank" rel="noopener">
+        <img src="assets/img/harta/harta-1400.webp" srcset="assets/img/harta/harta-700.webp 700w, assets/img/harta/harta-1400.webp 1400w" sizes="(min-width: 90rem) 82rem, 100vw" width="1400" height="800" alt="Hartă: Cannoleria Titulescu, Șos. Nicolae Titulescu 92, Sector 1. Deschide traseul în Google Maps" loading="lazy">
+      </a>
+      <p class="map-credit">Hartă © <a class="link-quiet" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" translate="no">OpenStreetMap contributors</a></p>
       <p class="footer-reviews">Ai fost la noi? <a class="link-quiet" href="https://www.google.com/maps/search/?api=1&amp;query=Cannoleria%20Titulescu%2C%20%C8%98os.%20Nicolae%20Titulescu%2092%2C%20Bucure%C8%99ti" target="_blank" rel="noopener">Citește și lasă recenzii pe Google</a></p>
       <p class="footer-consent"><button type="button" class="link-quiet" data-open-consent>Preferințe cookies</button></p>
     </div>

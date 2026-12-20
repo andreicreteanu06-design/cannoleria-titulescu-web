@@ -355,7 +355,11 @@
 
 /* Footer map and reviews. */
 .map-frame { grid-column: 1 / -1; overflow: hidden; border-radius: 14px; background: rgb(0 0 0 / 0.15); }
-.map-frame iframe { display: block; width: 100%; height: clamp(16rem, 12rem + 12vw, 24rem); border: 0; filter: grayscale(0.35) contrast(1.05); }
+.map-frame img { display: block; width: 100%; height: clamp(16rem, 12rem + 12vw, 24rem); object-fit: cover; transition: scale 400ms var(--ease-out, ease-out); }
+@media (hover: hover) and (pointer: fine) { .map-frame:hover img { scale: 1.02; } }
+.map-frame:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; }
+.map-credit { grid-column: 1 / -1; margin-top: -0.75rem; font-size: 0.8125rem; color: var(--cream-soft); }
+.map-credit .link-quiet { padding-block: 0; font-weight: 400; }
 .footer-reviews { grid-column: 1 / -1; color: var(--cream-soft); }
 .footer-consent { grid-column: 1 / -1; }
 .footer-consent button { border: 0; padding-inline: 0; font: inherit; color: var(--cream-soft); cursor: pointer; }
@@ -506,3 +510,60 @@
 @media (prefers-reduced-motion: reduce) {
   .fav, .fav-shot img, .favs-turntable span { transition-duration: 1ms; }
 }
+
+/* One-tap questions on the reservation name step. */
+.planner-chips { display: grid; gap: 0.5rem; }
+.planner-chips-h { font-weight: 500; }
+.planner-chip { padding-inline: 0.9rem; font-weight: 500; }
+.footer-cta { margin-block: 0.25rem 0.75rem; }
+
+/* Site assistant: a corner button and a small help window, answers from the page and the menu. */
+.assist-toggle {
+  position: fixed; right: var(--space-s); bottom: calc(5.25rem + env(safe-area-inset-bottom)); z-index: 45;
+  display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 1rem;
+  border: 1px solid rgb(244 235 221 / 0.25); border-radius: var(--radius-pill);
+  background: var(--olive); color: var(--cream); font: inherit; font-weight: 600; cursor: pointer;
+  box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 0.3);
+  transition: scale var(--dur-press) var(--ease-out), background-color var(--dur-ui) var(--ease-out);
+}
+.assist-toggle svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.assist-toggle:active { scale: 0.96; }
+@media (hover: hover) and (pointer: fine) { .assist-toggle:hover { background: var(--burgundy); } }
+@media (min-width: 64rem) { .assist-toggle { right: var(--space-l); bottom: var(--space-l); } }
+
+.assist {
+  position: fixed; z-index: 60; right: var(--space-s); left: var(--space-s); bottom: calc(8.75rem + env(safe-area-inset-bottom));
+  display: grid; gap: 0.75rem; max-height: min(34rem, 70vh); padding: var(--space-m);
+  border-radius: 0.875rem; background: var(--cream); color: var(--espresso);
+  box-shadow: 0 1.5rem 3.5rem rgb(0 0 0 / 0.4);
+  grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+  opacity: 1; translate: 0 0;
+  transition: opacity 200ms var(--ease-out), translate 200ms var(--ease-out), display 200ms allow-discrete;
+}
+.assist[hidden] { display: none; opacity: 0; translate: 0 0.75rem; }
+@starting-style { .assist { opacity: 0; translate: 0 0.75rem; } }
+@media (prefers-reduced-motion: reduce) { .assist, .assist[hidden] { translate: none; } }
+@media (min-width: 64rem) { .assist { left: auto; width: 24rem; right: var(--space-l); bottom: calc(var(--space-l) + 3.5rem); } }
+.assist-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.assist-title { font-family: var(--font-display); font-size: 1.375rem; line-height: 1.2; }
+.assist-close { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin: -0.5rem -0.5rem -0.5rem 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.assist-close svg { width: 1.1rem; height: 1.1rem; stroke: currentColor; stroke-width: 2; }
+.assist-note { font-size: 0.875rem; color: rgb(36 33 31 / 0.72); }
+.assist-log { overflow-y: auto; display: grid; gap: 0.6rem; align-content: start; overscroll-behavior: contain; }
+.assist-log:empty { display: none; }
+.assist-q { justify-self: end; max-width: 85%; padding: 0.5rem 0.8rem; border-radius: 0.9rem 0.9rem 0.25rem 0.9rem; background: var(--olive); color: var(--cream); }
+.assist-a { max-width: 92%; padding: 0.6rem 0.85rem; border-radius: 0.9rem 0.9rem 0.9rem 0.25rem; background: rgb(40 61 48 / 0.08); line-height: 1.45; }
+.assist-a p + p { margin-top: 0.4rem; }
+.assist-log:not(:empty) + .assist-suggest { display: none; }
+.assist-acts { display: flex; flex-wrap: wrap; gap: 0 1rem; margin-top: 0.25rem; }
+.assist-suggest { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.assist-chip { min-height: 2.75rem; padding: 0.35rem 0.8rem; border: 1px solid rgb(40 61 48 / 0.25); border-radius: var(--radius-pill); background: none; color: var(--olive); font: inherit; font-size: 0.875rem; cursor: pointer; text-align: start; }
+.assist-chip:active { scale: 0.96; }
+.assist-form { display: flex; gap: 0.5rem; }
+.assist-form input { flex: 1; min-width: 0; min-height: 2.75rem; padding: 0 0.85rem; border: 1px solid rgb(40 61 48 / 0.35); border-radius: 0.6rem; background: #fff; color: inherit; font: inherit; font-size: 1rem; }
+.assist-send { flex: none; }
+
+/* Open or closed now, next to the hours. The dot carries the state, the words say it. */
+.open-now { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem; font-weight: 600; }
+.open-now::before { content: ''; flex: none; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--terracotta); }
+.open-now[data-open='true']::before { background: #6fbf73; box-shadow: 0 0 0 3px rgb(111 191 115 / 0.25); }

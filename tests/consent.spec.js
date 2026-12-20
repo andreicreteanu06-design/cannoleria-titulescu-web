@@ -20,8 +20,6 @@ test.describe('cookie banner on the home page', () => {
     await expect(banner.getByRole('link', { name: 'Politica de cookies' })).toHaveAttribute('href', 'politica-de-cookies.html');
 
     await page.locator('#contact').scrollIntoViewIfNeeded();
-    await expect(page.locator('#contact [data-map-facade]')).toBeVisible();
-    await expect(page.locator('#contact iframe')).toHaveCount(0);
     expect(google).toEqual([]);
 
     await banner.getByRole('button', { name: 'Refuză toate' }).click();
@@ -29,18 +27,6 @@ test.describe('cookie banner on the home page', () => {
     await page.reload();
     await expect(page.locator('[data-consent-banner]')).toBeHidden();
     expect(google).toEqual([]);
-  });
-
-  test('the map loads on its own button, or for everyone who accepted', async ({ page }) => {
-    await page.goto('/');
-    await page.locator('[data-consent-banner]').getByRole('button', { name: 'Refuză toate' }).click();
-    await page.locator('#contact').getByRole('button', { name: 'Încarcă harta' }).click();
-    await expect(page.locator('#contact iframe')).toHaveAttribute('title', /Hartă/);
-
-    await page.evaluate(() => localStorage.clear());
-    await page.reload();
-    await page.locator('[data-consent-banner]').getByRole('button', { name: 'Acceptă toate' }).click();
-    await expect(page.locator('#contact iframe')).toHaveAttribute('title', /Hartă/);
   });
 
   test('the footer reopens the choice so a visitor can change it', async ({ page }) => {

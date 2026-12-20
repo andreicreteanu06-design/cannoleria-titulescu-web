@@ -11,6 +11,9 @@ const DAYS_AHEAD = 60;
 const LEAD_MIN = 60; // today's hours stop an hour before now
 const MAX_PEOPLE = 8;
 const DOW = ['L', 'Ma', 'Mi', 'J', 'V', 'S', 'D']; // Monday first, as the restaurant writes it
+// One-tap answers on the name step, so a guest can say the usual things without typing. All optional.
+const OCCASIONS = ['Prânz de lucru', 'Cină', 'Aniversare', 'Cu familia'];
+const EXTRAS = ['Vin cu copii', 'Cineva are o alergie', 'Mâncăm de post sau vegan'];
 
 const pad = (n) => String(n).padStart(2, '0');
 const ymd = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -46,7 +49,7 @@ export function initPlanner() {
   last.setDate(last.getDate() + DAYS_AHEAD);
   const open = (d) => d >= today && d <= last && slotsFor(d).length > 0;
 
-  const state = { people: 2, date: null, time: null, step: 'pick', view: new Date(today.getFullYear(), today.getMonth(), 1), name: '', note: '' };
+  const state = { people: 2, date: null, time: null, step: 'pick', view: new Date(today.getFullYear(), today.getMonth(), 1), name: '', note: '', occasion: '', extras: [] };
   // Like a good host, the first open day is already chosen, so the hours show at once.
   for (const d = new Date(today); d <= last; d.setDate(d.getDate() + 1)) {
     if (open(d)) { state.date = ymd(d); break; }
@@ -120,6 +123,8 @@ export function initPlanner() {
         <input id="pl-name" name="name" autocomplete="name" required value="${esc(state.name)}" aria-describedby="pl-name-err">
         <p class="field-error" id="pl-name-err" hidden>${t('Scrie-ne numele pe care ținem masa.')}</p>
       </div>
+      ${chips('Ocazia', 'occasion', OCCASIONS, (o) => o === state.occasion)}
+      ${chips('De știut', 'extra', EXTRAS, (x) => state.extras.includes(x))}
       <div class="field">
         <label for="pl-note">${t('Ceva ce trebuie să știm?')} <span class="field-opt">${t('(opțional)')}</span></label>
         <textarea id="pl-note" name="note" rows="3" placeholder="${t('O alergie, un scaun pentru copii, o aniversare')}">${esc(state.note)}</textarea>
@@ -129,10 +134,18 @@ export function initPlanner() {
     </form>`;
   }
 
+  function chips(title, key, list, on) {
+    const id = `pl-${key}-h`;
+    return `<div class="planner-chips"><p class="planner-chips-h" id="${id}">${t(title)} <span class="field-opt">${t('(opțional)')}</span></p>
+      <div class="people-chips" role="group" aria-labelledby="${id}">${list.map((x) => `<button type="button" class="people-chip planner-chip" data-${key}="${x}" aria-pressed="${on(x)}">${t(x)}</button>`).join('')}</div></div>`;
+  }
+
   function message() {
-    const note = state.note.trim();
+    const low = (x) => t(x).toLocaleLowerCase(locale);
+    const know = [...state.extras.map(low), state.note.trim()].filter(Boolean).join('; ');
     return t('Bună ziua, sunt {name}. Aș dori o masă pentru {people}, {day}, la ora {time}.', { name: state.name.trim(), people: people(state.people), day: dayLong(parse(state.date)), time: state.time })
-      + (note ? `\n${t('De știut:')} ${note}` : '');
+      + (state.occasion ? `\n${t('Ocazia:')} ${low(state.occasion)}.` : '')
+      + (know ? `\n${t('De știut:')} ${know}` : '');
   }
 
   function sent() {
@@ -157,9 +170,11 @@ export function initPlanner() {
     if (b.dataset.month) { state.view = new Date(state.view.getFullYear(), state.view.getMonth() + Number(b.dataset.month), 1); return render(`[data-month="${b.dataset.month}"]:not(:disabled)`); }
     if (b.dataset.date) { state.date = b.dataset.date; state.time = null; return render(`[data-date="${b.dataset.date}"]`); }
     if (b.dataset.slot) { state.time = b.dataset.slot; return render('[data-go]'); }
+    if (b.dataset.occasion) { state.occasion = state.occasion === b.dataset.occasion ? '' : b.dataset.occasion; return render(`[data-occasion="${b.dataset.occasion}"]`); }
+    if (b.dataset.extra) { const x = b.dataset.extra; state.extras = state.extras.includes(x) ? state.extras.filter((e) => e !== x) : [...state.extras, x]; return render(`[data-extra="${x}"]`); }
     if ('go' in b.dataset) { state.step = 'details'; return render('#pl-name'); }
     if ('back' in b.dataset) { state.step = 'pick'; return render(`[data-slot="${state.time}"]`); }
-    if ('restart' in b.dataset) { Object.assign(state, { step: 'pick', time: null, note: '' }); return render('[data-people]'); }
+    if ('restart' in b.dataset) { Object.assign(state, { step: 'pick', time: null, note: '', occasion: '', extras: [] }); return render('[data-people]'); }
   });
   main.addEventListener('input', (e) => { if (e.target.name in state) state[e.target.name] = e.target.value; });
   main.addEventListener('submit', (e) => {

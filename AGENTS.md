@@ -19,6 +19,8 @@ Static site, no build step: `index.html` + `css/` + ES modules in `js/` + conten
 | `#rezervare` table planner (WhatsApp request) | `css/more.css` (Prenota) | `js/planner.js` | |
 | `#intrebari` FAQ, `#contact` footer, phone action bar | `css/more.css`, `css/nav.css` | | |
 
+Site assistant (no AI, answers from the FAQ `[data-faq]` and `data/menu.json`): `js/assistant.js`, tests `tests/assistant.spec.js`. Open/closed line from the published hours: `js/open-now.js`. Footer map is a static OpenStreetMap image `assets/img/harta/` (no Google embed; links open Google Maps directions). Cookie banner on the home page: `js/main.js` mounts `js/consent.js`; tests `tests/consent.spec.js`.
+
 Legal pages (written by the owner, not generated: edit only on request; one HTML file each at the root: `informatii-juridice`, `politica-de-confidentialitate`, `politica-de-cookies`, `termeni-si-conditii`, `politica-de-rezervari`, `accesibilitate`): style `css/legal.css`, start-up `js/legal.js`, cookie consent `js/consent.js` + `css/consent.css`, third-party scripts that wait for consent `js/integrations.js`. Tests: `tests/legal.spec.js`. At the moment only the legal pages load the consent scripts; `index.html` does not.
 
 Shared: tokens `css/tokens.css`, buttons and grounds `css/base.css`, config and WhatsApp links `js/config.js`, JSON loading `js/data.js`, start-up order `js/main.js`. Tests: `tests/*.spec.js` (Playwright, `npx playwright test`, one run at a time).

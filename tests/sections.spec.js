@@ -230,12 +230,22 @@ test.describe('page on desktop', () => {
     expect(await opened(page)).toEqual([]);
 
     await s.getByLabel('Nume').fill('Ioana Popescu');
-    await s.getByLabel(/Ceva ce trebuie să știm/).fill('O aniversare');
+    // one-tap answers, so nobody has to type: one occasion, any of the notes, tapped twice to undo
+    const occasion = s.getByRole('group', { name: 'Ocazia' });
+    await occasion.getByRole('button', { name: 'Cină' }).click();
+    await occasion.getByRole('button', { name: 'Aniversare' }).click();
+    await expect(occasion.getByRole('button', { name: 'Cină' })).toHaveAttribute('aria-pressed', 'false');
+    const know = s.getByRole('group', { name: 'De știut' });
+    await know.getByRole('button', { name: 'Vin cu copii' }).click();
+    await know.getByRole('button', { name: 'Cineva are o alergie' }).click();
+    await know.getByRole('button', { name: 'Vin cu copii' }).click();
+    await s.getByLabel(/Ceva ce trebuie să știm/).fill('Tort adus de noi');
     await send.click();
     const [url] = await opened(page);
     expect(url).toMatch(WA);
     const text = decodeURIComponent(url.split('text=')[1]);
-    for (const part of ['Ioana Popescu', '4 persoane', '19:30', 'luni', 'O aniversare']) expect(text).toContain(part);
+    for (const part of ['Ioana Popescu', '4 persoane', '19:30', 'luni', 'Ocazia: aniversare', 'cineva are o alergie', 'Tort adus de noi']) expect(text).toContain(part);
+    expect(text).not.toContain('copii');
     await expect(s.locator('[role="status"]')).toContainText('după ce îți răspundem');
     await expect(page.locator('body')).not.toContainText(/rezervarea (este|a fost) confirmat/i);
   });
@@ -250,15 +260,41 @@ test.describe('page on desktop', () => {
     await expect(page.locator('#intrebari')).toContainText('0773 957 224');
   });
 
-  test('shows the map and sends reviews to Google, without stars of our own', async ({ page }) => {
+  test('shows the map at once and every route leads to Google Maps directions', async ({ page }) => {
+    const google = [];
+    page.on('request', (r) => { if (/google\./.test(r.url())) google.push(r.url()); });
     await page.goto('/');
-    await page.locator('#contact').getByRole('button', { name: 'Încarcă harta' }).click(); // the map waits for consent or this click
-    const map = page.locator('#contact iframe');
-    await expect(map).toHaveAttribute('title', /Hartă/);
-    await expect(map).toHaveAttribute('loading', 'lazy');
+    const contact = page.locator('#contact');
+    await contact.scrollIntoViewIfNeeded();
+    // a map image served by the site: nothing goes to Google until the visitor taps
+    const map = contact.locator('a.map-frame img');
+    await expect(map).toBeVisible();
+    await expect(map).toHaveAttribute('alt', /Titulescu 92/);
+    expect(await map.evaluate((i) => i.complete && i.naturalWidth > 0)).toBe(true);
+    await expect(contact.locator('iframe')).toHaveCount(0);
+    await expect(contact).toContainText('© OpenStreetMap');
+    const directions = /^https:\/\/www\.google\.com\/maps\/dir\/\?api=1&destination=/;
+    await expect(contact.locator('a.map-frame')).toHaveAttribute('href', directions);
+    await expect(contact.getByRole('link', { name: 'Indicații în Google Maps' })).toHaveAttribute('href', directions);
+    expect(google).toEqual([]);
     await expect(page.locator('#contact').getByRole('link', { name: /recenzii/i })).toHaveAttribute('href', /google\.com\/maps/);
     const html = await page.content();
     expect(html).not.toMatch(/aggregateRating|★|\d[.,]\d\s*\/\s*5/);
+  });
+
+  test('the contact section leads straight to the reservation calendar', async ({ page }) => {
+    await page.goto('/');
+    const cta = page.locator('#contact').getByRole('link', { name: 'Rezervă o masă' });
+    await expect(cta).toHaveAttribute('href', '#rezervare');
+    await cta.click();
+    await expect(page.locator('#rezervare [data-people]').first()).toBeInViewport();
+  });
+
+  test('every phone number on the page opens a call', async ({ page }) => {
+    await page.goto('/');
+    const numbers = page.locator('a', { hasText: '0773 957 224' });
+    expect(await numbers.count()).toBeGreaterThan(1);
+    for (const a of await numbers.all()) await expect(a).toHaveAttribute('href', 'tel:+40773957224');
   });
 });
 

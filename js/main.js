@@ -9,14 +9,16 @@ import { initFavorites } from './favorites.js';
 import { initMotion } from './motion.js';
 import { initLanguage } from './i18n.js';
 import { consentManager } from './consent.js';
-import { initGoogleMapsFacade } from './integrations.js';
+import { initAssistant } from './assistant.js';
+import { initOpenNow } from './open-now.js';
 
 const { gsap, ScrollTrigger } = window;
 
 await initLanguage(); // the words first, so every block below draws and measures in the chosen language
 for (const a of document.querySelectorAll('[data-whatsapp]')) a.href = whatsappUrl();
 consentManager.mount({ showBanner: true });
-initGoogleMapsFacade(document.querySelector('[data-consent-map]'), consentManager);
+initAssistant();
+initOpenNow();
 initNav();
 initHeaderState();
 initScrollSpy();
