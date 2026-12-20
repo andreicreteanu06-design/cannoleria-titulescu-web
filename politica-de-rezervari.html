@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Politica de rezervări · Cannoleria Titulescu</title>
+  <meta name="description" content="Cum funcționează solicitările de rezervare și confirmarea manuală a meselor la Cannoleria Titulescu.">
+  <meta name="theme-color" content="#24211F">
+  <link rel="icon" type="image/png" href="assets/img/logo-cannoleria.png">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/bodoni-moda-latin-normal.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/hanken-grotesk-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/legal.css">
+  <link rel="stylesheet" href="css/consent.css">
+  <script type="module" src="js/legal.js"></script>
+</head>
+<body class="legal-page">
+  <a class="skip-link" href="#continut">Sari la conținut</a>
+
+  <header class="site-header is-solid" data-header>
+    <div class="wrap header-row">
+      <a class="wordmark" href="index.html#acasa" aria-label="Cannoleria Titulescu, începutul paginii">
+        <img class="wordmark-logo" src="assets/branding/cannoleria-logo-480.webp" srcset="assets/branding/cannoleria-logo-480.webp 480w, assets/branding/cannoleria-logo-960.webp 960w" sizes="(min-width: 64rem) 131px, 120px" width="480" height="176" decoding="async" alt="">
+        <span class="wordmark-place">Titulescu</span>
+      </a>
+      <nav class="nav" aria-label="Principală">
+        <ul class="nav-list" role="list">
+          <li><a class="nav-link" href="index.html#acasa">Acasă</a></li>
+          <li><a class="nav-link" href="index.html#povestea">Povestea</a></li>
+          <li><a class="nav-link" href="index.html#meniu">Meniu</a></li>
+          <li><a class="nav-link" href="index.html#evenimente">Evenimente</a></li>
+          <li><a class="nav-link" href="index.html#galerie">Galerie</a></li>
+          <li><a class="nav-link" href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-primary nav-cta" href="index.html#rezervare" lang="it">Prenota un tavolo</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Meniu de navigare" data-menu-open>
+        <span class="menu-toggle-bar" aria-hidden="true"></span>
+        <span class="menu-toggle-bar" aria-hidden="true"></span>
+        <span class="menu-toggle-bar" aria-hidden="true"></span>
+      </button>
+      <div class="lang" data-lang>
+        <button class="lang-btn" type="button" aria-expanded="false" aria-controls="lang-list" aria-label="Limba: Română" data-lang-btn>
+          <span class="lang-flag" data-lang-flag><svg class="flag" viewBox="0 0 3 2" aria-hidden="true"><path fill="#002B7F" d="M0 0h1v2H0z"/><path fill="#FCD116" d="M1 0h1v2H1z"/><path fill="#CE1126" d="M2 0h1v2H2z"/></svg></span><span data-lang-current>RO</span>
+          <svg class="lang-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <ul class="lang-list" id="lang-list" role="list" data-lang-list hidden>
+          <li><a href="?lang=ro" hreflang="ro" lang="ro"><svg class="flag" viewBox="0 0 3 2" aria-hidden="true"><path fill="#002B7F" d="M0 0h1v2H0z"/><path fill="#FCD116" d="M1 0h1v2H1z"/><path fill="#CE1126" d="M2 0h1v2H2z"/></svg>Română</a></li>
+          <li><a href="?lang=en" hreflang="en" lang="en"><svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><path fill="#012169" d="M0 0h60v30H0z"/><path d="M0 0l60 30M60 0L0 30" stroke="#FFFFFF" stroke-width="6"/><path d="M0 0l60 30M60 0L0 30" stroke="#C8102E" stroke-width="2"/><path d="M30 0v30M0 15h60" stroke="#FFFFFF" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg>English</a></li>
+          <li><a href="?lang=it" hreflang="it" lang="it"><svg class="flag" viewBox="0 0 3 2" aria-hidden="true"><path fill="#009246" d="M0 0h1v2H0z"/><path fill="#FFFFFF" d="M1 0h1v2H1z"/><path fill="#CE2B37" d="M2 0h1v2H2z"/></svg>Italiano</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="site-menu" id="site-menu" aria-label="Meniu de navigare">
+    <div class="site-menu-inner">
+      <div class="site-menu-top">
+        <span class="wordmark" aria-hidden="true">
+          <img class="wordmark-logo" src="assets/branding/cannoleria-logo-480.webp" width="480" height="176" decoding="async" alt="">
+          <span class="wordmark-place">Titulescu</span>
+        </span>
+        <button class="menu-close" type="button" aria-label="Închide meniul" data-menu-close>
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <ul class="site-menu-list" role="list">
+        <li><a href="index.html#acasa">Acasă</a></li>
+        <li><a href="index.html#povestea">Povestea</a></li>
+        <li><a href="index.html#meniu">Meniu</a></li>
+        <li><a href="index.html#evenimente">Evenimente</a></li>
+        <li><a href="index.html#galerie">Galerie</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+      <div class="site-menu-foot">
+        <a class="btn btn-primary" href="index.html#rezervare" lang="it">Prenota un tavolo</a>
+        <p>Bd. Nicolae Titulescu nr. 92, București</p>
+        <a class="link-quiet" href="tel:+40722889982">0722 889 982</a>
+      </div>
+    </div>
+  </dialog>
+
+  <main id="continut">
+    <section class="legal-hero">
+      <div class="wrap">
+        <p class="legal-eyebrow"><a href="index.html">Cannoleria Titulescu</a> <span aria-hidden="true">/</span> <span>Politica de rezervări</span></p>
+        <h1 class="legal-title">Politica de rezervări</h1>
+        <p class="legal-meta">
+          <span>Operator: <strong>PEEKABOO CAFE SRL</strong></span>
+          <span>Ultima actualizare: <strong>20 decembrie 2026</strong></span>
+        </p>
+        <div class="legal-banner" role="note">
+          <strong>Document în pregătire (ciornă internă):</strong> nu sunt incluse taxe, avansuri sau penalități. Regulile comerciale suplimentare așteaptă confirmarea administratorului.
+        </div>
+        <div class="legal-banner legal-banner-lang" role="note" data-lang-note hidden>
+          Acest document juridic este redactat în limba română, care reprezintă versiunea oficială și obligatorie conform legislației din România.
+        </div>
+      </div>
+    </section>
+
+    <section class="legal-body on-light">
+      <div class="wrap legal-grid">
+        <aside class="legal-sidebar" aria-label="Documente juridice">
+          <nav aria-label="Documente juridice">
+            <p class="legal-nav-title">Documente juridice</p>
+            <ul class="legal-nav-list" role="list">
+              <li><a href="informatii-juridice.html">Informații juridice</a></li>
+              <li><a href="politica-de-confidentialitate.html">Politica de confidențialitate</a></li>
+              <li><a href="politica-de-cookies.html">Politica de cookies</a></li>
+              <li><a href="termeni-si-conditii.html">Termeni și condiții</a></li>
+              <li><a href="politica-de-rezervari.html" aria-current="page">Politica de rezervări</a></li>
+              <li><a href="accesibilitate.html">Accesibilitate</a></li>
+            </ul>
+          </nav>
+        </aside>
+
+        <article class="legal-doc" lang="ro" translate="no">
+          <nav class="legal-toc" aria-label="Cuprins">
+            <p class="legal-toc-title">Cuprins</p>
+            <ol>
+              <li><a href="#cum-functioneaza">Cum transmiți o solicitare de rezervare</a></li>
+              <li><a href="#confirmare-manuala">Confirmarea manuală (solicitare vs. rezervare)</a></li>
+              <li><a href="#modificare-anulare">Modificare și anulare</a></li>
+              <li><a href="#intarzieri">Întârzieri și lipsa disponibilității</a></li>
+              <li><a href="#grupuri">Grupuri mari și evenimente</a></li>
+              <li><a href="#regim-juridic">Regim juridic și protecția datelor</a></li>
+            </ol>
+          </nav>
+
+          <h2 id="cum-functioneaza">1. Cum transmiți o solicitare de rezervare</h2>
+          <p>Poți transmite o solicitare de rezervare folosind programatorul de pe site (care pregătește un mesaj în WhatsApp) sau direct prin telefon / WhatsApp la <a href="tel:+40722889982">0722 889 982</a> ori prin e-mail la <a href="mailto:cannoleria.titulescu@gmail.com">cannoleria.titulescu@gmail.com</a>.</p>
+          <p>Datele minime solicitate sunt: numele, numărul de persoane, ziua și ora dorită. Nu este necesar să transmiți date medicale sau despre alergii prin formular sau mesaj text; te rugăm să le comunici direct personalului la masă.</p>
+
+          <h2 id="confirmare-manuala">2. Confirmarea manuală (solicitare vs. rezervare)</h2>
+          <p>Nu există confirmare automată pe site. Procesul decurge în următoarele etape:</p>
+          <ol>
+            <li>Completezi și transmiți <strong>solicitarea de rezervare</strong>.</li>
+            <li>Personalul verifică manual disponibilitatea reală a meselor pentru data și ora dorite.</li>
+            <li>Personalul îți răspunde prin același canal (WhatsApp, telefon sau e-mail) pentru a <strong>confirma</strong> sau <strong>refuza</strong> cererea, ori pentru a propune un alt interval.</li>
+            <li>Masa este considerată rezervată <strong>exclusiv după confirmarea expresă</strong> din partea echipei.</li>
+          </ol>
+
+          <h2 id="modificare-anulare">3. Modificare și anulare</h2>
+          <p>Dacă dorești să modifici ora, numărul de persoane sau să anulezi rezervarea, anunță-ne prin telefon/WhatsApp la <a href="tel:+40722889982">0722 889 982</a> sau la <a href="mailto:cannoleria.titulescu@gmail.com">cannoleria.titulescu@gmail.com</a>.</p>
+          <p><span class="legal-placeholder" data-placeholder="reguli-anulare">[DE COMPLETAT DE ADMINISTRATOR: termenul recomandat de anunțare a modificării sau anulării – fără penalități neconfirmate]</span></p>
+
+          <h2 id="intarzieri">4. Întârzieri și lipsa disponibilității</h2>
+          <p>Dacă estimezi că vei întârzia, te rugăm să ne contactezi telefonic la <a href="tel:+40722889982">0722 889 982</a>. <span class="legal-placeholder" data-placeholder="toleranta-intarziere">[DE COMPLETAT DE ADMINISTRATOR: intervalul de toleranță pentru păstrarea mesei rezervate, ex. 15 minute]</span>.</p>
+          <p>În situația în care nu mai există mese disponibile la ora cerută, echipa îți va comunica acest lucru și, în măsura posibilităților, îți va propune o altă oră sau o altă zi.</p>
+
+          <h2 id="grupuri">5. Grupuri mari și evenimente</h2>
+          <p>Pentru grupuri mai mari sau întâlniri speciale, solicitarea se stabilește direct cu echipa, în funcție de capacitatea reală a sălii. <span class="legal-placeholder" data-placeholder="reguli-grupuri">[DE COMPLETAT DE ADMINISTRATOR: numărul de persoane de la care se aplică reguli speciale și eventualele condiții comerciale confirmate, dacă există]</span>.</p>
+
+          <h2 id="regim-juridic">6. Regim juridic și protecția datelor</h2>
+          <p>O solicitare de rezervare sau o rezervare de masă confirmată manual <strong>fără avans, precomandă sau obligație de plată la distanță</strong> nu reprezintă o comandă de produse și nu intră sub regimul contractelor la distanță și al dreptului de retragere de 14 zile din OUG nr. 34/2014 (art. 3 alin. (1) și art. 2 pct. 7). Dacă în viitor ar fi introduse rezervări cu avans sau pachete speciale plătite anticipat, condițiile comerciale și excepțiile legale aplicabile (inclusiv analiza punctuală a art. 16 din OUG nr. 34/2014) vor fi afișate explicit înainte de orice plată.</p>
+          <p>Detaliile privind prelucrarea datelor tale pentru gestionarea rezervărilor se găsesc în <a href="politica-de-confidentialitate.html">Politica de confidențialitate</a>.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="legal-footer">
+    <div class="wrap legal-footer-grid">
+      <nav class="legal-footer-links" aria-label="Navigare juridică">
+        <a href="index.html">Înapoi la site</a>
+        <a href="informatii-juridice.html">Informații juridice</a>
+        <a href="politica-de-confidentialitate.html">Politica de confidențialitate</a>
+        <a href="politica-de-cookies.html">Politica de cookies</a>
+        <a href="termeni-si-conditii.html">Termeni și condiții</a>
+        <a href="politica-de-rezervari.html" aria-current="page">Politica de rezervări</a>
+        <a href="accesibilitate.html">Accesibilitate</a>
+        <button type="button" data-open-consent>Preferințe cookies</button>
+      </nav>
+      <p class="legal-footer-meta">PEEKABOO CAFE SRL · CUI 36422286 · <a href="https://anpc.ro/" target="_blank" rel="noopener">ANPC</a> · <a href="https://reclamatiisal.anpc.ro/" target="_blank" rel="noopener">SAL</a></p>
+    </div>
+  </footer>
+</body>
+</html>

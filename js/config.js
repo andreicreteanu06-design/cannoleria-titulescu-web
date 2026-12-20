@@ -13,3 +13,28 @@ const WHATSAPP_TEXT = 'Bună ziua, aș dori să rezerv o masă la Cannoleria Tit
 export const waUrl = (text) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 // A function, not a constant: the words are only known once the language has loaded.
 export const whatsappUrl = () => waUrl(t(WHATSAPP_TEXT));
+
+// Prepared external services configuration. Every tracking service stays disabled until explicitly approved.
+export const CONSENT_SERVICES = {
+  maps: {
+    enabled: false,
+    category: 'preferences',
+    label: 'Google Maps',
+  },
+  ga4: {
+    enabled: false,
+    category: 'analytics',
+    measurementId: '', // e.g. 'G-XXXXXXXXXX'
+  },
+  clarity: {
+    enabled: false,
+    category: 'analytics',
+    projectId: '', // Microsoft Clarity project id (cloud)
+    maskSelectors: ['#rezervare', '[data-planner]', 'a[href*="wa.me"]'],
+  },
+  metaPixel: {
+    enabled: false,
+    category: 'marketing',
+    pixelId: '', // Meta Pixel numeric id
+  },
+};
