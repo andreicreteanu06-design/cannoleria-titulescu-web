@@ -1,5 +1,5 @@
 /* Centralized consent banner, preferences dialog and click-to-load map facade.
-   Prepared for activation; not loaded on index.html until explicitly approved. */
+   Loaded on index.html (banner + map facade) and on the legal pages (dialog only). */
 
 .consent-banner {
   position: fixed;

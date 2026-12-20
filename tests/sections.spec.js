@@ -252,6 +252,7 @@ test.describe('page on desktop', () => {
 
   test('shows the map and sends reviews to Google, without stars of our own', async ({ page }) => {
     await page.goto('/');
+    await page.locator('#contact').getByRole('button', { name: 'Încarcă harta' }).click(); // the map waits for consent or this click
     const map = page.locator('#contact iframe');
     await expect(map).toHaveAttribute('title', /Hartă/);
     await expect(map).toHaveAttribute('loading', 'lazy');

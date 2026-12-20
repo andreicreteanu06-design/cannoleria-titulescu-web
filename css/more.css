@@ -357,6 +357,8 @@
 .map-frame { grid-column: 1 / -1; overflow: hidden; border-radius: 14px; background: rgb(0 0 0 / 0.15); }
 .map-frame iframe { display: block; width: 100%; height: clamp(16rem, 12rem + 12vw, 24rem); border: 0; filter: grayscale(0.35) contrast(1.05); }
 .footer-reviews { grid-column: 1 / -1; color: var(--cream-soft); }
+.footer-consent { grid-column: 1 / -1; }
+.footer-consent button { border: 0; padding-inline: 0; font: inherit; color: var(--cream-soft); cursor: pointer; }
 
 /* I preferiti: five dishes on a turntable under three spotlights. */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

@@ -10,7 +10,13 @@ export default defineConfig({
   fullyParallel: false,
   workers: 1,
   reporter: [['list']],
-  use: { baseURL: 'http://localhost:4173', trace: 'retain-on-failure' },
+  use: {
+    baseURL: 'http://localhost:4173',
+    trace: 'retain-on-failure',
+    // A visitor who already said no to the optional cookies, so the banner does not cover what other tests click.
+    // tests/consent.spec.js starts without it.
+    storageState: { cookies: [], origins: [{ origin: 'http://localhost:4173', localStorage: [{ name: 'cannoleria_consent_v1', value: JSON.stringify({ version: 1, preferences: { necessary: true, preferences: false, analytics: false, marketing: false } }) }] }] },
+  },
   webServer: {
     command: 'npx serve -l 4173 .',
     url: 'http://localhost:4173',
