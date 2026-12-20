@@ -567,3 +567,23 @@
 .open-now { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem; font-weight: 600; }
 .open-now::before { content: ''; flex: none; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--terracotta); }
 .open-now[data-open='true']::before { background: #6fbf73; box-shadow: 0 0 0 3px rgb(111 191 115 / 0.25); }
+
+/* WhatsApp in its own green (#25D366); dark text on the button, because white on that green is too faint to read. */
+.wa-link { display: inline-flex; align-items: center; gap: 0.4rem; color: #25D366; }
+.wa-icon { width: 1.1em; height: 1.1em; flex: none; }
+.btn-whatsapp { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; background: #25D366; color: #062E16; }
+.btn-whatsapp .wa-icon { width: 1.25em; height: 1.25em; }
+@media (hover: hover) and (pointer: fine) { .btn-whatsapp:hover { background: #3BE07A; } }
+
+/* The end of the page: the social emblems, then the legal notice on alcohol, both centred. */
+.footer-end { display: grid; justify-items: center; gap: var(--space-s); margin-top: var(--space-l); padding-top: var(--space-m); border-top: 1px solid rgb(244 235 221 / 0.12); }
+.social { display: flex; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.social a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; transition: scale var(--dur-press) var(--ease-out), background-color var(--dur-ui) var(--ease-out); }
+.social svg { width: 1.6rem; height: 1.6rem; }
+.social a:active { scale: 0.94; }
+@media (hover: hover) and (pointer: fine) { .social a:hover { background: rgb(244 235 221 / 0.08); } }
+.footer-age { display: flex; align-items: center; justify-content: center; gap: 0.6rem; max-width: 40rem; font-size: 0.8125rem; line-height: 1.4; color: var(--cream-soft); text-align: center; text-wrap: balance; }
+.age-sign { width: 1.75rem; height: 1.75rem; flex: none; }
+.footer-age span { max-width: 17rem; text-align: start; }
+@media (min-width: 40rem) { .footer-age span { max-width: none; } }
+@media (max-width: 63.99rem) { .footer-end { padding-bottom: 6rem; } } /* the last line clears the corner assistant button */

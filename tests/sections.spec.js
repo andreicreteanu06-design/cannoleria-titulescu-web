@@ -290,6 +290,45 @@ test.describe('page on desktop', () => {
     await expect(page.locator('#rezervare [data-people]').first()).toBeInViewport();
   });
 
+  test('WhatsApp wears its own green', async ({ page }) => {
+    await page.goto('/');
+    const GREEN = 'rgb(37, 211, 102)'; // #25D366
+    const link = page.locator('#contact a[data-whatsapp]');
+    expect(await link.evaluate((a) => getComputedStyle(a).color)).toBe(GREEN);
+    await expect(link.locator('svg')).toHaveCount(1);
+    const s = page.locator('#rezervare');
+    await s.locator('[data-slot]').first().click();
+    await s.getByRole('button', { name: 'Continuă' }).click();
+    const send = s.getByRole('button', { name: 'Trimite cererea pe WhatsApp' });
+    expect(await send.evaluate((b) => getComputedStyle(b).backgroundColor)).toBe(GREEN);
+  });
+
+  test('the footer ends with the alcohol notice and the social pages', async ({ page }) => {
+    await page.goto('/');
+    const footer = page.locator('#contact');
+    const social = { Facebook: 'https://www.facebook.com/cannoleria.ro', Instagram: 'https://www.instagram.com/cannoleria.titulescu/', TikTok: 'https://www.tiktok.com/@cannoleria.titulescu' };
+    for (const [name, href] of Object.entries(social)) {
+      const a = footer.getByRole('link', { name });
+      await expect(a).toHaveAttribute('href', href);
+      await expect(a).toHaveAttribute('rel', /noopener/);
+      await expect(a.locator('svg')).toHaveCount(1);
+      await expect(a).toHaveText(''); // the emblem only
+      const box = await a.boundingBox();
+      expect(box.width).toBeGreaterThanOrEqual(44);
+      expect(box.height).toBeGreaterThanOrEqual(44);
+    }
+    const notice = footer.locator('.footer-age');
+    await expect(notice).toContainText('Vânzarea băuturilor alcoolice către minori este strict interzisă.');
+    await expect(notice.getByRole('img', { name: 'Interzis sub 18 ani' })).toBeVisible();
+    const size = await notice.evaluate((p) => parseFloat(getComputedStyle(p).fontSize));
+    expect(size).toBeGreaterThanOrEqual(12);
+    expect(size).toBeLessThanOrEqual(14);
+    // centred under everything else, the last thing on the page
+    const box = await notice.boundingBox();
+    expect(Math.abs(box.x + box.width / 2 - 720)).toBeLessThan(4);
+    expect(await notice.evaluate((p) => !p.parentElement.nextElementSibling && !p.nextElementSibling)).toBe(true);
+  });
+
   test('every phone number on the page opens a call', async ({ page }) => {
     await page.goto('/');
     const numbers = page.locator('a', { hasText: '0773 957 224' });

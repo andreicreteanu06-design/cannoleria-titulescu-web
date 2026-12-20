@@ -507,5 +507,7 @@
  "Întreabă": "Ask",
  "Deschis acum, până la {time}": "Open now, until {time}",
  "Închis acum. Deschidem azi la {time}.": "Closed now. We open today at {time}.",
- "Închis acum. Deschidem mâine la {time}.": "Closed now. We open tomorrow at {time}."
+ "Închis acum. Deschidem mâine la {time}.": "Closed now. We open tomorrow at {time}.",
+ "Interzis sub 18 ani": "Prohibited under 18",
+ "Vânzarea băuturilor alcoolice către minori este strict interzisă.": "The sale of alcoholic drinks to minors is strictly prohibited."
 }
