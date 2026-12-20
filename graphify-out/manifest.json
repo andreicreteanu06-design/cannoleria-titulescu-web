@@ -12,9 +12,9 @@
     "semantic_hash": ""
   },
   "css/more.css": {
-    "mtime": 1797781181.6763408,
-    "seen": 1797781957.1395817,
-    "ast_hash": "a776e7073a97a0f21b04cdccbafd5f32",
+    "mtime": 1797783249.2083979,
+    "seen": 1797786906.4968941,
+    "ast_hash": "1e385a3ea78a58b0433252c8f5d63af6",
     "semantic_hash": ""
   },
   "css/nav.css": {
@@ -60,9 +60,9 @@
     "semantic_hash": ""
   },
   "js/config.js": {
-    "mtime": 1797776936.065356,
-    "seen": 1797778193.1561594,
-    "ast_hash": "0fa77542a115b443d378d5cff1e1c8fb",
+    "mtime": 1797784625.82311,
+    "seen": 1797786906.4968941,
+    "ast_hash": "89ce157adaa317f991134e92204681ca",
     "semantic_hash": ""
   },
   "js/data.js": {
@@ -114,9 +114,9 @@
     "semantic_hash": ""
   },
   "js/planner.js": {
-    "mtime": 1797780602.35755,
-    "seen": 1797781957.1395817,
-    "ast_hash": "8eb83c2a0b2ca8b2cc2ff37ac9e52cfd",
+    "mtime": 1797784625.8451858,
+    "seen": 1797786906.4968941,
+    "ast_hash": "2d36bb2502d91a314c43875f7fec5456",
     "semantic_hash": ""
   },
   "js/taste.js": {
@@ -174,9 +174,9 @@
     "semantic_hash": ""
   },
   "tests/sections.spec.js": {
-    "mtime": 1797780678.2802677,
-    "seen": 1797781957.1395817,
-    "ast_hash": "5382ea52eee22bf4450c405e1eddc2e7",
+    "mtime": 1797786011.1401405,
+    "seen": 1797786906.4968941,
+    "ast_hash": "adc6ac0e328fb4f4c14d650751b1d0ff",
     "semantic_hash": ""
   },
   "PRODUCT.md": {
@@ -186,9 +186,9 @@
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1797781181.6462414,
-    "seen": 1797781957.1395817,
-    "ast_hash": "452d6ca6e43295a151ad99fd3659d88a",
+    "mtime": 1797784643.9242408,
+    "seen": 1797786906.4968941,
+    "ast_hash": "3b6c97d82289c5d45840561c9e1f951f",
     "semantic_hash": ""
   },
   "assets/branding/cannoleria-logo-480.webp": {
@@ -408,9 +408,9 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1797781449.8279057,
-    "seen": 1797781957.1395817,
-    "ast_hash": "2089b9091b95d58c3b9a3aa5ccbccbbb",
+    "mtime": 1797785384.4103782,
+    "seen": 1797786906.4968941,
+    "ast_hash": "3bdd1ef9eb3f31b89d841d9ff0352b70",
     "semantic_hash": ""
   },
   "css/consent.css": {
@@ -426,9 +426,9 @@
     "semantic_hash": ""
   },
   "js/consent.js": {
-    "mtime": 1797776936.237766,
-    "seen": 1797778193.1561594,
-    "ast_hash": "736c62a8bf6637dae250603b2411ef44",
+    "mtime": 1797784625.8677595,
+    "seen": 1797786906.4968941,
+    "ast_hash": "a224dd1548cc8263e809f1be95148d3d",
     "semantic_hash": ""
   },
   "js/integrations.js": {
@@ -438,51 +438,51 @@
     "semantic_hash": ""
   },
   "js/legal.js": {
-    "mtime": 1797776936.580664,
-    "seen": 1797778193.1561594,
-    "ast_hash": "248a2a03ce3f6a38f342d4c0fd142a82",
+    "mtime": 1797784914.3477125,
+    "seen": 1797786906.4968941,
+    "ast_hash": "58b80d1ea7ebe642c9db884840503537",
     "semantic_hash": ""
   },
   "tests/legal.spec.js": {
-    "mtime": 1797777186.239474,
-    "seen": 1797778193.1561594,
-    "ast_hash": "f83b215bd61a82c9f5aba8ce54bf558d",
+    "mtime": 1797785320.996631,
+    "seen": 1797786906.4968941,
+    "ast_hash": "fafca8336ea32432840efb5c08510e26",
     "semantic_hash": ""
   },
   "accesibilitate.html": {
-    "mtime": 1797777031.8558822,
-    "seen": 1797778193.1561594,
-    "ast_hash": "da580369ac707569cf2ceca4209207eb",
+    "mtime": 1797785195.5876107,
+    "seen": 1797786906.4968941,
+    "ast_hash": "320a785fe45c3e9567cc0eb4cd21b97c",
     "semantic_hash": ""
   },
   "informatii-juridice.html": {
-    "mtime": 1797777030.5836804,
-    "seen": 1797778193.1561594,
-    "ast_hash": "b19ae4ebe656d91c6690835127b4fd0c",
+    "mtime": 1797784982.7553022,
+    "seen": 1797786906.4968941,
+    "ast_hash": "3930bfb6fe35746540d905458f4621e0",
     "semantic_hash": ""
   },
   "politica-de-confidentialitate.html": {
-    "mtime": 1797777030.808133,
-    "seen": 1797778193.1561594,
-    "ast_hash": "7fe717cad4a9fb066c036c2cc3ef9a0b",
+    "mtime": 1797785059.0207796,
+    "seen": 1797786906.4968941,
+    "ast_hash": "2726a226be978d54298b0e9a23137a28",
     "semantic_hash": ""
   },
   "politica-de-cookies.html": {
-    "mtime": 1797777031.179998,
-    "seen": 1797778193.1561594,
-    "ast_hash": "f5fe3ef6b9313ffbb3c595935b165d0f",
+    "mtime": 1797785109.3860064,
+    "seen": 1797786906.4968941,
+    "ast_hash": "4308b72d20e8e1b5c8e409257887d522",
     "semantic_hash": ""
   },
   "politica-de-rezervari.html": {
-    "mtime": 1797777031.657103,
-    "seen": 1797778193.1561594,
-    "ast_hash": "9d42c60ab852e7d8ed533b79895412a6",
+    "mtime": 1797785171.59451,
+    "seen": 1797786906.4968941,
+    "ast_hash": "3de931f0f586855334dd0dc9a7c304bc",
     "semantic_hash": ""
   },
   "termeni-si-conditii.html": {
-    "mtime": 1797777031.4322212,
-    "seen": 1797778193.1561594,
-    "ast_hash": "809db9fdb34058acabb77ae1ca60fc90",
+    "mtime": 1797785142.9281337,
+    "seen": 1797786906.4968941,
+    "ast_hash": "79d4a6d75a7ee7b157082447b8d68749",
     "semantic_hash": ""
   },
   "js/assistant.js": {
@@ -492,9 +492,9 @@
     "semantic_hash": ""
   },
   "js/open-now.js": {
-    "mtime": 1797781181.4430828,
-    "seen": 1797781957.1395817,
-    "ast_hash": "e97eb0af6807a40ce4b54c75c6a86818",
+    "mtime": 1797784625.82311,
+    "seen": 1797786906.4968941,
+    "ast_hash": "3f8666e20def2b7025f7a88069ec9f63",
     "semantic_hash": ""
   },
   "tests/assistant.spec.js": {
@@ -504,15 +504,15 @@
     "semantic_hash": ""
   },
   "tests/consent.spec.js": {
-    "mtime": 1797780021.933961,
-    "seen": 1797781957.1395817,
-    "ast_hash": "50658ed204baa820862e586b4075393c",
+    "mtime": 1797784540.2770894,
+    "seen": 1797786906.4968941,
+    "ast_hash": "40d6da3463a0a8c6fc051a2a11dbf404",
     "semantic_hash": ""
   },
   "tests/open-now.spec.js": {
-    "mtime": 1797781144.1290603,
-    "seen": 1797781957.1395817,
-    "ast_hash": "da895fbf467e1c32ec932c0e107d1707",
+    "mtime": 1797784765.4938233,
+    "seen": 1797786906.4968941,
+    "ast_hash": "810489b7fe3862190d81f01350ff6c88",
     "semantic_hash": ""
   },
   "assets/img/harta/harta-1400.webp": {
@@ -525,6 +525,36 @@
     "mtime": 1797780001.5082023,
     "seen": 1797781957.1395817,
     "ast_hash": "6d3ce50861cf1a214b2369ce750b2a9a",
+    "semantic_hash": ""
+  },
+  "tests/launch.spec.js": {
+    "mtime": 1797785254.4142613,
+    "seen": 1797786906.4968941,
+    "ast_hash": "bf1ad2fb006fa152593caa412298903b",
+    "semantic_hash": ""
+  },
+  "404.html": {
+    "mtime": 1797784643.7421083,
+    "seen": 1797786906.4968941,
+    "ast_hash": "9e27613c9cbe0c0b879dedc3bfd87d80",
+    "semantic_hash": ""
+  },
+  "robots.txt": {
+    "mtime": 1797783833.236622,
+    "seen": 1797786906.4968941,
+    "ast_hash": "6e18a9d1ae4cefd060bee3b824a086cc",
+    "semantic_hash": ""
+  },
+  "assets/branding/apple-touch-icon.png": {
+    "mtime": 1797783833.3941863,
+    "seen": 1797786906.4968941,
+    "ast_hash": "0feb6b58fa13dbd8e57cbb45bd39925f",
+    "semantic_hash": ""
+  },
+  "assets/branding/favicon-32.png": {
+    "mtime": 1797783833.3520467,
+    "seen": 1797786906.4968941,
+    "ast_hash": "931afa77714eadb0b5b02b34e574e906",
     "semantic_hash": ""
   },
   "package-lock.json": {
