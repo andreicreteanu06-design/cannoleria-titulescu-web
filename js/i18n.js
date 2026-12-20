@@ -56,7 +56,19 @@ export async function initLanguage() {
     for (const m of document.querySelectorAll('meta[name="description"], meta[property="og:description"]')) m.content = t(m.content);
     translateTree(document.body);
   }
+  setCanonical();
   initSwitcher();
+}
+
+// The address of the language shown, from the hreflang links in the head (the one place the domain is written).
+// Any other query (utm_source and the like) is left out, so shared links do not count as separate pages.
+function setCanonical() {
+  const home = document.querySelector('link[rel="alternate"][hreflang="x-default"]');
+  if (!home) return;
+  const link = document.createElement('link');
+  link.rel = 'canonical';
+  link.href = lang === 'ro' ? home.href : `${home.href}?lang=${lang}`;
+  document.head.append(link);
 }
 
 function initSwitcher() {

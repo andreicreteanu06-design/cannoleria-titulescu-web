@@ -102,3 +102,22 @@ test.describe('language switcher on a phone', () => {
     });
   }
 });
+
+// Every number, price, time and {placeholder} of the Romanian survives the translation, and nothing Romanian is left in it.
+test.describe('translations keep the facts', () => {
+  test.beforeEach(only('desktop'));
+  for (const l of ['en', 'it']) {
+    test(`${l}: same numbers and placeholders, no Romanian words, house punctuation`, () => {
+      const facts = (s) => [...s.matchAll(/\d+|\{\w+\}/g)].map((m) => m[0]).sort().join(' ');
+      const romanian = (s) => s.split(/[^\p{L}]+/u).filter((w) => /[ăâîșțĂÂÎȘȚ]/.test(w));
+      const wrong = [];
+      for (const [ro, out] of Object.entries(dict(l))) {
+        if (facts(ro) !== facts(out)) wrong.push(`numbers: ${ro} -> ${out}`);
+        const left = romanian(out).filter((w) => !romanian(ro).includes(w));
+        if (left.length) wrong.push(`romanian ${left}: ${out}`);
+        if (/[!—]/.test(out)) wrong.push(`punctuation: ${out}`);
+      }
+      expect(wrong).toEqual([]);
+    });
+  }
+});

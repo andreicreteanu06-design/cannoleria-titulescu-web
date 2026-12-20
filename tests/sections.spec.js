@@ -77,9 +77,26 @@ test.describe('page on desktop', () => {
     for (const h of r.openingHoursSpecification) expect(faq).toContain(`${h.opens} și ${h.closes}`);
     expect(r.openingHoursSpecification.flatMap((h) => h.dayOfWeek).sort()).toEqual(
       ['Friday', 'Monday', 'Saturday', 'Sunday', 'Thursday', 'Tuesday', 'Wednesday']);
-    await expect(page.locator(r.hasMenu)).toBeAttached();
+    const SITE = 'https://cannoleriatitulescu.ro/';
+    expect(r.url).toBe(SITE);
+    expect(r.hasMenu).toBe(`${SITE}#meniu`);
+    await expect(page.locator(new URL(r.hasMenu).hash)).toBeAttached();
+    expect(r.image).toMatch(new RegExp(`^${SITE}assets/`));
     // the brief: no review or rating markup that we did not earn on a real platform
     expect(blocks[0]).not.toMatch(/aggregateRating|"review"|ratingValue|priceRange/);
+  });
+
+  test('tells Google which address serves which language', async ({ page }) => {
+    const SITE = 'https://cannoleriatitulescu.ro/';
+    const want = { ro: SITE, en: `${SITE}?lang=en`, it: `${SITE}?lang=it`, 'x-default': SITE };
+    for (const [path, canonical] of [['/', SITE], ['/?lang=en&utm_source=x', `${SITE}?lang=en`], ['/?lang=it', `${SITE}?lang=it`], ['/?lang=ro', SITE]]) {
+      await page.goto(path);
+      const alts = await page.locator('link[rel="alternate"][hreflang]').evaluateAll((ls) => Object.fromEntries(ls.map((l) => [l.hreflang, l.href])));
+      expect(alts).toEqual(want);
+      // one canonical per language, so the English and Italian pages are not taken for copies of the Romanian one
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', canonical);
+    }
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', new RegExp(`^${SITE}assets/`));
   });
 
   test('loads every section without errors or sideways scroll', async ({ page }) => {
