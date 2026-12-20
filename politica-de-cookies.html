@@ -7,7 +7,9 @@
   <title>Politica de cookies · Cannoleria Titulescu</title>
   <meta name="description" content="Informații privind stocarea locală, cookie-urile și serviciile externe utilizate sau configurabile pe site-ul Cannoleria Titulescu.">
   <meta name="theme-color" content="#24211F">
-  <link rel="icon" type="image/png" href="assets/img/logo-cannoleria.png">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/branding/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/branding/apple-touch-icon.png">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/bodoni-moda-latin-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/hanken-grotesk-latin.woff2" crossorigin>
   <link rel="stylesheet" href="css/tokens.css">
@@ -161,7 +163,7 @@
                 <tr>
                   <td><code>cannoleria_consent_v1</code> (localStorage)</td>
                   <td>Strict necesar</td>
-                  <td><span class="status-chip status-chip-active">Pregătit</span></td>
+                  <td><span class="status-chip status-chip-active">Activ</span></td>
                   <td>Reține opțiunile tale de consimțământ (acceptare, refuz sau categorii permise). Persistență: până la ștergere sau retragere.</td>
                 </tr>
                 <tr>
@@ -191,7 +193,7 @@
               </tbody>
             </table>
           </div>
-          <p><span class="legal-placeholder" data-placeholder="servicii-lansare">[DE CONFIRMAT LA LANSARE: lista exactă a serviciilor externe activate și duratele cookie-urilor aferente]</span></p>
+          <p>La data acestei versiuni, site-ul nu activează niciun serviciu extern și nu setează cookie-uri. Folosește doar cele două înregistrări de stocare locală din tabel (<code>lang</code> și <code>cannoleria_consent_v1</code>), care rămân în browserul tău până le ștergi și nu sunt transmise nimănui. Fonturile, imaginile și harta sunt găzduite pe site. Dacă activăm un serviciu extern, actualizăm tabelul și îți cerem din nou acordul.</p>
 
           <h2 id="maps">4. Google Maps: cookies vs. transmitere adresă IP</h2>
           <p>Harta interactivă Google Maps implică două aspecte juridice distincte: (1) eventualele cookie-uri setate pe dispozitiv (reglementate de art. 4 alin. (5) din Legea nr. 506/2004) și (2) transmiterea automată a adresei IP și a datelor browserului către serverele Google din SUA (reglementată de GDPR, art. 6, art. 13 și Cap. V), chiar și în lipsa cookie-urilor. De aceea site-ul nu încorporează harta interactivă Google Maps: în secțiunea Contact afișăm o imagine statică a hărții, găzduită pe site, iar adresa și harta sunt linkuri care deschid Google Maps numai când apeși pe ele. Dacă harta interactivă va fi activată în viitor, adaptorul tehnic pregătit în site (fațadă <em>click-to-load</em>) va bloca ambele operațiuni până la acțiunea directă a vizitatorului sau acordul pentru categoria <em>Preferințe și conținut extern</em>.</p>
