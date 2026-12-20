@@ -1,4 +1,4 @@
-import { waUrl } from './config.js';
+import { waUrl, CLOSED_DAYS } from './config.js';
 import { t, locale } from './i18n.js';
 import { esc } from './data.js';
 
@@ -48,7 +48,7 @@ export function initPlanner() {
   today.setHours(0, 0, 0, 0);
   const last = new Date(today);
   last.setDate(last.getDate() + DAYS_AHEAD);
-  const open = (d) => d >= today && d <= last && slotsFor(d).length > 0;
+  const open = (d) => d >= today && d <= last && !CLOSED_DAYS.includes(ymd(d)) && slotsFor(d).length > 0;
 
   const state = { people: 2, date: null, time: null, step: 'pick', view: new Date(today.getFullYear(), today.getMonth(), 1), name: '', note: '', occasion: '', extras: [] };
   // Like a good host, the first open day is already chosen, so the hours show at once.

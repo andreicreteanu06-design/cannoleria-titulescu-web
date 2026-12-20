@@ -79,7 +79,7 @@
       </ul>
       <div class="site-menu-foot">
         <a class="btn btn-primary" href="index.html#rezervare" lang="it">Prenota un tavolo</a>
-        <p>Bd. Nicolae Titulescu nr. 92, București</p>
+        <p>Șos. Nicolae Titulescu nr. 92, Sector 1, București</p>
         <a class="link-quiet" href="tel:+40722889982">0722 889 982</a>
       </div>
     </div>
@@ -98,7 +98,7 @@
           <strong>Document în pregătire (ciornă internă):</strong> serviciile de analiză și marketing sunt dezactivate implicit și pregătite doar la nivel modular.
         </div>
         <div class="legal-banner legal-banner-lang" role="note" data-lang-note hidden>
-          Acest document juridic este redactat în limba română, care reprezintă versiunea oficială și obligatorie conform legislației din România.
+          Aceasta este o traducere pentru informare. Versiunea oficială și obligatorie este cea în limba română, conform legislației din România.
         </div>
       </div>
     </section>
@@ -164,7 +164,7 @@
                   <td><code>cannoleria_consent_v1</code> (localStorage)</td>
                   <td>Strict necesar</td>
                   <td><span class="status-chip status-chip-active">Activ</span></td>
-                  <td>Reține opțiunile tale de consimțământ (acceptare, refuz sau categorii permise). Persistență: până la ștergere sau retragere.</td>
+                  <td>Reține opțiunile tale de consimțământ (acceptare, refuz sau categorii permise). Persistență: 6 luni, după care îți cerem din nou acordul, sau până o ștergi.</td>
                 </tr>
                 <tr>
                   <td><strong>Google Maps</strong> (linkuri)</td>
@@ -213,6 +213,194 @@
             <li>Google Consent Mode v2 și Microsoft Clarity Consent API v2 – documentația oficială Google / <a href="https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-consent-api-v2" target="_blank" rel="noopener">Microsoft Learn</a>.</li>
           </ul>
         </article>
+        <template data-legal-lang="en">
+          <nav class="legal-toc" aria-label="Contents">
+            <p class="legal-toc-title">Contents</p>
+            <ol>
+              <li><a href="#ce-sunt">What cookies and local storage are</a></li>
+              <li><a href="#temei">Legal basis and consent principles</a></li>
+              <li><a href="#inventar">Active storage and configurable services</a></li>
+              <li><a href="#maps">Google Maps: cookies vs. sending your IP address</a></li>
+              <li><a href="#gestionare">How to manage or withdraw your consent</a></li>
+              <li><a href="#browser">Browser controls and official sources</a></li>
+            </ol>
+          </nav>
+
+          <h2 id="ce-sunt">1. What cookies and local storage are</h2>
+          <p>Cookies are small text files saved in your browser when you visit a website. Besides cookies, websites can use similar browser mechanisms, such as <code>localStorage</code>, to remember a preference you chose yourself (for example, the display language).</p>
+
+          <h2 id="temei">2. Legal basis and consent principles</h2>
+          <p>The use of cookies and of storage on your device is governed by <strong>Art. 4(5) and (6) of Law no. 506/2004</strong> (which transposes Art. 5(3) of the ePrivacy Directive), read together with the definition of consent in <strong>Regulation (EU) 2016/679 (GDPR)</strong>.</p>
+          <ul>
+            <li><strong>Strictly necessary (no consent needed):</strong> allowed only when strictly necessary to provide a service the user has expressly asked for.</li>
+            <li><strong>Preferences / external content, Analytics and Marketing:</strong> not activated before your consent is freely given, specific, informed and unambiguous. We do not treat continued browsing as consent and we do not use pre-ticked boxes.</li>
+          </ul>
+
+          <h2 id="inventar">3. Active storage and configurable services</h2>
+          <div class="legal-table-wrap">
+            <table class="legal-table">
+              <thead>
+                <tr>
+                  <th scope="col">Name / service</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Current status</th>
+                  <th scope="col">Purpose and duration</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>lang</code> (localStorage)</td>
+                  <td>Strictly necessary</td>
+                  <td><span class="status-chip status-chip-active">Active</span></td>
+                  <td>Remembers the language you chose (RO, EN or IT) with the language selector. Stored locally in your browser and not sent to third parties.</td>
+                </tr>
+                <tr>
+                  <td><code>cannoleria_consent_v1</code> (localStorage)</td>
+                  <td>Strictly necessary</td>
+                  <td><span class="status-chip status-chip-active">Active</span></td>
+                  <td>Remembers your consent choices (accept, refuse or the categories allowed). Kept for 6 months, after which we ask for your consent again, or until you delete it.</td>
+                </tr>
+                <tr>
+                  <td><strong>Google Maps</strong> (links)</td>
+                  <td>External content</td>
+                  <td><span class="status-chip status-chip-off">Not embedded</span></td>
+                  <td>The website does not embed Google Maps. The map in the Contact section is a static image made from OpenStreetMap data and hosted on the website, so showing it sends no request to Google or OpenStreetMap. The address, the map and the "Directions in Google Maps" link are plain links: Google receives data (including your IP address) only if you open them, and from there Google's policies apply.</td>
+                </tr>
+                <tr>
+                  <td><strong>Google Analytics 4</strong> (Consent Mode v2 Basic)</td>
+                  <td>Analytics</td>
+                  <td><span class="status-chip status-chip-off">Disabled</span></td>
+                  <td>Not loaded and sets no cookies. Prepared as a module to be enabled later, only after consent (<code>analytics_storage</code>).</td>
+                </tr>
+                <tr>
+                  <td><strong>Microsoft Clarity</strong> (Consent API v2)</td>
+                  <td>Analytics</td>
+                  <td><span class="status-chip status-chip-off">Disabled</span></td>
+                  <td>Not loaded and records no sessions. If enabled, it will use only <code>consentv2</code> and strict masking of the reservation form.</td>
+                </tr>
+                <tr>
+                  <td><strong>Meta Pixel</strong></td>
+                  <td>Marketing</td>
+                  <td><span class="status-chip status-chip-off">Disabled</span></td>
+                  <td>Not loaded and sets no cookies (<code>_fbp</code>, <code>_fbc</code>). It will never receive data from the reservation form.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>As of this version, the website activates no external service and sets no cookies. It uses only the two local storage entries in the table (<code>lang</code> and <code>cannoleria_consent_v1</code>), which stay in your browser until you delete them and are not sent to anyone. The fonts, images and map are hosted on the website. If we activate an external service, we will update the table and ask for your consent again.</p>
+
+          <h2 id="maps">4. Google Maps: cookies vs. sending your IP address</h2>
+          <p>The interactive Google Maps map raises two separate legal questions: (1) any cookies set on your device (governed by Art. 4(5) of Law no. 506/2004) and (2) the automatic sending of your IP address and browser data to Google's servers in the US (governed by the GDPR, Art. 6, Art. 13 and Chapter V), even without cookies. That is why the website does not embed the interactive Google Maps map: in the Contact section we show a static image of the map, hosted on the website, and the address and the map are links that open Google Maps only when you tap them. If the interactive map is enabled in the future, the technical adapter already prepared on the website (a <em>click-to-load</em> facade) will block both operations until the visitor acts directly or consents to the <em>Preferences and external content</em> category.</p>
+
+          <h2 id="gestionare">5. How to manage or withdraw your consent</h2>
+          <p>You can view, change or withdraw your preferences at any time, as easily as you gave them:</p>
+          <div class="legal-actions">
+            <button type="button" class="btn btn-primary" data-open-consent>Open cookie preferences</button>
+          </div>
+
+          <h2 id="browser">6. Browser controls and official sources</h2>
+          <p>You can also delete or block cookies in your browser settings (Chrome, Edge, Firefox, Safari). Disabling strictly necessary storage may mean the language you chose is not kept between visits.</p>
+          <ul>
+            <li>Law no. 506/2004 on the processing of personal data and the protection of privacy in the electronic communications sector, <a href="https://legislatie.just.ro/" target="_blank" rel="noopener">legislatie.just.ro</a>.</li>
+            <li>Regulation (EU) 2016/679 (GDPR), <a href="https://eur-lex.europa.eu/" target="_blank" rel="noopener">eur-lex.europa.eu</a>.</li>
+            <li>National Supervisory Authority (ANSPDCP), <a href="https://www.dataprotection.ro/" target="_blank" rel="noopener">dataprotection.ro</a>.</li>
+            <li>Google Consent Mode v2 and Microsoft Clarity Consent API v2, the official Google documentation / <a href="https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-consent-api-v2" target="_blank" rel="noopener">Microsoft Learn</a>.</li>
+          </ul>
+        </template>
+        <template data-legal-lang="it">
+          <nav class="legal-toc" aria-label="Indice">
+            <p class="legal-toc-title">Indice</p>
+            <ol>
+              <li><a href="#ce-sunt">Che cosa sono i cookie e l'archiviazione locale</a></li>
+              <li><a href="#temei">Base giuridica e principi del consenso</a></li>
+              <li><a href="#inventar">Archiviazione attiva e servizi configurabili</a></li>
+              <li><a href="#maps">Google Maps: cookie e invio dell'indirizzo IP</a></li>
+              <li><a href="#gestionare">Come gestire o revocare il consenso</a></li>
+              <li><a href="#browser">Controlli del browser e fonti ufficiali</a></li>
+            </ol>
+          </nav>
+
+          <h2 id="ce-sunt">1. Che cosa sono i cookie e l'archiviazione locale</h2>
+          <p>I cookie sono piccoli file di testo salvati nel browser quando visiti un sito. Oltre ai cookie, i siti possono usare meccanismi simili del browser, come <code>localStorage</code>, per ricordare una preferenza scelta da te (ad esempio la lingua di visualizzazione).</p>
+
+          <h2 id="temei">2. Base giuridica e principi del consenso</h2>
+          <p>L'uso dei cookie e dell'archiviazione sul dispositivo è disciplinato dall'<strong>art. 4, commi (5) e (6), della Legge n. 506/2004</strong> (che recepisce l'art. 5, par. 3, della Direttiva ePrivacy), in combinato disposto con la definizione di consenso del <strong>Regolamento (UE) 2016/679 (GDPR)</strong>.</p>
+          <ul>
+            <li><strong>Strettamente necessari (senza consenso):</strong> ammessi solo quando sono strettamente necessari per fornire un servizio richiesto espressamente dall'utente.</li>
+            <li><strong>Preferenze / contenuti esterni, Analisi e Marketing:</strong> non vengono attivati prima di un consenso libero, specifico, informato e inequivocabile. Non consideriamo la semplice prosecuzione della navigazione come consenso e non usiamo caselle preselezionate.</li>
+          </ul>
+
+          <h2 id="inventar">3. Archiviazione attiva e servizi configurabili</h2>
+          <div class="legal-table-wrap">
+            <table class="legal-table">
+              <thead>
+                <tr>
+                  <th scope="col">Nome / servizio</th>
+                  <th scope="col">Categoria</th>
+                  <th scope="col">Stato attuale</th>
+                  <th scope="col">Finalità e durata</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>lang</code> (localStorage)</td>
+                  <td>Strettamente necessario</td>
+                  <td><span class="status-chip status-chip-active">Attivo</span></td>
+                  <td>Ricorda la lingua scelta (RO, EN o IT) con il selettore della lingua. Salvato localmente nel browser, senza invio a terzi.</td>
+                </tr>
+                <tr>
+                  <td><code>cannoleria_consent_v1</code> (localStorage)</td>
+                  <td>Strettamente necessario</td>
+                  <td><span class="status-chip status-chip-active">Attivo</span></td>
+                  <td>Ricorda le tue scelte sul consenso (accettazione, rifiuto o categorie consentite). Conservato per 6 mesi, dopodiché ti chiediamo di nuovo il consenso, oppure finché non lo cancelli.</td>
+                </tr>
+                <tr>
+                  <td><strong>Google Maps</strong> (link)</td>
+                  <td>Contenuto esterno</td>
+                  <td><span class="status-chip status-chip-off">Non incorporato</span></td>
+                  <td>Il sito non incorpora Google Maps. La mappa nella sezione Contatti è un'immagine statica realizzata con i dati di OpenStreetMap e ospitata sul sito, quindi mostrarla non invia alcuna richiesta a Google o a OpenStreetMap. L'indirizzo, la mappa e il link "Indicazioni su Google Maps" sono semplici link: Google riceve dati (compreso l'indirizzo IP) solo se li apri, e da lì si applicano le norme di Google.</td>
+                </tr>
+                <tr>
+                  <td><strong>Google Analytics 4</strong> (Consent Mode v2 Basic)</td>
+                  <td>Analisi</td>
+                  <td><span class="status-chip status-chip-off">Disattivato</span></td>
+                  <td>Non viene caricato e non imposta cookie. Predisposto come modulo da attivare in seguito, solo dopo il consenso (<code>analytics_storage</code>).</td>
+                </tr>
+                <tr>
+                  <td><strong>Microsoft Clarity</strong> (Consent API v2)</td>
+                  <td>Analisi</td>
+                  <td><span class="status-chip status-chip-off">Disattivato</span></td>
+                  <td>Non viene caricato e non registra sessioni. Se verrà attivato, userà esclusivamente <code>consentv2</code> e il mascheramento rigoroso del modulo di prenotazione.</td>
+                </tr>
+                <tr>
+                  <td><strong>Meta Pixel</strong></td>
+                  <td>Marketing</td>
+                  <td><span class="status-chip status-chip-off">Disattivato</span></td>
+                  <td>Non viene caricato e non imposta cookie (<code>_fbp</code>, <code>_fbc</code>). Non riceverà mai dati dal modulo di prenotazione.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Alla data di questa versione, il sito non attiva alcun servizio esterno e non imposta cookie. Usa soltanto le due voci di archiviazione locale indicate in tabella (<code>lang</code> e <code>cannoleria_consent_v1</code>), che restano nel tuo browser finché non le cancelli e non vengono inviate a nessuno. I caratteri, le immagini e la mappa sono ospitati sul sito. Se attiveremo un servizio esterno, aggiorneremo la tabella e ti chiederemo di nuovo il consenso.</p>
+
+          <h2 id="maps">4. Google Maps: cookie e invio dell'indirizzo IP</h2>
+          <p>La mappa interattiva di Google Maps solleva due questioni giuridiche distinte: (1) gli eventuali cookie impostati sul dispositivo (disciplinati dall'art. 4, comma (5), della Legge n. 506/2004) e (2) l'invio automatico dell'indirizzo IP e dei dati del browser ai server di Google negli Stati Uniti (disciplinato dal GDPR, artt. 6 e 13 e Capo V), anche in assenza di cookie. Per questo il sito non incorpora la mappa interattiva di Google Maps: nella sezione Contatti mostriamo un'immagine statica della mappa, ospitata sul sito, e l'indirizzo e la mappa sono link che aprono Google Maps solo quando li tocchi. Se in futuro la mappa interattiva verrà attivata, l'adattatore tecnico già predisposto nel sito (una facciata <em>click-to-load</em>) bloccherà entrambe le operazioni finché il visitatore non agisce direttamente o non acconsente alla categoria <em>Preferenze e contenuti esterni</em>.</p>
+
+          <h2 id="gestionare">5. Come gestire o revocare il consenso</h2>
+          <p>Puoi vedere, modificare o revocare le tue preferenze in qualsiasi momento, con la stessa facilità con cui le hai espresse:</p>
+          <div class="legal-actions">
+            <button type="button" class="btn btn-primary" data-open-consent>Apri le preferenze cookie</button>
+          </div>
+
+          <h2 id="browser">6. Controlli del browser e fonti ufficiali</h2>
+          <p>Puoi anche cancellare o bloccare i cookie dalle impostazioni del browser (Chrome, Edge, Firefox, Safari). Disattivare l'archiviazione strettamente necessaria può impedire che la lingua scelta resti salvata tra una visita e l'altra.</p>
+          <ul>
+            <li>Legge n. 506/2004 sul trattamento dei dati personali e sulla tutela della vita privata nel settore delle comunicazioni elettroniche, <a href="https://legislatie.just.ro/" target="_blank" rel="noopener">legislatie.just.ro</a>.</li>
+            <li>Regolamento (UE) 2016/679 (GDPR), <a href="https://eur-lex.europa.eu/" target="_blank" rel="noopener">eur-lex.europa.eu</a>.</li>
+            <li>Autorità Nazionale di Controllo (ANSPDCP), <a href="https://www.dataprotection.ro/" target="_blank" rel="noopener">dataprotection.ro</a>.</li>
+            <li>Google Consent Mode v2 e Microsoft Clarity Consent API v2, la documentazione ufficiale di Google / <a href="https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-consent-api-v2" target="_blank" rel="noopener">Microsoft Learn</a>.</li>
+          </ul>
+        </template>
       </div>
     </section>
   </main>

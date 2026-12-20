@@ -14,6 +14,9 @@ export const waUrl = (text) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeUR
 // A function, not a constant: the words are only known once the language has loaded.
 export const whatsappUrl = () => waUrl(t(WHATSAPP_TEXT));
 
+// Days the restaurant is closed although the weekly hours say open. Source: the Google Maps listing.
+export const CLOSED_DAYS = ['2026-12-25', '2026-12-26'];
+
 // Prepared external services configuration. Every tracking service stays disabled until explicitly approved.
 export const CONSENT_SERVICES = {
   maps: {

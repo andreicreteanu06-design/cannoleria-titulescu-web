@@ -19,10 +19,11 @@ async function stubOpen(page) {
 }
 const opened = (page) => page.evaluate(() => window.__opened);
 const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-function nextDay(weekday) { // 0 Sunday .. 6 Saturday, always in the future
+const CLOSED_DAYS = readFileSync('js/config.js', 'utf8').match(/CLOSED_DAYS = (\[[^\]]*\])/)[1].match(/\d{4}-\d{2}-\d{2}/g);
+function nextDay(weekday) { // 0 Sunday .. 6 Saturday, always in the future, never a closed day
   const d = new Date();
   d.setDate(d.getDate() + 1);
-  while (d.getDay() !== weekday) d.setDate(d.getDate() + 1);
+  while (d.getDay() !== weekday || CLOSED_DAYS.includes(ymd(d))) d.setDate(d.getDate() + 1);
   return ymd(d);
 }
 
@@ -207,7 +208,13 @@ test.describe('page on desktop', () => {
     await page.goto('/');
     const s = page.locator('#rezervare');
     const pickDay = async (date) => {
-      for (let i = 0; i < 3 && !(await s.locator(`[data-date="${date}"]`).count()); i++) await s.getByRole('button', { name: 'Luna următoare' }).click();
+      for (const dir of ['Luna următoare', 'Luna anterioară']) { // the date may sit in a later or an earlier month than the one shown
+        for (let i = 0; i < 3 && !(await s.locator(`[data-date="${date}"]`).count()); i++) {
+          const nav = s.getByRole('button', { name: dir });
+          if (await nav.isDisabled()) break;
+          await nav.click();
+        }
+      }
       await s.locator(`[data-date="${date}"]`).click();
     };
     const today = new Date();

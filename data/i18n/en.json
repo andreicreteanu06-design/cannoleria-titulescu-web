@@ -420,11 +420,11 @@
  "Accesibilitate": "Accessibility",
  "Accesibilitate · Cannoleria Titulescu": "Accessibility · Cannoleria Titulescu",
  "Acceptă toate": "Accept all",
- "Acest document juridic este redactat în limba română, care reprezintă versiunea oficială și obligatorie conform legislației din România.": "This legal document is drafted in Romanian, which is the official and binding version under Romanian law.",
+ "Aceasta este o traducere pentru informare. Versiunea oficială și obligatorie este cea în limba română, conform legislației din România.": "This is a translation for your information. The official and binding version is the Romanian one, under Romanian law.",
  "Alege ce categorii de servicii opționale permiți. Îți poți modifica sau retrage acordul oricând din linkul Preferințe cookies.": "Choose which optional service categories you allow. You can change or withdraw your consent at any time from the Cookie preferences link.",
  "ANPC": "ANPC",
  "Analytics": "Analytics",
- "Bd. Nicolae Titulescu nr. 92, București": "Bd. Nicolae Titulescu 92, Bucharest",
+ "Șos. Nicolae Titulescu nr. 92, Sector 1, București": "Șos. Nicolae Titulescu 92, Sector 1, Bucharest",
  "Cannoleria Titulescu": "Cannoleria Titulescu",
  "câmpurile marcate cu „DE COMPLETAT” necesită confirmare înainte de publicare.": "fields marked DE COMPLETAT require confirmation before publication.",
  "câmpurile marcate cu „DE COMPLETAT” trebuie validate de administrator înainte de publicare.": "fields marked DE COMPLETAT must be validated by the administrator before publication.",
@@ -509,5 +509,6 @@
  "Închis acum. Deschidem azi la {time}.": "Closed now. We open today at {time}.",
  "Închis acum. Deschidem mâine la {time}.": "Closed now. We open tomorrow at {time}.",
  "Interzis sub 18 ani": "Prohibited under 18",
- "Vânzarea băuturilor alcoolice către minori este strict interzisă.": "The sale of alcoholic drinks to minors is strictly prohibited."
+ "Vânzarea băuturilor alcoolice către minori este strict interzisă.": "The sale of alcoholic drinks to minors is strictly prohibited.",
+ "Închis acum. Deschidem {day} la {time}.": "Closed now. We open on {day} at {time}."
 }

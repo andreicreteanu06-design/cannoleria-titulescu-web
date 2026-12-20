@@ -5,9 +5,15 @@ import { consentManager } from './consent.js';
 await initLanguage();
 initNav();
 
-// Reveal the translated binding-language note when the visitor switches to EN or IT.
+// In EN or IT, show the translation kept in the page's <template>; the note says the Romanian text is the binding one.
 const langNote = document.querySelector('[data-lang-note]');
 if (langNote) langNote.hidden = lang === 'ro';
+const doc = document.querySelector('.legal-doc');
+const translation = document.querySelector(`template[data-legal-lang="${lang}"]`);
+if (doc && translation) {
+  doc.replaceChildren(translation.content.cloneNode(true));
+  doc.lang = lang;
+}
 
 // Mount preferences dialog only (banner stays off until tracking/maps gating is approved).
 consentManager.mount({ showBanner: false });

@@ -47,6 +47,25 @@ test.describe('ready to publish', () => {
     for (const f of ['/favicon.ico', '/assets/branding/favicon-32.png', '/assets/branding/apple-touch-icon.png']) expect((await request.get(f)).ok()).toBe(true);
   });
 
+  test('the gaps the owner answered are filled, with the address as Google Maps writes it', async ({ page, request }) => {
+    for (const f of LEGAL) {
+      const html = await (await request.get(`/${f}`)).text();
+      expect(html, f).not.toContain('Bd. Nicolae Titulescu');
+      expect(html, f).not.toContain('identic cu Google Maps');
+      for (const gap of ['sector-adresa', 'program-oficial', 'retentie-rezervari', 'retentie-consimtamant', 'tva-preturi', 'statut-microintreprindere', 'statut-tva']) expect(html, `${f} ${gap}`).not.toContain(`data-placeholder="${gap}"`);
+    }
+    await page.goto('/informatii-juridice.html');
+    await expect(page.locator('.legal-doc')).toContainText('Șos. Nicolae Titulescu nr. 92, Sector 1, București 011146');
+    await expect(page.locator('.legal-doc')).toContainText('Luni–vineri 10:30–22:00, sâmbătă–duminică 12:30–22:00');
+    await page.goto('/accesibilitate.html');
+    await expect(page.locator('.legal-doc')).toContainText('5 salariați');
+    await page.goto('/politica-de-confidentialitate.html');
+    await expect(page.locator('#retentie + ul')).toContainText('cel mult o zi');
+    await expect(page.locator('#retentie + ul')).toContainText('6 luni');
+    await page.goto('/termeni-si-conditii.html');
+    await expect(page.locator('.legal-doc')).toContainText('Prețurile includ TVA');
+  });
+
   test('the three gaps we can answer are filled in the legal pages', async ({ page }) => {
     await page.goto('/informatii-juridice.html');
     await expect(page.locator('[data-placeholder="domeniu-web"]')).toHaveCount(0);

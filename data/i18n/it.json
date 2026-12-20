@@ -420,11 +420,11 @@
  "Accesibilitate": "Accessibilità",
  "Accesibilitate · Cannoleria Titulescu": "Accessibilità · Cannoleria Titulescu",
  "Acceptă toate": "Accetta tutto",
- "Acest document juridic este redactat în limba română, care reprezintă versiunea oficială și obligatorie conform legislației din România.": "Questo documento legale è redatto in romeno, che rappresenta la versione ufficiale e vincolante secondo la legislazione della Romania.",
+ "Aceasta este o traducere pentru informare. Versiunea oficială și obligatorie este cea în limba română, conform legislației din România.": "Questa è una traduzione a scopo informativo. La versione ufficiale e vincolante è quella in lingua romena, secondo la legislazione della Romania.",
  "Alege ce categorii de servicii opționale permiți. Îți poți modifica sau retrage acordul oricând din linkul Preferințe cookies.": "Scegli quali categorie di servizi opzionali consentire. Puoi modificare o revocare il consenso in qualsiasi momento dal link Preferenze cookie.",
  "ANPC": "ANPC",
  "Analytics": "Analisi",
- "Bd. Nicolae Titulescu nr. 92, București": "Bd. Nicolae Titulescu 92, Bucarest",
+ "Șos. Nicolae Titulescu nr. 92, Sector 1, București": "Șos. Nicolae Titulescu 92, Settore 1, Bucarest",
  "Cannoleria Titulescu": "Cannoleria Titulescu",
  "câmpurile marcate cu „DE COMPLETAT” necesită confirmare înainte de publicare.": "i campi contrassegnati con DE COMPLETAT richiedono conferma prima della pubblicazione.",
  "câmpurile marcate cu „DE COMPLETAT” trebuie validate de administrator înainte de publicare.": "i campi contrassegnati con DE COMPLETAT devono essere verificati dall'amministratore prima della pubblicazione.",
@@ -509,5 +509,6 @@
  "Închis acum. Deschidem azi la {time}.": "Chiuso ora. Apriamo oggi alle {time}.",
  "Închis acum. Deschidem mâine la {time}.": "Chiuso ora. Apriamo domani alle {time}.",
  "Interzis sub 18 ani": "Vietato ai minori di 18 anni",
- "Vânzarea băuturilor alcoolice către minori este strict interzisă.": "La vendita di bevande alcoliche ai minori è severamente vietata."
+ "Vânzarea băuturilor alcoolice către minori este strict interzisă.": "La vendita di bevande alcoliche ai minori è severamente vietata.",
+ "Închis acum. Deschidem {day} la {time}.": "Chiuso ora. Apriamo {day} alle {time}."
 }

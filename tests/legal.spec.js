@@ -87,10 +87,44 @@ test.describe('legal documents', () => {
         await page.getByRole('banner').locator(`[data-lang-list] a[hreflang="${lang}"]`).click();
         await expect(page.locator('html')).toHaveAttribute('lang', lang);
         await expect(page.locator('[data-lang-note]')).toBeVisible();
-        await expect(page.locator('.legal-doc')).toHaveAttribute('lang', 'ro');
+        await expect(page.locator('.legal-doc')).toHaveAttribute('lang', lang);
         await expect(page.locator('.legal-doc')).toHaveAttribute('translate', 'no');
         const missing = await page.evaluate(() => [...window.__i18nMissing]);
         expect(missing, `missing ${lang} keys on ${file}`).toEqual([]);
+      }
+    }
+  });
+
+  test('each legal document is translated in full, with the same sections, numbers and open gaps as the Romanian text', async ({ page }) => {
+    test.skip(test.info().project.name !== 'desktop', 'desktop only');
+    const shape = () => {
+      const doc = document.querySelector('.legal-doc');
+      const text = doc.textContent;
+      return {
+        ids: [...doc.querySelectorAll('[id]')].map((e) => e.id),
+        hrefs: [...doc.querySelectorAll('a[href]')].map((a) => a.getAttribute('href')),
+        gaps: [...doc.querySelectorAll('[data-placeholder]')].map((e) => e.dataset.placeholder),
+        numbers: (text.match(/\d+/g) || []).sort(),
+        words: text.split(/\s+/).length,
+        text,
+      };
+    };
+    for (const file of LEGAL_PAGES) {
+      await page.goto(`/${file}`);
+      const ro = await page.evaluate(shape);
+      for (const lang of ['en', 'it']) {
+        await page.goto(`/${file}`);
+        await page.getByRole('banner').locator('[data-lang-btn]').click();
+        await page.getByRole('banner').locator(`[data-lang-list] a[hreflang="${lang}"]`).click();
+        await expect(page.locator('.legal-doc')).toHaveAttribute('lang', lang);
+        const tr = await page.evaluate(shape);
+        expect(tr.ids, `${file} ${lang} ids`).toEqual(ro.ids);
+        expect(tr.hrefs, `${file} ${lang} links`).toEqual(ro.hrefs);
+        expect(tr.gaps, `${file} ${lang} open gaps`).toEqual(ro.gaps);
+        expect(tr.numbers, `${file} ${lang} numbers`).toEqual(ro.numbers);
+        expect(tr.words / ro.words, `${file} ${lang} length`).toBeGreaterThan(0.75);
+        for (const ro_word of [' și ', ' în ', ' pentru ', ' datele ']) expect(tr.text, `${file} ${lang} still Romanian`).not.toContain(ro_word);
+        expect(tr.text).not.toMatch(/[!—]/);
       }
     }
   });

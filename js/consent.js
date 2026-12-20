@@ -5,6 +5,8 @@ import { t } from './i18n.js';
 
 export const CONSENT_STORAGE_KEY = 'cannoleria_consent_v1';
 export const CONSENT_VERSION = 1;
+// How long a choice holds before the banner asks again (politica-de-confidentialitate.html, section 7, says 6 months).
+export const CONSENT_MAX_AGE_DAYS = 182;
 export const CONSENT_CATEGORIES = ['necessary', 'preferences', 'analytics', 'marketing'];
 
 const DEFAULT_PREFS = Object.freeze({
@@ -20,6 +22,7 @@ function readStored() {
     if (!raw) return null;
     const parsed = JSON.parse(raw);
     if (!parsed || parsed.version !== CONSENT_VERSION || typeof parsed.preferences !== 'object') return null;
+    if (parsed.timestamp && Date.now() - Date.parse(parsed.timestamp) > CONSENT_MAX_AGE_DAYS * 864e5) return null;
     return {
       version: CONSENT_VERSION,
       decided: true,
