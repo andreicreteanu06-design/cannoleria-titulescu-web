@@ -587,3 +587,7 @@
 .footer-age span { max-width: 17rem; text-align: start; }
 @media (min-width: 40rem) { .footer-age span { max-width: none; } }
 @media (max-width: 63.99rem) { .footer-end { padding-bottom: 6rem; } } /* the last line clears the corner assistant button */
+
+/* The written address opens the place in Google Maps. */
+.address-link { color: inherit; text-decoration: underline; text-decoration-thickness: from-font; text-underline-offset: 0.2em; text-decoration-color: rgb(244 235 221 / 0.4); transition: text-decoration-color var(--dur-ui) var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .address-link:hover { text-decoration-color: currentColor; } }

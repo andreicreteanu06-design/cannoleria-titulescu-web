@@ -329,6 +329,16 @@ test.describe('page on desktop', () => {
     expect(await notice.evaluate((p) => !p.parentElement.nextElementSibling && !p.nextElementSibling)).toBe(true);
   });
 
+  test('the address opens the place in Google Maps wherever it is written', async ({ page }) => {
+    await page.goto('/');
+    const place = /^https:\/\/www\.google\.com\/maps\/search\/\?api=1&query=Cannoleria%20Titulescu/;
+    for (const where of ['#hero', '#contact .footer-col', '.site-menu-foot']) {
+      const a = page.locator(where).locator('a', { hasText: 'Titulescu 92' }).first();
+      await expect(a).toHaveAttribute('href', place);
+      await expect(a).toHaveAttribute('target', '_blank');
+    }
+  });
+
   test('every phone number on the page opens a call', async ({ page }) => {
     await page.goto('/');
     const numbers = page.locator('a', { hasText: '0773 957 224' });
