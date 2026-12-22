@@ -13,8 +13,14 @@ const status = (page) => page.locator('#meniu [data-book-status]');
 const next = (page) => page.getByRole('button', { name: 'Pagina următoare' });
 const prev = (page) => page.getByRole('button', { name: 'Pagina anterioară' });
 
+// The book lives on the menu page.
+async function gotoMenu(page) {
+  await page.goto('/meniu');
+  await page.locator('#meniu').scrollIntoViewIfNeeded();
+}
+
 async function openBook(page) {
-  await page.goto('/');
+  await page.goto('/meniu');
   await page.locator('#meniu').scrollIntoViewIfNeeded();
   await page.getByRole('button', { name: 'Deschide meniul' }).click();
 }
@@ -49,7 +55,7 @@ test.describe('menu book on desktop', () => {
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
     page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
-    await page.goto('/');
+    await gotoMenu(page);
     await expect(shown(page)).toHaveCount(1);
     await expect(shown(page).first()).toHaveAttribute('data-page', 'cover');
     await expect(shown(page).first().getByRole('img', { name: /Cannoleria/ })).toBeAttached();
@@ -104,7 +110,7 @@ test.describe('menu book on desktop', () => {
   });
 
   test('prints every item once, with its price in lei', async ({ page }) => {
-    await page.goto('/');
+    await gotoMenu(page);
     await expect(book(page).locator('.dish')).toHaveCount(allItems(menu()).length);
     const margherita = book(page).locator('.dish', { hasText: 'Margherita' });
     await expect(margherita.locator('.dish-price')).toHaveText('48 lei');
@@ -112,14 +118,14 @@ test.describe('menu book on desktop', () => {
   });
 
   test('no page overflows its paper', async ({ page }) => {
-    await page.goto('/');
+    await gotoMenu(page);
     await expect(book(page).locator('.dish').first()).toBeAttached();
     expect(await overflowing(page)).toEqual([]);
   });
 
   test('says so plainly when the menu cannot load', async ({ page }) => {
     await page.route('**/data/menu.json', (r) => r.abort());
-    await page.goto('/');
+    await gotoMenu(page);
     const box = page.locator('#meniu');
     await expect(box).toContainText('Meniul nu s-a încărcat');
     await expect(box.locator('.menu-error a[data-whatsapp]')).toHaveAttribute('href', /wa\.me/);
@@ -150,6 +156,7 @@ test.describe('menu book on mobile', () => {
     }
     await next(page).tap();
     await expect(status(page)).toHaveText(/^Pagina 2 din \d+$/);
+    await book(page).evaluate((b) => b.scrollIntoView({ block: 'center', behavior: 'instant' })); // clear of the chat button; instant, because focus inside the page makes scrolling smooth and the box would be measured mid-scroll
     const box = await book(page).boundingBox();
     const y = box.y + box.height / 2;
     await page.mouse.move(box.x + box.width * 0.8, y);
@@ -159,8 +166,41 @@ test.describe('menu book on mobile', () => {
     await expect(status(page)).toHaveText(/^Pagina 3 din \d+$/);
   });
 
+  test('a short quick flick turns the page the way it was thrown', async ({ page }) => {
+    await openBook(page);
+    await next(page).tap();
+    await next(page).tap();
+    await expect(status(page)).toHaveText(/^Pagina 3 din \d+$/);
+    await book(page).evaluate((b) => b.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    const box = await book(page).boundingBox();
+    const [x, y] = [box.x + box.width * 0.5, box.y + box.height / 2];
+    // 30px thrown to the right: too short for a drag, but quick, so it goes back (a tap there would go forward)
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + 30, y);
+    await page.mouse.up();
+    await expect(status(page)).toHaveText(/^Pagina 2 din \d+$/);
+  });
+
+  test('looks like an open book: the page before peeks in at the left edge', async ({ page }) => {
+    await gotoMenu(page);
+    const stage = page.locator('#meniu [data-book-stage]');
+    const gap = async () => (await book(page).boundingBox()).x - (await stage.boundingBox()).x;
+    expect(await gap()).toBeLessThan(24); // closed: the cover sits in the middle
+    await page.getByRole('button', { name: 'Deschide meniul' }).click();
+    const left = book(page).locator('.leaf.is-left');
+    await expect(left).toHaveCount(1);
+    await expect.poll(gap).toBeGreaterThan(20);
+    await expect.poll(async () => {
+      const [l, b] = [await left.boundingBox(), await book(page).boundingBox()];
+      return Math.round(l.x + l.width - b.x);
+    }).toBeLessThanOrEqual(1); // it lies against the page, to its left
+    expect(await left.evaluate((e) => getComputedStyle(e).visibility)).toBe('visible');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(await page.evaluate(() => innerWidth));
+  });
+
   test('no page overflows its paper', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/meniu');
     await expect(book(page).locator('.dish').first()).toBeAttached();
     expect(await overflowing(page)).toEqual([]);
   });

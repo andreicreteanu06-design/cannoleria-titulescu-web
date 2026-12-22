@@ -254,9 +254,8 @@
       "sections": [
         {
           "title": "Vinul casei",
-          "lead": "Chardonnay Trevenezie, Cabernet Sauvignon Veneto, Raboso",
           "items": [
-            { "name": "Vin la pahar", "desc": "Alb, roșu sau rosé", "size": "150 ml", "price": 22 },
+            { "name": "Vin la pahar", "desc": "Alb, roșu sau rosé: Chardonnay Trevenezie, Cabernet Sauvignon Veneto, Raboso", "size": "150 ml", "price": 22 },
             { "name": "Vin la carafă", "desc": "Alb, roșu sau rosé", "size": "500 ml", "price": 43 }
           ]
         },

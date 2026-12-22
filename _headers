@@ -1,5 +1,11 @@
 # Cloudflare Pages response headers (copied into dist/ by scripts/build.mjs).
+# Content-Security-Policy: only this site's own files run or load. The sha256 is the one inline script in each page's head
+# (npm run build stops if it no longer matches). Styles may be inline because the pages and GSAP set some that way.
+# script.google.com takes the bookings and answers from script.googleusercontent.com.
+# Turning on a service in js/config.js (Maps, Analytics, Clarity, Meta Pixel) or ASSET_BASE needs its address added here, or the browser blocks it.
 /*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-EgLVnQRfJZqqk9HEvu6ZnlWVWIfMDRvbCgozn5jd17U='; style-src 'self' 'unsafe-inline'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY

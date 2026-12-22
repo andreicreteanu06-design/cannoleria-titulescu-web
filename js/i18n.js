@@ -3,15 +3,23 @@
 // Italian titles (anything under lang="it") stay Italian in every language: they are part of the brand.
 
 export const LANGS = {
+  __proto__: null, // ?lang=constructor is not a language: only the three names below are found
   ro: { name: 'Română', label: 'Limba', locale: 'ro-RO', and: ' și ' },
   en: { name: 'English', label: 'Language', locale: 'en-GB', and: ' and ' },
   it: { name: 'Italiano', label: 'Lingua', locale: 'it-IT', and: ' e ' },
 };
 
 const KEY = 'lang';
+// A page built for one language (dist/, en/, it/) says so on <html>; it is already translated and its address is the language.
+const pre = document.documentElement.dataset.prerendered;
 const fromUrl = new URLSearchParams(location.search).get('lang');
 const stored = (() => { try { return localStorage.getItem(KEY); } catch { return null; } })();
-export const lang = LANGS[fromUrl] ? fromUrl : LANGS[stored] ? stored : 'ro';
+// A built page sends the visitor to the same page in the language the address asks for (?lang=) or, from a
+// Romanian page, the one they chose before. An address that names its language is never overridden by an old choice.
+const want = LANGS[fromUrl] ? fromUrl : pre === 'ro' && LANGS[stored] ? stored : null;
+const slug = location.pathname.split('/').pop().replace(/\.html$/, '').replace(/^index$/, '');
+if (LANGS[pre] && want && want !== pre) location.replace(new URL(`./${want === 'ro' ? '' : `${want}/`}${slug}${location.hash}`, new URL('../', import.meta.url)));
+export const lang = LANGS[pre] ? pre : LANGS[fromUrl] ? fromUrl : LANGS[stored] ? stored : 'ro';
 export const locale = LANGS[lang].locale;
 export const AND = LANGS[lang].and;
 
@@ -50,12 +58,15 @@ function translateTree(root) {
 // Before anything else draws: fetch the words, then translate the static page and its head.
 export async function initLanguage() {
   if (lang !== 'ro') {
-    try { dict = await (await fetch(`data/i18n/${lang}.json`)).json(); } catch { dict = {}; }
-    document.documentElement.lang = lang;
-    document.title = t(document.title);
-    for (const m of document.querySelectorAll('meta[name="description"], meta[property="og:description"]')) m.content = t(m.content);
-    translateTree(document.body);
+    try { dict = await (await fetch(new URL(`../data/i18n/${lang}.json`, import.meta.url))).json(); } catch { dict = {}; }
+    if (!pre) {
+      document.documentElement.lang = lang;
+      document.title = t(document.title);
+      for (const m of document.querySelectorAll('meta[name="description"], meta[property="og:description"]')) m.content = t(m.content);
+      translateTree(document.body);
+    }
   }
+  if (pre) { try { localStorage.setItem(KEY, lang); } catch { /* private mode */ } } // so the legal pages open in the same language
   setCanonical();
   initSwitcher();
 }
@@ -63,11 +74,12 @@ export async function initLanguage() {
 // The address of the language shown, from the hreflang links in the head (the one place the domain is written).
 // Any other query (utm_source and the like) is left out, so shared links do not count as separate pages.
 function setCanonical() {
-  const home = document.querySelector('link[rel="alternate"][hreflang="x-default"]');
-  if (!home) return;
+  if (document.querySelector('link[rel="canonical"]')) return; // the built pages carry their own
+  const alt = document.querySelector(`link[rel="alternate"][hreflang="${lang}"]`);
+  if (!alt) return;
   const link = document.createElement('link');
   link.rel = 'canonical';
-  link.href = lang === 'ro' ? home.href : `${home.href}?lang=${lang}`;
+  link.href = alt.href;
   document.head.append(link);
 }
 

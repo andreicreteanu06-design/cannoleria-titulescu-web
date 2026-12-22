@@ -24,32 +24,21 @@ export function initNav() {
 export function initHeaderState() {
   const header = document.querySelector('[data-header]');
   const hero = document.getElementById('hero');
+  if (!hero) return header.classList.add('is-solid'); // pages without the film start under a solid header
   new IntersectionObserver(([entry]) => header.classList.toggle('is-solid', !entry.isIntersecting), {
     rootMargin: `-${header.offsetHeight}px 0px 0px 0px`,
   }).observe(hero);
 }
 
-// The navigation marks the section being read.
-export function initScrollSpy() {
-  const links = [...document.querySelectorAll('.nav-link, .site-menu-list a')];
-  const io = new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      if (!e.isIntersecting) continue;
-      const id = e.target.id === 'hero' ? 'acasa' : e.target.id;
-      for (const a of links) a.hash === `#${id}` ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
-    }
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  // every section, linked or not, so the mark clears over the planner and the questions
-  for (const el of document.querySelectorAll('main section[id], footer[id]')) io.observe(el);
-}
-
-// On phones, a reserve-and-call bar once the film is behind; it steps aside where the planner and the contacts already are.
+// On phones, a reserve and call bar stays in reach.
 export function initActionBar() {
   const bar = document.querySelector('[data-action-bar]');
   const hero = document.getElementById('hero');
-  const quiet = [document.getElementById('rezervare'), document.getElementById('contact')];
+  // Hidden over the film, the booking and the contact block, which already hold the same two actions.
+  const quiet = [hero, document.getElementById('rezervare'), document.getElementById('contact')].filter(Boolean);
   const seen = new Map();
-  const update = () => { bar.hidden = seen.get(hero) || quiet.some((el) => seen.get(el)); };
+  const update = () => { bar.hidden = quiet.some((el) => seen.get(el)); };
   const io = new IntersectionObserver((entries) => { for (const e of entries) seen.set(e.target, e.isIntersecting); update(); }, { rootMargin: '-80px 0px -20% 0px' }); // the top 80px sit under the header
-  for (const el of [hero, ...quiet]) io.observe(el);
+  for (const el of quiet) io.observe(el);
+  update();
 }

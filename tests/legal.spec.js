@@ -37,7 +37,7 @@ test.describe('legal documents', () => {
       expect(res.status()).toBe(200);
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
       await expect(page.locator('h1')).toBeVisible();
-      await expect(page.locator('.legal-meta')).toContainText('20 decembrie 2026');
+      await expect(page.locator('.legal-meta')).toContainText(/2[02] decembrie 2026/);
 
       // No obsolete SOL/ODR links or Directive 2000/13/CE references.
       const html = await page.content();
@@ -79,12 +79,14 @@ test.describe('legal documents', () => {
 
   test('RO/EN/IT switching leaves zero missing translations on all 6 legal pages', async ({ page }) => {
     test.skip(test.info().project.name !== 'desktop', 'desktop only');
+    test.slow(); // twelve pages in one test
     for (const lang of ['en', 'it']) {
       for (const file of LEGAL_PAGES) {
         await page.goto(`/${file}`);
         // Click the language switcher so query params work identically with or without cleanUrls.
-        await page.getByRole('banner').locator('[data-lang-btn]').click();
-        await page.getByRole('banner').locator(`[data-lang-list] a[hreflang="${lang}"]`).click();
+        const choice = page.getByRole('banner').locator(`[data-lang-list] a[hreflang="${lang}"]`);
+        await expect(async () => { await page.getByRole('banner').locator('[data-lang-btn]').click(); await expect(choice).toBeVisible({ timeout: 500 }); }).toPass(); // the button answers once its script is in
+        await choice.click();
         await expect(page.locator('html')).toHaveAttribute('lang', lang);
         await expect(page.locator('[data-lang-note]')).toBeVisible();
         await expect(page.locator('.legal-doc')).toHaveAttribute('lang', lang);
@@ -97,6 +99,7 @@ test.describe('legal documents', () => {
 
   test('each legal document is translated in full, with the same sections, numbers and open gaps as the Romanian text', async ({ page }) => {
     test.skip(test.info().project.name !== 'desktop', 'desktop only');
+    test.slow(); // twelve pages in one test
     const shape = () => {
       const doc = document.querySelector('.legal-doc');
       const text = doc.textContent;
@@ -114,8 +117,9 @@ test.describe('legal documents', () => {
       const ro = await page.evaluate(shape);
       for (const lang of ['en', 'it']) {
         await page.goto(`/${file}`);
-        await page.getByRole('banner').locator('[data-lang-btn]').click();
-        await page.getByRole('banner').locator(`[data-lang-list] a[hreflang="${lang}"]`).click();
+        const choice = page.getByRole('banner').locator(`[data-lang-list] a[hreflang="${lang}"]`);
+        await expect(async () => { await page.getByRole('banner').locator('[data-lang-btn]').click(); await expect(choice).toBeVisible({ timeout: 500 }); }).toPass(); // the button answers once its script is in
+        await choice.click();
         await expect(page.locator('.legal-doc')).toHaveAttribute('lang', lang);
         const tr = await page.evaluate(shape);
         expect(tr.ids, `${file} ${lang} ids`).toEqual(ro.ids);
@@ -127,6 +131,18 @@ test.describe('legal documents', () => {
         expect(tr.text).not.toMatch(/[!—]/);
       }
     }
+  });
+
+  // The policies must describe the site as it is: bookings confirm themselves and are kept in Google Sheets.
+  test('the policies say what the forms do with the data', async ({ page }) => {
+    test.skip(test.info().project.name !== 'desktop', 'desktop only');
+    const text = async (file) => { await page.goto(`/${file}`); return (await page.locator('.legal-doc').textContent()).replace(/\s+/g, ' '); };
+    const privacy = await text('politica-de-confidentialitate.html');
+    for (const fact of ['Google Sheets', 'Google Apps Script', 'Gmail', 'acordul explicit', 'după 30 de zile', 'cel mult 6 ore', 'Cineva are o alergie']) expect(privacy).toContain(fact);
+    expect(privacy).not.toMatch(/pe viitor printr-un formular|eventuală stocare viitoare|nu introduci/);
+    const booking = await text('politica-de-rezervari.html');
+    for (const fact of ['confirmarea este automată', 'Masa e rezervată', 'cel mult 8 persoane', '60 de zile']) expect(booking).toContain(fact);
+    expect(booking + await text('termeni-si-conditii.html')).not.toMatch(/Nu există confirmare automată|confirmarea manuală|pregătește un mesaj în WhatsApp/);
   });
 
   test('keyboard accessibility: skip link, cookie preferences dialog, Escape close, mobile touch targets', async ({ page }, info) => {

@@ -32,13 +32,15 @@
   gap: var(--space-m);
   perspective: 2600px;
 }
+/* Until menu.js has built the book, the stage keeps the book's room: page, gap and the 3rem control row. */
+.js .book-stage:not(:has(.book, .menu-error)) { min-height: calc(var(--page-h) + var(--space-m) + 3rem); }
 @media (max-width: 79.99rem) {
   .book-stage { --page-w: min(27rem, calc((100vw - 2 * var(--gutter)) / 2), calc((100svh - 13rem) / 1.42)); }
 }
 /* A phone page is a little taller than A-paper, closer to the screen it sits on. */
 @media (max-width: 39.99rem) {
   .book-stage {
-    --page-w: min(calc(100vw - 2 * var(--gutter)), calc((100svh - 11rem) / 1.5));
+    --page-w: min(calc(100vw - 2 * var(--gutter) - var(--peek, 0px)), calc((100svh - 11rem) / 1.5));
     --page-h: calc(var(--page-w) * 1.5);
   }
 }
@@ -81,6 +83,11 @@
 .book[data-mode="single"] .leaf { inset: 0; }
 /* On a phone a turned page has nowhere to lie: it leaves the screen, then hides once the turn ends. */
 .book[data-mode="single"] .leaf.is-turned { visibility: hidden; transition: transform 900ms var(--ease-flip), visibility 0s 900ms; }
+/* ...except the page just turned: open, the book moves right and that page shows a strip at the left, like the left half of a spread. */
+.book-stage[data-mode="single"] { --peek: 1.75rem; overflow-x: clip; }
+.book-stage[data-mode="single"][data-state="open"] .book { translate: calc(var(--peek) / 2) 0; }
+.book-stage[data-mode="single"][data-state="open"] .book-shadow { width: calc(var(--page-w) + var(--peek)); }
+.book[data-mode="single"] .leaf.is-turned.is-left { visibility: visible; transition: transform 900ms var(--ease-flip); }
 .face {
   position: absolute;
   inset: 0;
@@ -136,9 +143,8 @@
   line-height: 1.25;
 }
 .chapter-title + .sect-title { margin-top: 0.5rem; }
-.sect-lead { margin: -0.15rem 0 0.5rem; font-size: 0.8125rem; color: var(--espresso-soft); }
 
-.dish { margin-bottom: 0.55rem; }
+.dish { margin-bottom: 0.55rem; overflow-wrap: anywhere; } /* the restaurant types these: whatever the word, it stays on the paper */
 .dish-line, .toc button { display: flex; align-items: baseline; gap: 0.4rem; }
 .dish-line { font-size: 0.9375rem; font-weight: 600; line-height: 1.25; }
 .dish-leader { flex: 1 1 1rem; min-width: 1rem; border-bottom: 1px dotted rgb(36 33 31 / 0.35); translate: 0 -0.25em; }
@@ -271,7 +277,7 @@
 
 .site-footer {
   background: var(--olive);
-  padding-block: var(--space-2xl) var(--space-xl);
+  padding-block: var(--space-2xl) calc(var(--space-xl) + var(--consent-band, 0px)); /* the band: js/consent.js */
 }
 .footer-grid {
   display: grid;
@@ -303,3 +309,11 @@
   .footer-grid { grid-template-columns: minmax(0, 1fr); }
   .menu-actions .btn { width: 100%; }
 }
+
+/* The menu as plain text, in the page before the book replaces it (and for anyone without JavaScript). */
+.menu-static { max-width: 40rem; }
+.menu-static summary { cursor: pointer; font-weight: 600; }
+.menu-static h2 { margin-top: var(--space-m); font-family: var(--font-display); font-weight: 400; }
+.menu-static h3 { margin-top: var(--space-s); }
+.menu-static li { padding-block: 0.2rem; }
+.menu-static small { color: var(--espresso-soft); }

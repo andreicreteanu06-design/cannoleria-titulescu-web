@@ -34,7 +34,7 @@ The website of Cannoleria Titulescu, one location of the Cannoleria franchise in
 - Address: Șos. Nicolae Titulescu 92, Sector 1, București (cannoleria.ro and the client strategy).
 - Phone (0773) 957 224, email titulescu@cannoleria.ro (cannoleria.ro).
 - Hours: Monday to Friday 10:30-22:00, Saturday and Sunday 12:30-22:00 (cannoleria.ro, confirmed as the hours to show on 2026-12-18).
-- Hero video: the client's 4K file (3840x2160, 30 fps, 10 s), used as supplied, no re-encode (confirmed 2026-12-18). R2 delivery comes later.
+- Hero video: the client's 4K file (3840x2160, 30 fps, 10 s), kept as supplied. Since 2026-12-21 the page shows it as still frames cut from that file (151 at 1440x810 for wide screens, 120 at 540x960 for phones), so the scroll drives it on every device, as the owner asked.
 - Menu on cannoleria.ro is network-wide: Antipasti & Salate, Pinsa Romana, Al Forno, Dolci. No prices are published there. Undecided: prices, Titulescu-only items, beverages, cannoli list, dietary data.
 
 ## Brand Commitments

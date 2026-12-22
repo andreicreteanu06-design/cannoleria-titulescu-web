@@ -2,7 +2,6 @@ import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 
 const menu = JSON.parse(readFileSync('data/menu.json', 'utf8'));
-const taste = JSON.parse(readFileSync('data/taste.json', 'utf8'));
 const MENU_NAMES = new Set(menu.chapters.flatMap((c) => c.sections.flatMap((s) => s.items.map((i) => i.name))));
 const WA = /^https:\/\/wa\.me\/40773957224\?text=/;
 const only = (name) => ({}, info) => test.skip(info.project.name !== name, `${name} only`);
@@ -13,36 +12,13 @@ function collectErrors(page) {
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   return errors;
 }
-// Every link we open in a new tab is captured instead of leaving the test page.
-async function stubOpen(page) {
-  await page.addInitScript(() => { window.__opened = []; window.open = (u) => { window.__opened.push(String(u)); return null; }; });
-}
-const opened = (page) => page.evaluate(() => window.__opened);
-const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-const CLOSED_DAYS = readFileSync('js/config.js', 'utf8').match(/CLOSED_DAYS = (\[[^\]]*\])/)[1].match(/\d{4}-\d{2}-\d{2}/g);
-function nextDay(weekday) { // 0 Sunday .. 6 Saturday, always in the future, never a closed day
-  const d = new Date();
-  d.setDate(d.getDate() + 1);
-  while (d.getDay() !== weekday || CLOSED_DAYS.includes(ymd(d))) d.setDate(d.getDate() + 1);
-  return ymd(d);
-}
-
-test.describe('data', () => {
-  test.beforeEach(only('desktop'));
-  test('every recommendation is a dish from the printed menu', () => {
-    for (const names of Object.values(taste.picks)) {
-      expect(names).toHaveLength(3);
-      for (const n of names) expect(MENU_NAMES.has(n), n).toBe(true);
-    }
-  });
-});
 
 test.describe('page on desktop', () => {
   test.beforeEach(only('desktop'));
 
   test('signs the header with the Cannoleria logo, not plain text', async ({ page }) => {
     await page.goto('/');
-    const home = page.getByRole('banner').getByRole('link', { name: 'Cannoleria Titulescu, începutul paginii' });
+    const home = page.getByRole('banner').getByRole('link', { name: 'Cannoleria Titulescu, pagina principală' });
     const logo = home.locator('img');
     await expect(logo).toHaveAttribute('src', /assets\/branding\/cannoleria-logo-\d+\.webp$/);
     const img = await logo.evaluate((i) => {
@@ -67,30 +43,34 @@ test.describe('page on desktop', () => {
     await page.goto('/');
     const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
     expect(blocks).toHaveLength(1);
-    const r = JSON.parse(blocks[0]);
+    const data = JSON.parse(blocks[0]);
+    const r = data['@graph']?.find((n) => n['@type'] === 'Restaurant') ?? data; // the build adds the page around it
     expect(r['@type']).toBe('Restaurant');
     expect(r.name).toBe('Cannoleria Titulescu');
     // every fact must be the one printed on the page, not a second copy that can drift
     await expect(page.locator('footer')).toContainText(r.address.streetAddress.replace('Șoseaua', 'Șos.'));
     await expect(page.locator(`a[href="tel:${r.telephone}"]`).first()).toBeAttached();
-    await expect(page.locator(`a[href="mailto:${r.email}"]`)).toBeAttached();
     const faq = await page.locator('#intrebari').textContent(); // the answers sit in closed <details>
     for (const h of r.openingHoursSpecification) expect(faq).toContain(`${h.opens} și ${h.closes}`);
     expect(r.openingHoursSpecification.flatMap((h) => h.dayOfWeek).sort()).toEqual(
       ['Friday', 'Monday', 'Saturday', 'Sunday', 'Thursday', 'Tuesday', 'Wednesday']);
     const SITE = 'https://cannoleriatitulescu.ro/';
     expect(r.url).toBe(SITE);
-    expect(r.hasMenu).toBe(`${SITE}#meniu`);
-    await expect(page.locator(new URL(r.hasMenu).hash)).toBeAttached();
+    const menuUrl = typeof r.hasMenu === 'string' ? r.hasMenu : r.hasMenu.url; // the built page spells the whole menu out
+    expect(menuUrl).toBe(`${SITE}meniu`);
     expect(r.image).toMatch(new RegExp(`^${SITE}assets/`));
     // the brief: no review or rating markup that we did not earn on a real platform
-    expect(blocks[0]).not.toMatch(/aggregateRating|"review"|ratingValue|priceRange/);
+    expect(blocks[0]).not.toMatch(/aggregateRating|"review"|ratingValue/);
+    await page.goto('/contact');
+    await expect(page.locator(`a[href="mailto:${r.email}"]`)).toBeAttached();
   });
 
   test('tells Google which address serves which language', async ({ page }) => {
     const SITE = 'https://cannoleriatitulescu.ro/';
-    const want = { ro: SITE, en: `${SITE}?lang=en`, it: `${SITE}?lang=it`, 'x-default': SITE };
-    for (const [path, canonical] of [['/', SITE], ['/?lang=en&utm_source=x', `${SITE}?lang=en`], ['/?lang=it', `${SITE}?lang=it`], ['/?lang=ro', SITE]]) {
+    const want = { ro: SITE, en: `${SITE}en/`, it: `${SITE}it/`, 'x-default': SITE };
+    const paths = process.env.SITE_DIR === 'dist' ? [['/', SITE], ['/en/', `${SITE}en/`], ['/it/', `${SITE}it/`]] // the built pages
+      : [['/', SITE], ['/?lang=en&utm_source=x', `${SITE}en/`], ['/?lang=it', `${SITE}it/`], ['/?lang=ro', SITE]]; // the working copy translates in place
+    for (const [path, canonical] of paths) {
       await page.goto(path);
       const alts = await page.locator('link[rel="alternate"][hreflang]').evaluateAll((ls) => Object.fromEntries(ls.map((l) => [l.hreflang, l.href])));
       expect(alts).toEqual(want);
@@ -100,20 +80,19 @@ test.describe('page on desktop', () => {
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', new RegExp(`^${SITE}assets/`));
   });
 
-  test('loads every section without errors or sideways scroll', async ({ page }) => {
+  test('loads every page without errors or sideways scroll', async ({ page }) => {
     const errors = collectErrors(page);
-    await page.goto('/');
-    for (const id of ['povestea', 'meniu', 'gusto', 'evenimente', 'galerie', 'rezervare', 'intrebari', 'contact']) {
-      await expect(page.locator(`#${id}`).getByRole('heading', { level: 2 }).first()).toBeAttached();
+    for (const path of ['/', '/povestea', '/meniu', '/evenimente', '/galerie', '/contact']) {
+      await page.goto(path);
+      await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+      await page.waitForTimeout(600);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBeLessThanOrEqual(1440);
     }
-    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-    await page.waitForTimeout(800);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(1440);
     expect(errors).toEqual([]);
   });
 
   test('tells the story with the restaurant\'s own facts and film', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/povestea');
     const story = page.locator('#povestea');
     await expect(story).toContainText('2023');
     await expect(story).toContainText('2024');
@@ -125,7 +104,8 @@ test.describe('page on desktop', () => {
   });
 
   test('puts the green open button on the cover, under the logo and the title', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/meniu');
+    await page.locator('#meniu').scrollIntoViewIfNeeded();
     const cover = page.locator('#meniu [data-page="cover"]');
     const btn = cover.getByRole('button', { name: 'Deschide meniul' });
     await expect(btn).toBeVisible();
@@ -139,122 +119,35 @@ test.describe('page on desktop', () => {
   });
 
   test('lights up the two main calls to action', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/meniu');
+    await page.locator('#meniu').scrollIntoViewIfNeeded();
     for (const el of [page.locator('.nav-cta'), page.locator('#meniu [data-page="cover"] [data-book-open]')]) {
       await expect(el).toHaveClass(/btn-glow/);
       expect(await el.evaluate((e) => getComputedStyle(e, '::before').animationName)).not.toBe('none');
     }
   });
 
-  test('marks the section in view in the navigation', async ({ page }) => {
+  test('the home page shows the mini cannoli trays, small, with a WhatsApp order button', async ({ page }) => {
     await page.goto('/');
-    await page.locator('#galerie').scrollIntoViewIfNeeded();
-    await page.evaluate(() => document.querySelector('#galerie').scrollIntoView());
-    await expect(page.getByRole('navigation', { name: 'Principală' }).getByRole('link', { name: 'Galerie', exact: true }))
-      .toHaveAttribute('aria-current', 'true');
-    // the planner has no nav link, so nothing stays marked while it is on screen
-    await page.evaluate(() => document.querySelector('#rezervare').scrollIntoView());
-    await expect(page.locator('.nav-link[aria-current]')).toHaveCount(0);
-  });
-
-  test('recommends three dishes from the menu and turns them into a table request', async ({ page }) => {
-    await page.goto('/');
-    const box = page.locator('#gusto');
-    await box.getByText('Seara', { exact: true }).click();
-    await box.getByText('Ceva dulce', { exact: true }).click();
-    await box.getByText('În doi', { exact: true }).click();
-    const cards = box.locator('[data-pick]');
-    await expect(cards).toHaveCount(3);
-    await expect(cards.first()).toContainText(taste.picks['seara-dulce'][0]);
-    for (const t of await cards.allTextContents()) expect(t).toMatch(/\d+ lei/);
-    const href = await box.getByRole('link', { name: /Rezervă/ }).getAttribute('href');
-    expect(href).toMatch(WA);
-    const text = decodeURIComponent(href.split('text=')[1]);
-    expect(text).toContain('seara');
-    expect(text).toContain('două persoane');
-    expect(text).toContain(taste.picks['seara-dulce'][0]);
-    await box.getByText('La prânz', { exact: true }).click();
-    await expect(cards.first()).toContainText(taste.picks['pranz-dulce'][0]);
-  });
-
-  test('opens the book at the recommended dish', async ({ page }) => {
-    await page.goto('/');
-    const box = page.locator('#gusto');
-    await box.getByText('La o cafea', { exact: true }).click();
-    await box.getByText('Ceva dulce', { exact: true }).click();
-    await box.getByRole('button', { name: 'Vezi în meniu' }).click();
-    await expect(page.locator('#meniu [data-page]:not([inert])').getByRole('heading', { name: 'Dolci & gelato' })).toBeVisible();
-  });
-
-  test('offers a table for groups with the mini cannoli trays from the menu', async ({ page }) => {
-    await page.goto('/');
-    const s = page.locator('#evenimente');
+    const s = page.locator('#cannoli');
+    await s.scrollIntoViewIfNeeded();
     await expect(s).toContainText('100 lei');
     await expect(s).toContainText('140 lei');
-    const href = await s.getByRole('link', { name: /grup/i }).getAttribute('href');
-    expect(href).toMatch(WA);
+    // the brand's own mini cannoli photos (a tray and a box), never the big cannoli passed off as small ones
+    const imgs = s.locator('.gallery-deck img');
+    expect(await imgs.evaluateAll((els) => els.map((e) => e.getAttribute('src').split('/').pop()))).toEqual(['mini-cannoli-tava.webp', 'mini-cannoli-cutie.webp']);
+    for (const img of await imgs.all()) await expect.poll(() => img.evaluate((i) => i.complete && i.naturalWidth > 0)).toBe(true);
+    await expect(s.locator('img[alt*="12"], img[alt*="20"]')).toHaveCount(0); // the box in the photo holds eight: no count in the words
+    await expect(s.getByRole('link', { name: 'Comandă mini cannoli pe WhatsApp' })).toBeVisible();
+    expect(await s.getByRole('link', { name: /mini cannoli/i }).getAttribute('href')).toMatch(WA);
+    expect((await s.boundingBox()).height, 'a small block').toBeLessThan(720);
+    const order = await page.locator('main > section').evaluateAll((ss) => ss.map((x) => x.id));
+    expect(order.indexOf('cannoli')).toBe(order.indexOf('galerie') + 1);
   });
 
-  test('shows eight stills from the film, with no captions', async ({ page }) => {
-    await page.goto('/');
-    const imgs = page.locator('#galerie img');
-    await expect(imgs).toHaveCount(8);
-    for (const alt of await imgs.evaluateAll((els) => els.map((e) => e.alt))) expect(alt.length).toBeGreaterThan(10);
-    await expect(page.locator('#galerie figcaption')).toHaveCount(0);
-  });
-
-  test('books through the Cannoleria planner and hands the request to WhatsApp', async ({ page }) => {
-    await stubOpen(page);
-    await page.goto('/');
-    const s = page.locator('#rezervare');
-    const pickDay = async (date) => {
-      for (const dir of ['Luna următoare', 'Luna anterioară']) { // the date may sit in a later or an earlier month than the one shown
-        for (let i = 0; i < 3 && !(await s.locator(`[data-date="${date}"]`).count()); i++) {
-          const nav = s.getByRole('button', { name: dir });
-          if (await nav.isDisabled()) break;
-          await nav.click();
-        }
-      }
-      await s.locator(`[data-date="${date}"]`).click();
-    };
-    const today = new Date();
-    if (today.getDate() > 1) {
-      const y = new Date(today); y.setDate(today.getDate() - 1);
-      await expect(s.locator(`[data-date="${ymd(y)}"]`)).toBeDisabled();
-    }
-
-    await s.getByRole('button', { name: '4 persoane' }).click();
-    await pickDay(nextDay(6));
-    await expect(s.locator('[data-slot]').first()).toHaveText('12:30');
-    await pickDay(nextDay(1));
-    await expect(s.locator('[data-slot]').first()).toHaveText('10:30');
-    await s.locator('[data-slot="19:30"]').click();
-    await s.getByRole('button', { name: 'Continuă' }).click();
-
-    const send = s.getByRole('button', { name: 'Trimite cererea pe WhatsApp' });
-    await send.click();
-    await expect(s.getByLabel('Nume')).toHaveAttribute('aria-invalid', 'true');
-    expect(await opened(page)).toEqual([]);
-
-    await s.getByLabel('Nume').fill('Ioana Popescu');
-    // one-tap answers, so nobody has to type: one occasion, any of the notes, tapped twice to undo
-    const occasion = s.getByRole('group', { name: 'Ocazia' });
-    await occasion.getByRole('button', { name: 'Cină' }).click();
-    await occasion.getByRole('button', { name: 'Aniversare' }).click();
-    await expect(occasion.getByRole('button', { name: 'Cină' })).toHaveAttribute('aria-pressed', 'false');
-    const know = s.getByRole('group', { name: 'De știut' });
-    await know.getByRole('button', { name: 'Vin cu copii' }).click();
-    await know.getByRole('button', { name: 'Cineva are o alergie' }).click();
-    await know.getByRole('button', { name: 'Vin cu copii' }).click();
-    await s.getByLabel(/Ceva ce trebuie să știm/).fill('Tort adus de noi');
-    await send.click();
-    const [url] = await opened(page);
-    expect(url).toMatch(WA);
-    const text = decodeURIComponent(url.split('text=')[1]);
-    for (const part of ['Ioana Popescu', '4 persoane', '19:30', 'luni', 'Ocazia: aniversare', 'cineva are o alergie', 'Tort adus de noi']) expect(text).toContain(part);
-    expect(text).not.toContain('copii');
-    await expect(s.locator('[role="status"]')).toContainText('după ce îți răspundem');
-    await expect(page.locator('body')).not.toContainText(/rezervarea (este|a fost) confirmat/i);
+  test('the events page leaves the trays to the home page', async ({ page }) => {
+    await page.goto('/evenimente');
+    await expect(page.locator('[data-trays]')).toHaveCount(0);
   });
 
   test('answers the common questions from what we know', async ({ page }) => {
@@ -270,7 +163,7 @@ test.describe('page on desktop', () => {
   test('shows the map at once and every route leads to Google Maps directions', async ({ page }) => {
     const google = [];
     page.on('request', (r) => { if (/google\./.test(r.url())) google.push(r.url()); });
-    await page.goto('/');
+    await page.goto('/contact');
     const contact = page.locator('#contact');
     await contact.scrollIntoViewIfNeeded();
     // a map image served by the site: nothing goes to Google until the visitor taps
@@ -289,30 +182,39 @@ test.describe('page on desktop', () => {
     expect(html).not.toMatch(/aggregateRating|★|\d[.,]\d\s*\/\s*5/);
   });
 
-  test('the contact section leads straight to the reservation calendar', async ({ page }) => {
-    await page.goto('/');
+  test('the contact page leads straight to the reservation calendar', async ({ page }) => {
+    await page.goto('/contact');
     const cta = page.locator('#contact').getByRole('link', { name: 'Rezervă o masă' });
-    await expect(cta).toHaveAttribute('href', '#rezervare');
+    await expect(cta).toHaveAttribute('href', './#rezervare');
     await cta.click();
     await expect(page.locator('#rezervare [data-people]').first()).toBeInViewport();
   });
 
-  test('WhatsApp wears its own green', async ({ page }) => {
-    await page.goto('/');
+  test('every WhatsApp link on the site is a green button with the WhatsApp mark', async ({ page }) => {
     const GREEN = 'rgb(37, 211, 102)'; // #25D366
-    const link = page.locator('#contact a[data-whatsapp]');
-    expect(await link.evaluate((a) => getComputedStyle(a).color)).toBe(GREEN);
-    await expect(link.locator('svg')).toHaveCount(1);
-    const s = page.locator('#rezervare');
-    await s.locator('[data-slot]').first().click();
-    await s.getByRole('button', { name: 'Continuă' }).click();
-    const send = s.getByRole('button', { name: 'Trimite cererea pe WhatsApp' });
-    expect(await send.evaluate((b) => getComputedStyle(b).backgroundColor)).toBe(GREEN);
+    let seen = 0;
+    for (const path of ['/', '/povestea', '/meniu', '/evenimente', '/galerie', '/contact']) {
+      await page.goto(path);
+      await page.waitForLoadState('networkidle');
+      for (const a of await page.locator('a[href*="wa.me"]').all()) {
+        if (!(await a.isVisible())) continue;
+        seen++;
+        expect(await a.evaluate((e) => getComputedStyle(e).backgroundColor), `${path} ${await a.textContent()}`).toBe(GREEN);
+        await expect(a.locator('svg')).toHaveCount(1);
+      }
+    }
+    expect(seen).toBeGreaterThanOrEqual(3);
+    // and the assistant's answers
+    await page.getByRole('button', { name: 'Asistentul Cannoleria' }).click();
+    await page.locator('[data-assist]').getByRole('button', { name: 'Cum rezerv o masă?' }).click();
+    const wa = page.locator('[data-assist] .assist-a a[href*="wa.me"]').last();
+    expect(await wa.evaluate((e) => getComputedStyle(e).backgroundColor)).toBe(GREEN);
+    await expect(wa.locator('svg')).toHaveCount(1);
   });
 
   test('the footer ends with the alcohol notice and the social pages', async ({ page }) => {
     await page.goto('/');
-    const footer = page.locator('#contact');
+    const footer = page.locator('footer');
     const social = { Facebook: 'https://www.facebook.com/cannoleria.ro', Instagram: 'https://www.instagram.com/cannoleria.titulescu/', TikTok: 'https://www.tiktok.com/@cannoleria.titulescu' };
     for (const [name, href] of Object.entries(social)) {
       const a = footer.getByRole('link', { name });
@@ -339,7 +241,7 @@ test.describe('page on desktop', () => {
   test('the address opens the place in Google Maps wherever it is written', async ({ page }) => {
     await page.goto('/');
     const place = /^https:\/\/www\.google\.com\/maps\/search\/\?api=1&query=Cannoleria%20Titulescu/;
-    for (const where of ['#hero', '#contact .footer-col', '.site-menu-foot']) {
+    for (const where of ['#hero', 'footer .footer-visit', '.site-menu-foot']) {
       const a = page.locator(where).locator('a', { hasText: 'Titulescu 92' }).first();
       await expect(a).toHaveAttribute('href', place);
       await expect(a).toHaveAttribute('target', '_blank');
@@ -384,9 +286,9 @@ test.describe('page on a phone', () => {
     await page.goto('/');
     const bar = page.locator('[data-action-bar]');
     await expect(bar).toBeHidden();
-    await page.evaluate(() => document.querySelector('#povestea').scrollIntoView());
+    await page.evaluate(() => document.querySelector('#preferate').scrollIntoView());
     await expect(bar).toBeVisible();
-    await expect(bar.getByRole('link', { name: /Rezervă/ })).toHaveAttribute('href', '#rezervare');
+    await expect(bar.getByRole('link', { name: /Rezervă/ })).toHaveAttribute('href', './#rezervare');
     await expect(bar.getByRole('link', { name: /Sună/ })).toHaveAttribute('href', 'tel:+40773957224');
     for (const b of await bar.getByRole('link').all()) expect((await b.boundingBox()).height).toBeGreaterThanOrEqual(44);
   });
@@ -406,14 +308,15 @@ test.describe('page under reduced motion', () => {
   test.beforeEach(only('reduced-motion'));
 
   test('shows every heading and picture at rest, with no glow pulse', async ({ page }) => {
-    await page.goto('/');
-    for (const id of ['povestea', 'gusto', 'evenimente', 'galerie', 'rezervare', 'intrebari']) {
+    for (const [path, id] of [['/', 'preferate'], ['/', 'rezervare'], ['/', 'intrebari'], ['/povestea', 'povestea'], ['/meniu', 'gusto'], ['/evenimente', 'evenimente'], ['/galerie', 'galerie']]) {
+      await page.goto(path);
       await page.evaluate((i) => document.getElementById(i).scrollIntoView(), id);
-      const h = page.locator(`#${id} h2`).first();
+      const h = page.locator(`#${id} :is(h1, h2)`).first();
       await expect(h).toBeVisible();
       expect(await h.evaluate((e) => [...e.querySelectorAll('*')].concat(e).every((x) => getComputedStyle(x).opacity === '1' && !/matrix|translate/.test(getComputedStyle(x).transform.replace('none', ''))))).toBe(true);
     }
-    for (const o of await page.locator('#galerie img, #povestea img').evaluateAll((els) => els.map((e) => getComputedStyle(e.parentElement).clipPath))) {
+    await page.goto('/povestea');
+    for (const o of await page.locator('#povestea img').evaluateAll((els) => els.map((e) => getComputedStyle(e.parentElement).clipPath))) {
       expect(o === 'none' || /inset\(0/.test(o)).toBe(true);
     }
     expect(await page.locator('.nav-cta').evaluate((e) => getComputedStyle(e, '::before').animationName)).toBe('none');

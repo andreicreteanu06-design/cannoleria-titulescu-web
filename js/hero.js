@@ -4,10 +4,14 @@ import { assetUrl } from './config.js';
 const STARTS = [0, 1.6, 4.2, 7.0];
 const FILM_END = 10; // the film runs 10.03 s; stop just short of the last frame
 const HOLD = 1; // the finished pinsa stays on screen for a beat before the page moves on
+// The film as still frames cut from the client's video, so the scroll can stop on any moment on any device:
+// wide screens get 16:9 frames at 15 per second, tall screens a centred 9:16 crop at 12 per second.
+const SETS = { wide: { dir: 'd', count: 151 }, tall: { dir: 'm', count: 120 } };
 
 export function initHero(gsap, ScrollTrigger) {
   const hero = document.getElementById('hero');
-  const video = hero.querySelector('video');
+  const poster = hero.querySelector('.hero-poster');
+  const canvas = hero.querySelector('.hero-frames');
   const intro = hero.querySelector('[data-hero-intro]');
   const captions = [...hero.querySelectorAll('[data-caption]')];
   const actions = hero.querySelector('[data-hero-actions]');
@@ -17,7 +21,8 @@ export function initHero(gsap, ScrollTrigger) {
   // Still hero: the CSS base layout, every line visible, the finished pinsa as the picture.
   const showStill = () => {
     document.documentElement.classList.remove('js');
-    video.poster = video.dataset.posterEnd;
+    poster.previousElementSibling?.remove(); // the tall-screen opening picture would win over the line below
+    poster.src = poster.dataset.posterEnd;
   };
   if (navigator.connection?.saveData) return showStill();
 
@@ -32,7 +37,7 @@ export function initHero(gsap, ScrollTrigger) {
     current = i;
   };
 
-  // One timeline whose clock is the film's clock, so text always lands on the shot it describes.
+  // One timeline whose clock is the film's clock, so text always lands on the frame it describes.
   const film = (onTime) => {
     const tl = gsap.timeline({ paused: true, defaults: { ease: 'none' }, onUpdate: () => onTime(tl.time()) });
     // Explicit start values: the CSS entrance is still running when this is built, so computed opacity reads 0.
@@ -52,61 +57,86 @@ export function initHero(gsap, ScrollTrigger) {
     return tl;
   };
 
-  // The 4K file starts downloading only after the page itself has loaded.
-  const load = () => {
-    if (video.getAttribute('src')) return;
-    video.preload = 'auto';
-    video.src = assetUrl(video.dataset.src);
-  };
-  const afterPageLoad = (fn) =>
-    document.readyState === 'complete' ? fn() : addEventListener('load', fn, { once: true });
-
-  // Desktop: the scroll is the playhead. One seek at a time; a newer target waits for `seeked`.
+  // --- the frames: drawn to a canvas, cover-fitted like the poster under it ---
+  const set = matchMedia('(max-aspect-ratio: 1/1)').matches ? SETS.tall : SETS.wide;
+  const frames = new Array(set.count);
+  const ctx = canvas.getContext('2d');
   let want = 0;
-  const seek = (t) => {
-    want = Math.min(t, FILM_END);
-    if (video.readyState >= 1 && !video.seeking && Math.abs(video.currentTime - want) > 0.01) video.currentTime = want;
-  };
-  video.addEventListener('seeked', () => seek(want));
-  video.addEventListener('loadedmetadata', () => seek(want));
+  let queued = false;
 
-  const scrubbed = () => {
-    const tl = film((t) => { seek(t); mark(t); });
-    ScrollTrigger.create({ trigger: hero, start: 'top top', end: '+=300%', pin: true, scrub: 0.5, animation: tl });
-    afterPageLoad(load);
-  };
+  // Fine film grain over every frame: the cleaned-up picture looks filmed, not smoothed. Drawn here, it costs no download.
+  const tile = Object.assign(document.createElement('canvas'), { width: 256, height: 256 });
+  const noise = new ImageData(256, 256);
+  for (let p = 0; p < noise.data.length; p += 4) {
+    noise.data.fill(Math.random() < 0.5 ? 0 : 255, p, p + 3);
+    noise.data[p + 3] = Math.random() * 11; // out of 255: felt, not seen
+  }
+  tile.getContext('2d').putImageData(noise, 0, 0);
+  const grain = ctx.createPattern(tile, 'repeat');
 
-  // Phones and tablets: no pinning; the film plays once, muted, after the headline has had its moment.
-  const autoplayed = () => {
-    const tl = film(mark);
-    let alive = true;
-    const follow = () => { if (!video.paused) tl.time(video.currentTime); };
-    const finish = () => tl.progress(1);
-    gsap.ticker.add(follow);
-    video.addEventListener('ended', finish);
-    afterPageLoad(() => {
-      if (!alive) return;
-      load();
-      setTimeout(() => alive && video.play().catch(showStill), 1600);
-    });
-    return () => {
-      alive = false;
-      gsap.ticker.remove(follow);
-      video.removeEventListener('ended', finish);
-      video.pause();
+  const nearest = (i) => {
+    for (let d = 0; d < set.count; d++) {
+      if (frames[i - d]) return i - d;
+      if (frames[i + d]) return i + d;
+    }
+    return -1;
+  };
+  const draw = () => {
+    queued = false;
+    const i = nearest(want);
+    if (i < 0) return;
+    const img = frames[i];
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const w = Math.round(canvas.clientWidth * dpr);
+    const h = Math.round(canvas.clientHeight * dpr);
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    ctx.imageSmoothingQuality = 'high'; // the default 'low' is plain bilinear and softens frames stretched to a large screen; resizing resets it, so set it per draw
+    const s = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+    const dw = img.naturalWidth * s;
+    const dh = img.naturalHeight * s;
+    ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
+    grain.setTransform(new DOMMatrix().translate((i * 97) % 256, (i * 151) % 256)); // each frame its own grain, or it looks like dust on the glass
+    ctx.fillStyle = grain;
+    ctx.fillRect(0, 0, w, h);
+    canvas.dataset.frame = i; // read by the tests
+    canvas.classList.add('is-ready');
+  };
+  const redraw = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
+  const show = (t) => { want = Math.round((Math.min(t, FILM_END) / FILM_END) * (set.count - 1)); redraw(); };
+
+  // Coarse first (every 16th frame), then finer, six at a time, so a fast scroll always has a near frame to show.
+  const load = () => {
+    const order = new Set();
+    for (let step = 16; step >= 1; step /= 2) for (let i = 0; i < set.count; i += step) order.add(i);
+    const queue = [...order];
+    let loaded = 0;
+    canvas.dataset.count = set.count;
+    const pump = () => {
+      const i = queue.shift();
+      if (i === undefined) return;
+      const img = new Image();
+      img.src = assetUrl(`assets/img/hero-frames/${set.dir}/${String(i).padStart(3, '0')}.webp`);
+      img.decode().then(() => {
+        frames[i] = img;
+        canvas.dataset.loaded = ++loaded;
+        if (Math.abs(i - want) <= 16) redraw();
+      }, () => {}).finally(pump);
     };
+    for (let k = 0; k < 6; k++) pump();
   };
+  const afterPageLoad = (fn) => (document.readyState === 'complete' ? fn() : addEventListener('load', fn, { once: true }));
 
   gsap.matchMedia().add(
     // The callback runs only while one condition matches, so `motion` and `reduce` together cover every visitor.
-    {
-      big: '(min-width: 1024px) and (pointer: fine)',
-      motion: '(prefers-reduced-motion: no-preference)',
-      reduce: '(prefers-reduced-motion: reduce)',
-    },
+    { motion: '(prefers-reduced-motion: no-preference)', reduce: '(prefers-reduced-motion: reduce)' },
     ({ conditions }) => {
       if (conditions.reduce) return showStill();
-      return conditions.big ? scrubbed() : autoplayed();
+      ScrollTrigger.config({ ignoreMobileResize: true }); // the phone's address bar sliding away is not a resize
+      const tl = film((t) => { show(t); mark(t); });
+      ScrollTrigger.create({ trigger: hero, start: 'top top', end: '+=260%', pin: true, scrub: 0.5, animation: tl });
+      addEventListener('resize', redraw);
+      afterPageLoad(load);
+      return () => removeEventListener('resize', redraw);
     },
   );
 }

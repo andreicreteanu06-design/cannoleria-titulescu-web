@@ -28,6 +28,7 @@
 }
 
 .wordmark {
+  flex-shrink: 0; /* the sign never shrinks under the links */
   display: inline-flex;
   align-items: center;
   gap: 0.8rem;
@@ -117,6 +118,13 @@
 .menu-toggle:active, .menu-close:active { scale: 0.94; }
 .menu-toggle, .menu-close { transition: scale var(--dur-press) var(--ease-out); }
 
+/* small laptops: the sign, six links, the button and the languages need about 1190px, so the links move into the menu */
+@media (min-width: 64rem) and (max-width: 74.99rem) {
+  .nav { display: none; }
+  .menu-toggle { display: block; order: -1; margin-left: -0.6875rem; }
+  .wordmark { flex-shrink: 0; }
+  .nav-cta { margin-left: auto; }
+}
 @media (max-width: 63.99rem) {
   .nav, .nav-cta { display: none; }
   .menu-toggle { display: block; order: -1; margin-left: -0.6875rem; } /* the menu sits left of the sign */
@@ -198,11 +206,12 @@
   height: 0.4rem;
   border-radius: 50%;
   background: var(--terracotta);
-  scale: 0;
-  transition: scale var(--dur-ui) var(--ease-out);
+  scale: 0.4;
+  opacity: 0;
+  transition: scale var(--dur-ui) var(--ease-out), opacity var(--dur-ui) var(--ease-out);
 }
 .site-menu-list a[aria-current='true'] { color: var(--terracotta); }
-.site-menu-list a[aria-current='true']::before { scale: 1; }
+.site-menu-list a[aria-current='true']::before { scale: 1; opacity: 1; }
 .site-menu-foot {
   display: grid;
   gap: var(--space-s);

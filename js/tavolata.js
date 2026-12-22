@@ -1,38 +1,32 @@
 import { getMenu, getJson, esc, price } from './data.js';
-import { waUrl } from './config.js';
+import { waUrl, assetUrl } from './config.js';
+import { upcoming, past, eventsHtml, pastHtml, today } from './events.js';
 import { t, locale } from './i18n.js';
 
-// Group tables: the mini cannoli trays come from the printed menu; special evenings only when the restaurant lists one.
+// The mini cannoli trays come from the printed menu, the events from data/events.json.
+// Each page fills only the parts it holds: the trays on the home page, the group table and the evenings on Evenimente.
 export async function initTavolata() {
-  document.querySelector('[data-group]').href = waUrl(t('Bună ziua, am vrea o masă pentru un grup. Suntem … persoane și ne-ar plăcea să venim pe …'));
+  const group = document.querySelector('[data-group]');
+  if (group) group.href = waUrl(t('Bună ziua, am vrea o masă pentru un grup. Suntem … persoane și ne-ar plăcea să venim pe …'));
+  const ask = document.querySelector('[data-trays-ask]');
+  if (ask) ask.href = waUrl(t('Bună ziua, aș vrea să comand o tavă de mini cannoli.'));
   const trays = document.querySelector('[data-trays]');
-  try {
+  if (trays) try {
     const menu = await getMenu();
     const items = menu.chapters.flatMap((c) => c.sections.flatMap((s) => s.items)).filter((i) => i.name.startsWith('Mini cannoli'));
+    trays.hidden = !items.length;
     trays.innerHTML = items.map((i) => `<article class="tray">
       <p class="tray-price">${esc(price(i.price))}</p>
-      <h3 class="tray-name">${esc(i.label)}</h3>
+      <h3 class="tray-name">${esc(i.label.replace(/^Mini cannoli,\s*/i, ''))}</h3>
       ${i.desc ? `<p class="tray-desc">${esc(i.desc)}</p>` : ''}
     </article>`).join('');
   } catch { trays.hidden = true; }
 
-  try {
+  const next = document.querySelector('[data-events="next"]');
+  if (next) try {
     const { events } = await getJson('data/events.json');
-    const list = document.querySelector('[data-events]');
-    if (!events.length) return;
-    list.innerHTML = events.map((e) => `<li class="event"><time datetime="${esc(e.date)}">${esc(new Date(`${e.date}T12:00`).toLocaleDateString(locale, { day: 'numeric', month: 'long' }))}</time><h3>${esc(e.title)}</h3><p>${esc(e.text)}</p></li>`).join('');
-    list.hidden = false;
-  } catch { /* no events file: nothing to announce */ }
-}
-
-// The ticker under the story: a few real dishes with their prices, looping.
-const TICKER = ['Margherita', 'Crudo', 'Mortadella pistacchio e burrata', 'Cannolo sicilian', 'Tiramisù autentic', 'Hugo', 'Espresso', 'Limonadă siciliană', 'Lasagna alla bolognese'];
-export async function initTicker() {
-  const track = document.querySelector('[data-ticker]');
-  try {
-    const menu = await getMenu();
-    const all = new Map(menu.chapters.flatMap((c) => c.sections.flatMap((s) => s.items)).map((i) => [i.name, i]));
-    const run = TICKER.filter((n) => all.has(n)).map((n) => `<span class="tick">${esc(all.get(n).label)} <b>${esc(price(all.get(n).price))}</b></span>`).join('');
-    track.innerHTML = `<div class="ticker-run">${run}</div><div class="ticker-run">${run}</div>`;
-  } catch { track.closest('.ticker').hidden = true; }
+    const how = { t, locale, asset: assetUrl };
+    next.innerHTML = eventsHtml(upcoming(events, today()), how);
+    document.querySelector('[data-events="past"]').innerHTML = pastHtml(past(events, today()), how);
+  } catch { /* the events the build wrote stay */ }
 }

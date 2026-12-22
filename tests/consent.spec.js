@@ -17,9 +17,9 @@ test.describe('cookie banner on the home page', () => {
     await expect(banner).toBeVisible();
     await expect(banner.getByRole('button', { name: 'Acceptă toate' })).toBeVisible();
     await expect(banner.getByRole('button', { name: 'Refuză toate' })).toBeVisible();
-    await expect(banner.getByRole('link', { name: 'Politica de cookies' })).toHaveAttribute('href', 'politica-de-cookies.html');
+    expect(await banner.getByRole('link', { name: 'Politica de cookies' }).evaluate((a) => new URL(a.href).pathname)).toBe('/politica-de-cookies.html');
 
-    await page.locator('#contact').scrollIntoViewIfNeeded();
+    await page.locator('footer').scrollIntoViewIfNeeded();
     expect(google).toEqual([]);
 
     await banner.getByRole('button', { name: 'Refuză toate' }).click();
@@ -43,7 +43,7 @@ test.describe('cookie banner on the home page', () => {
   test('the footer reopens the choice so a visitor can change it', async ({ page }) => {
     await page.goto('/');
     await page.locator('[data-consent-banner]').getByRole('button', { name: 'Acceptă toate' }).click();
-    await page.locator('#contact').getByRole('button', { name: 'Preferințe cookies' }).click();
+    await page.locator('footer').getByRole('button', { name: 'Preferințe cookies' }).click();
     await expect(page.locator('[data-consent-dialog]')).toBeVisible();
   });
 });

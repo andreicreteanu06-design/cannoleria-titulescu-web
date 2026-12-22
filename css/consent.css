@@ -17,6 +17,9 @@
   gap: var(--space-m);
 }
 .consent-banner[hidden] { display: none; }
+/* The banner sits in each page's HTML so it paints with the page. Without scripts its buttons would do nothing, so it stays away;
+   a stored choice (read by the one-line script in <head>) keeps it away before js/consent.js takes over. */
+html:not(.js) .consent-banner, .consent-set .consent-banner { display: none; }
 
 @media (min-width: 52rem) {
   .consent-banner {

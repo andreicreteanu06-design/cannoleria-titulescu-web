@@ -17,7 +17,12 @@ function collectErrors(page) {
   return errors;
 }
 
-// Scrolls to a fraction of the pinned hero range and waits until the video has finished seeking there.
+// The film is drawn from still frames; the canvas says which one it shows and how many have loaded.
+const allFrames = (page) => page.waitForFunction(() => {
+  const c = document.querySelector('#hero .hero-frames');
+  return Number(c.dataset.loaded) === Number(c.dataset.count);
+}, null, { timeout: 60_000 });
+// Scrolls to a fraction of the pinned hero range and returns the film second on screen.
 async function scrubTo(page, fraction) {
   await page.evaluate((f) => {
     const spacer = document.querySelector('#hero').parentElement;
@@ -25,20 +30,27 @@ async function scrubTo(page, fraction) {
     window.scrollTo(0, spacer.offsetTop + range * f);
   }, fraction);
   await page.waitForTimeout(1200);
-  await page.waitForFunction(() => !document.querySelector('#hero video').seeking);
-  return page.evaluate(() => document.querySelector('#hero video').currentTime);
+  return page.evaluate(() => {
+    const c = document.querySelector('#hero .hero-frames');
+    return (Number(c.dataset.frame) / (Number(c.dataset.count) - 1)) * 10;
+  });
 }
 
 test.describe('hero markup', () => {
   test.beforeEach(({}, info) => test.skip(info.project.name !== 'desktop', 'desktop only'));
-  test('ships the poster at once and defers the video bytes', async ({ request }) => {
+  test('ships the poster at once; the film frames come after the page', async ({ page, request }) => {
     const html = await (await request.get('/')).text();
-    const video = html.match(/<video[^>]*>/)[0];
-    expect(video).toContain('poster="assets/img/hero-poster-start.webp"');
-    expect(video).toContain('preload="none"');
-    expect(video).toMatch(/muted/);
-    expect(video).toMatch(/playsinline/);
-    expect(video).not.toMatch(/\ssrc=/);
+    expect(html).toMatch(/<img class="hero-poster" src="assets\/img\/hero-poster-start\.webp"[^>]*fetchpriority="high"/);
+    expect(html).toMatch(/<source media="\(max-aspect-ratio: 1\/1\)" srcset="assets\/img\/hero-frames\/m\/000\.webp">/); // a tall screen opens on the film's own first frame, not on a stretched slice of the wide one
+    expect(html).not.toMatch(/<video/);
+    await page.goto('/');
+    await expect.poll(() => page.evaluate(() => performance.getEntriesByType('resource').filter((r) => /hero-frames/.test(r.name)).length)).toBeGreaterThan(0);
+    // every frame request starts once the page has finished loading
+    const { loaded, first } = await page.evaluate(() => ({
+      loaded: performance.getEntriesByType('navigation')[0].loadEventStart,
+      first: Math.min(...performance.getEntriesByType('resource').filter((r) => /hero-frames/.test(r.name)).map((r) => r.startTime)),
+    }));
+    expect(first).toBeGreaterThanOrEqual(loaded);
   });
 });
 
@@ -54,14 +66,14 @@ test.describe('desktop', () => {
     for (const label of ['Acasă', 'Povestea', 'Meniu', 'Evenimente', 'Galerie', 'Contact']) {
       await expect(nav.getByRole('link', { name: label, exact: true })).toBeVisible();
     }
-    await expect(page.getByRole('link', { name: 'Prenota un tavolo' }).first()).toHaveAttribute('href', '#rezervare');
+    await expect(page.getByRole('link', { name: 'Prenota un tavolo' }).first()).toHaveAttribute('href', './#rezervare');
     await expect(page.getByText(/scroll to discover/i)).toBeVisible();
     expect(errors).toEqual([]);
   });
 
-  test('scrubs the video forwards and backwards with the scroll', async ({ page }) => {
+  test('scrubs the film forwards and backwards with the scroll', async ({ page }) => {
     await page.goto('/');
-    await page.waitForFunction(() => document.querySelector('#hero video').readyState >= 1, null, { timeout: 30_000 });
+    await allFrames(page);
     const mid = await scrubTo(page, 0.5);
     expect(mid).toBeGreaterThan(4.3);
     expect(mid).toBeLessThan(6.5);
@@ -70,9 +82,9 @@ test.describe('desktop', () => {
     expect(back).toBeGreaterThan(0.4);
   });
 
-  test('keeps the stage caption and progress in step with the video', async ({ page }) => {
+  test('keeps the stage caption and progress in step with the film', async ({ page }) => {
     await page.goto('/');
-    await page.waitForFunction(() => document.querySelector('#hero video').readyState >= 1, null, { timeout: 30_000 });
+    await allFrames(page);
     for (const f of [0.05, 0.25, 0.5, 0.8]) {
       const t = await scrubTo(page, f);
       const current = page.locator('#hero [aria-current="step"]');
@@ -83,19 +95,19 @@ test.describe('desktop', () => {
 
   test('ends on the menu CTA, which leads to the menu', async ({ page }) => {
     await page.goto('/');
-    await page.waitForFunction(() => document.querySelector('#hero video').readyState >= 1, null, { timeout: 30_000 });
     await scrubTo(page, 0.99);
     const cta = page.getByRole('link', { name: 'Scopri il menù' });
     await expect(cta).toBeVisible();
-    await expect(cta).toHaveAttribute('href', '#meniu');
+    await expect(cta).toHaveAttribute('href', 'meniu');
     await cta.click();
-    await expect(page.locator('#meniu')).toBeInViewport();
+    await expect(page).toHaveURL(/\/meniu$/);
+    await expect(page.locator('#meniu h1')).toBeInViewport();
   });
 
   test('lets the visitor skip the animation from the first screen', async ({ page }) => {
     await page.goto('/');
     await page.getByRole('navigation', { name: 'Principală' }).getByRole('link', { name: 'Meniu', exact: true }).click();
-    await expect(page.locator('#meniu')).toBeInViewport();
+    await expect(page).toHaveURL(/\/meniu$/);
   });
 
   test('puts the skip link first in the tab order', async ({ page }) => {
@@ -108,15 +120,16 @@ test.describe('desktop', () => {
 test.describe('mobile', () => {
   test.beforeEach(({}, info) => test.skip(info.project.name !== 'mobile', 'mobile only'));
 
-  test('plays the film in place without pinning the page', async ({ page }) => {
+  test('scrubs the film with the scroll on a phone too, from tall frames', async ({ page }) => {
     const errors = collectErrors(page);
     await page.goto('/');
-    await expect(page.locator('.pin-spacer')).toHaveCount(0);
-    const box = await page.locator('#hero').boundingBox();
-    expect(box.height).toBeLessThanOrEqual(844 + 1);
-    await page.waitForFunction(() => document.querySelector('#hero video').currentTime > 0.5, null, { timeout: 30_000 });
-    const t = await page.evaluate(() => document.querySelector('#hero video').currentTime);
-    await expect(page.locator('#hero [aria-current="step"]')).toContainText(stageAt(t));
+    await expect(page.locator('.pin-spacer')).toHaveCount(1);
+    await allFrames(page);
+    expect(await page.locator('#hero .hero-frames').getAttribute('data-count')).toBe('120');
+    const mid = await scrubTo(page, 0.5);
+    expect(mid).toBeGreaterThan(4.3);
+    expect(mid).toBeLessThan(6.5);
+    await expect(page.locator('#hero [aria-current="step"]')).toContainText(stageAt(mid));
     expect(errors).toEqual([]);
   });
 
@@ -141,7 +154,7 @@ test.describe('mobile', () => {
     await expect(toggle).toHaveAttribute('aria-expanded', 'true');
     const menu = page.locator('#site-menu');
     await expect(menu.getByRole('link', { name: 'Povestea', exact: true })).toBeVisible();
-    await expect(menu.getByRole('link', { name: 'Prenota un tavolo' })).toHaveAttribute('href', '#rezervare');
+    await expect(menu.getByRole('link', { name: 'Prenota un tavolo' })).toHaveAttribute('href', './#rezervare');
     await page.keyboard.press('Escape');
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
     await expect(toggle).toBeFocused();
@@ -152,12 +165,30 @@ test.describe('reduced motion', () => {
   test.beforeEach(({}, info) => test.skip(info.project.name !== 'reduced-motion', 'reduced motion only'));
 
   test('shows a still hero with every line readable and nothing pinned', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 }); // tall, where the opening has a picture of its own
     await page.goto('/');
     await expect(page.locator('.pin-spacer')).toHaveCount(0);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Scopri il menù' })).toBeVisible();
     for (const s of STAGES) await expect(page.locator('#hero').getByText(s.name).first()).toBeVisible();
-    await page.waitForTimeout(1500);
-    expect(await page.evaluate(() => document.querySelector('#hero video').paused)).toBe(true);
+    await expect.poll(() => page.locator('#hero .hero-poster').evaluate((i) => i.currentSrc)).toMatch(/hero-poster-end\.webp$/);
+    await expect(page.locator('#hero .hero-frames')).not.toHaveAttribute('data-frame', /./);
   });
+});
+
+test('offers a table between the address and the hours, until the closing buttons take over', async ({ page }, info) => {
+  await page.goto('/');
+  const meta = page.locator('#hero [data-hero-meta]');
+  const book = meta.getByRole('link', { name: 'Rezervă o masă' });
+  await expect(book).toBeVisible();
+  await expect(book).toHaveAttribute('href', './#rezervare');
+  const order = await meta.evaluate((m) => [...m.children].map((c) => c.querySelector('.address-link') ? 'address' : /Luni/.test(c.textContent) ? 'hours' : c.matches('a') ? 'book' : 'other'));
+  expect(order.indexOf('book')).toBe(order.indexOf('address') + 1);
+  expect(order.indexOf('hours')).toBe(order.indexOf('book') + 1);
+  const [a, b, h] = await Promise.all(['.address-link', 'a.btn', 'p:nth-of-type(2)'].map((s) => meta.locator(s).first().boundingBox()));
+  for (const box of [a, b, h]) expect(box.x + box.width).toBeLessThanOrEqual(info.project.use.viewport.width);
+  if (info.project.name === 'reduced-motion') return; // the still hero keeps it on screen
+  await scrubTo(page, 0.99);
+  await expect(book).toBeHidden();
+  await expect(page.getByRole('link', { name: 'Scopri il menù' })).toBeVisible();
 });

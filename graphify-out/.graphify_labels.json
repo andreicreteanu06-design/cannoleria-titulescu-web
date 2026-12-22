@@ -1,1 +1,13 @@
-{"0": "Site assistant and menu answers (assistant.js)", "1": "Favourites tests and vendor script", "2": "Start-up, language and legal-page translations (main.js, i18n.js, legal.js)", "3": "Table planner, calendar and closed days (planner.js)", "4": "Cookie consent and 6-month renewal (consent.js)", "5": "Config, menu data and hero (config.js, data.js, hero.js)", "6": "npm package and dependencies", "7": "Third-party integrations behind consent (integrations.js)", "8": "Product brief (PRODUCT.md)", "9": "Open now and holiday closures (open-now.js)", "10": "Playwright config and assistant tests", "11": "3D menu book tests (menu.spec.js)", "12": "Section tests (sections.spec.js)", "13": "Legal and open-now tests", "14": "Agent guide (AGENTS.md)", "15": "Hero tests (hero.spec.js)", "16": "Translation tests (i18n.spec.js)"}
+{
+  "1": "Favourites tests and vendor script",
+  "2": "Start-up, language and legal-page translations (main.js, i18n.js, legal.js)",
+  "3": "Table planner, calendar and closed days (planner.js)",
+  "4": "Cookie consent and 6-month renewal (consent.js)",
+  "6": "npm package and dependencies",
+  "7": "Third-party integrations behind consent (integrations.js)",
+  "8": "Product brief (PRODUCT.md)",
+  "13": "Legal and open-now tests",
+  "14": "Agent guide (AGENTS.md)",
+  "15": "Hero tests (hero.spec.js)",
+  "16": "Translation tests (i18n.spec.js)"
+}

@@ -2,10 +2,12 @@
   "name": "cannoleria-titulescu-web",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "description": "Cannoleria Titulescu website: static HTML, CSS and vanilla JS with GSAP.",
   "scripts": {
     "dev": "serve -l 4173 .",
     "build": "node scripts/build.mjs",
+    "build:live": "node scripts/build.mjs --live",
     "vendor": "node scripts/vendor.mjs",
     "test": "playwright test"
   },
@@ -16,6 +18,7 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",
+    "esbuild": "^0.28.2",
     "serve": "^14.2.8"
   }
 }

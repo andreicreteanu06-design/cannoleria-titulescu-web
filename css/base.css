@@ -31,6 +31,11 @@ button { font: inherit; color: inherit; }
   outline-offset: 3px;
   border-radius: 2px;
 }
+/* A filled button with dark text would draw a dark ring on the dark page; there the ring is cream,
+   on a light ground the button's own text colour already reads (WCAG 1.4.11, 3:1). */
+:root { --ring: var(--cream); }
+.on-light, .menu, .assist { --ring: currentColor; }
+:is(.btn-primary, .btn-light, .btn-whatsapp, .consent-btn-equal):focus-visible { outline-color: var(--ring); }
 
 @media (prefers-reduced-motion: no-preference) {
   html:focus-within { scroll-behavior: smooth; }
@@ -122,9 +127,10 @@ button { font: inherit; color: inherit; }
   .btn-glow:hover::before { opacity: 1; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .btn-glow { animation: glow-ring 2.8s var(--ease-out) infinite; }
-  .btn-glow::before { animation: glow-breathe 2.8s var(--ease-in-out) infinite; }
-  .btn-glow::after { animation: glow-sheen 4.6s var(--ease-in-out) infinite; }
+  /* Two pulses and one sheen on arrival, then the button rests: motion past 5 s would need a pause control (WCAG 2.2.2). */
+  .btn-glow { animation: glow-ring 2.4s var(--ease-out) 2; }
+  .btn-glow::before { animation: glow-breathe 2.4s var(--ease-in-out) 2; }
+  .btn-glow::after { animation: glow-sheen 4.6s var(--ease-in-out) 1; }
 }
 @keyframes glow-breathe { 0%, 100% { opacity: 0.4; scale: 0.92; } 50% { opacity: 1; scale: 1.14; } }
 @keyframes glow-ring { 0% { box-shadow: 0 0 0 0 var(--ring); } 70%, 100% { box-shadow: 0 0 0 0.9rem transparent; } }

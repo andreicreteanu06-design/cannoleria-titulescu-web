@@ -1,11 +1,11 @@
-import { whatsappUrl, assetUrl } from './config.js';
+import { whatsappUrl, assetUrl, WA_ICON } from './config.js';
 import { t } from './i18n.js';
 import { getMenu } from './data.js';
 
 // The menu as a book: a cover, a contents page, the printed menu paginated to the paper size, a back cover.
 // Wide screens show two pages side by side; phones show one page and turn it toward the reader.
 
-// The data will come from a spreadsheet later, so every value is escaped before it meets the page.
+// The data comes from the restaurant's spreadsheet, so every value is escaped before it meets the page.
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const EPS = 0.1; // px of depth between stacked leaves, so flat pages never fight for the same plane
 const SINGLE = '(max-width: 39.99rem)';
@@ -21,16 +21,16 @@ const dish = (i) => `<div class="dish">
 function blocks(menu) {
   const out = [];
   for (const c of menu.chapters) {
-    out.push({ start: c.id, keep: true, html: `<h3 class="chapter-title">${esc(c.name)}</h3>` });
+    out.push({ start: c.id, keep: true, html: `<h2 class="chapter-title">${esc(c.name)}</h2>` });
     for (const s of c.sections) {
       if (s.title !== c.name) {
-        out.push({ keep: true, html: `<h4 class="sect-title">${esc(s.title)}</h4>${s.lead ? `<p class="sect-lead">${esc(s.lead)}</p>` : ''}` });
+        out.push({ keep: true, html: `<h3 class="sect-title">${esc(s.title)}</h3>` });
       }
       for (const i of s.items) out.push({ html: dish(i) });
     }
   }
   const a = menu.allergens;
-  out.push({ start: 'alergeni', keep: true, html: `<h3 class="chapter-title">${esc(t('Alergeni'))}</h3>` });
+  out.push({ start: 'alergeni', keep: true, html: `<h2 class="chapter-title">${esc(t('Alergeni'))}</h2>` });
   out.push({ keep: true, html: `<p class="allergen-intro">${esc(a.intro)}</p>` });
   a.groups.forEach((g, n) => out.push({ html: `<p class="allergen"><span class="allergen-n">${n + 1}</span>${esc(g)}</p>` }));
   out.push({ html: `<p class="allergen-notice">${esc(a.notice)}</p>` });
@@ -38,12 +38,15 @@ function blocks(menu) {
 }
 
 // Fill a probe page block by block; when one spills, it moves to a fresh page with any heading tied to it.
-function paginate(probe, list) {
+// Measuring is slow on a phone, so it stops for a breath every few milliseconds.
+async function paginate(probe, list) {
   const pages = [];
   let cur = [];
+  let since = performance.now();
   const fits = () => probe.scrollHeight <= probe.clientHeight;
   const flush = () => { if (cur.length) pages.push(cur); cur = []; probe.innerHTML = ''; };
   for (const b of list) {
+    if (performance.now() - since > 12) { await new Promise((r) => { setTimeout(r); }); since = performance.now(); }
     if (b.start) flush();
     probe.insertAdjacentHTML('beforeend', b.html);
     cur.push(b);
@@ -74,7 +77,7 @@ export async function initMenu() {
   try {
     menu = await getMenu();
   } catch {
-    stage.innerHTML = `<p class="menu-error">${esc(t('Meniul nu s-a încărcat. Reîncarcă pagina sau'))} <a class="link-quiet" data-whatsapp href="${whatsappUrl()}">${esc(t('întreabă-ne pe WhatsApp'))}</a>.</p>`;
+    stage.innerHTML = `<p class="menu-error">${esc(t('Meniul nu s-a încărcat. Reîncarcă pagina sau'))} <a class="btn btn-whatsapp" data-whatsapp href="${whatsappUrl()}">${WA_ICON}${esc(t('întreabă-ne pe WhatsApp'))}</a>.</p>`;
     return;
   }
   // Measure with the faces the pages are set in, including the Romanian letters from the extended subsets.
@@ -103,12 +106,15 @@ export async function initMenu() {
 
   const max = () => (single.matches ? leaves.length - 1 : leaves.length);
 
-  function build() {
+  let run = 0;
+  async function build() {
+    const mine = ++run;
     const isSingle = single.matches;
     book.dataset.mode = stage.dataset.mode = isSingle ? 'single' : 'spread';
-    book.innerHTML = '<div class="leaf" aria-hidden="true" style="visibility:hidden"><div class="face page" data-probe></div></div>';
-    const pages = paginate(book.querySelector('[data-probe]'), blocks(menu));
+    book.insertAdjacentHTML('beforeend', '<div class="leaf" aria-hidden="true" style="visibility:hidden"><div class="face page" data-probe></div></div>');
     size = `${book.offsetWidth}x${book.offsetHeight}`;
+    const pages = await paginate(book.lastElementChild.firstElementChild, blocks(menu));
+    if (mine !== run) return; // the paper changed size meanwhile: a newer build is on its way
 
     // Face 0 is the cover, face 1 the contents; chapter n starts on face 2 + its first page.
     faces = [{ kind: 'cover' }, { kind: 'toc' }];
@@ -128,7 +134,7 @@ export async function initMenu() {
       if (f.kind === 'cover') return `<div class="${base} cover" data-page="cover">${coverHtml()}</div>`;
       if (f.kind === 'back') return `<div class="${base} cover cover-back" data-page="back">${backHtml()}</div>`;
       if (f.kind === 'blank') return `<div class="${base} page" data-page="blank"></div>`;
-      const body = f.kind === 'toc' ? `<h3 class="chapter-title">${esc(t('Cuprins'))}</h3><ol class="toc" role="list">${toc}</ol>` : f.html;
+      const body = f.kind === 'toc' ? `<h2 class="chapter-title">${esc(t('Cuprins'))}</h2><ol class="toc" role="list">${toc}</ol>` : f.html;
       return `<div class="${base} page${f.kind === 'toc' ? ' page-toc' : ''}" data-page="${n}">${body}<span class="folio" aria-hidden="true">${n}</span></div>`;
     };
     const pairs = isSingle
@@ -150,6 +156,7 @@ export async function initMenu() {
       const turned = j < k;
       if (turned !== leaf.classList.contains('is-turned')) moving.push(leaf);
       leaf.classList.toggle('is-turned', turned);
+      leaf.classList.toggle('is-left', single.matches && j === k - 1); // on a phone the page before stays in view at the edge
       leaf.style.transform = turned ? `rotateY(-180deg) translateZ(${-(j + 1) * EPS}px)` : `rotateY(0deg) translateZ(${(n - j) * EPS}px)`;
       leaf.style.zIndex = turned ? j + 1 : n - j;
     });
@@ -181,7 +188,12 @@ export async function initMenu() {
   const toFace = (f) => show(single.matches ? f : Math.ceil(f / 2));
 
   // The recommender asks for a chapter; the book opens there.
-  document.addEventListener('menu:goto', (e) => { if (e.detail.chapter in chapterFace) toFace(chapterFace[e.detail.chapter]); });
+  // A dish name opens the page that prints it; otherwise the chapter's first page.
+  document.addEventListener('menu:goto', (e) => {
+    const page = e.detail.dish ? faces.findIndex((f) => f.html?.includes(`>${esc(e.detail.dish)}<`)) : -1;
+    if (page > 0) toFace(page);
+    else if (e.detail.chapter in chapterFace) toFace(chapterFace[e.detail.chapter]);
+  });
   prevBtn.addEventListener('click', () => go(-1));
   nextBtn.addEventListener('click', () => go(1));
   stage.querySelector('[data-book-contents]').addEventListener('click', () => toFace(1));
@@ -194,13 +206,14 @@ export async function initMenu() {
   // A tap on a page turns it: the right page forward, the left page back. A sideways drag does the same.
   let down = null;
   let swiped = false;
-  book.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY }; swiped = false; });
+  book.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY, t: e.timeStamp }; swiped = false; });
   book.addEventListener('pointerup', (e) => {
     if (!down) return;
     const dx = e.clientX - down.x;
     const dy = e.clientY - down.y;
+    const flick = Math.abs(dx) > 16 && Math.abs(dx) / Math.max(e.timeStamp - down.t, 1) > 0.2; // short but fast (px/ms): a throw, not a tap
     down = null;
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { swiped = true; go(dx < 0 ? 1 : -1); }
+    if ((Math.abs(dx) > 40 || flick) && Math.abs(dx) > Math.abs(dy)) { swiped = true; go(dx < 0 ? 1 : -1); }
   });
   book.addEventListener('click', (e) => {
     if (swiped) { swiped = false; return; }
@@ -214,7 +227,7 @@ export async function initMenu() {
     else go(face.classList.contains('face-back') ? -1 : 1);
   });
 
-  build();
+  await build();
   single.addEventListener('change', build);
   // The paper follows the viewport; a new size means a new pagination.
   new ResizeObserver(() => { if (`${book.offsetWidth}x${book.offsetHeight}` !== size) build(); }).observe(book);

@@ -1,4 +1,4 @@
 {
-  "note": "Serile speciale anunțate de restaurant. Gol până când restaurantul trimite un eveniment real: {date: 'AAAA-LL-ZZ', title, text}.",
+  "note": "Evenimentele din pagina Evenimente. Model: { \"title\": \"Serata carbonara\", \"text\": \"O propoziție despre seară.\", \"date\": \"2027-01-15\", \"time\": \"19:00\", \"page\": \"serata-carbonara\", \"image\": \"assets/img/evenimente/carbonara.webp\" }. Obligatorii: title (în italiană) și text. Fără date, afișul spune 'Data urmează'. page: adresa paginii dedicate; pune butonul 'Detalii și rezervări'. image: o poză reală. După ce trece ziua, evenimentul se mută singur la Evenimente trecute.",
   "events": []
 }

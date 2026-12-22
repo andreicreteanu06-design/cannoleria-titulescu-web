@@ -32,24 +32,34 @@ test.describe('favourites carousel', () => {
 
   test('gives each table its own green column', async ({ page }) => {
     await page.goto('/');
+    await expect(page.locator('#preferate [data-fav-column]')).toHaveCount(5);
     const greens = await page.locator('#preferate [data-fav-column]').evaluateAll((els) => els.map((e) => getComputedStyle(e).backgroundColor));
     expect(greens).toHaveLength(5);
     expect(new Set(greens).size).toBe(5);
     for (const c of greens) { const [r, g, b] = c.match(/\d+/g).map(Number); expect(g, c).toBeGreaterThan(r); expect(g, c).toBeGreaterThan(b); }
   });
 
-  test('shows three dishes under the lights and turns on its own', async ({ page }) => {
+  test('shows three dishes in front of the rays and turns on its own', async ({ page }) => {
     await page.goto('/');
-    await page.locator('#preferate').scrollIntoViewIfNeeded();
+    await page.locator('#preferate .favs-stage').scrollIntoViewIfNeeded();
+    await expect(page.locator('#preferate .fav.is-current')).toHaveCount(1);
     const lit = await page.locator('#preferate [data-fav]').evaluateAll((els) => els.filter((e) => +getComputedStyle(e).opacity > 0.5).length);
     expect(lit).toBe(3);
-    await expect(page.locator('#preferate [data-spot]')).toHaveCount(3);
+    await expect(page.locator('#preferate .favs-burst')).toBeVisible();
     // one dish every three seconds: time two turns in a row
     const turnAfter = async () => { const from = await current(page); const t = Date.now(); await expect.poll(() => current(page), { timeout: 6000, intervals: [100] }).not.toBe(from); return Date.now() - t; };
     await turnAfter();
     const gap = await turnAfter();
     expect(gap).toBeGreaterThan(2500);
     expect(gap).toBeLessThan(3600);
+    // a mouse resting on the dishes, a click or the arrows must not stop it: the pause button does that
+    await page.locator('#preferate .fav.is-current').hover();
+    await turnAfter();
+    expect(await turnAfter()).toBeLessThan(3600);
+    await page.locator('#preferate .fav.is-current .fav-shot').click();
+    await page.locator('#preferate').getByRole('button', { name: 'Preparatul următor' }).click();
+    await turnAfter();
+    expect(await turnAfter()).toBeLessThan(3600);
   });
 
   test('can be turned by hand and paused', async ({ page }) => {

@@ -5,6 +5,8 @@ import { t } from './i18n.js';
 
 export const CONSENT_STORAGE_KEY = 'cannoleria_consent_v1';
 export const CONSENT_VERSION = 1;
+// Beside the site root, so /en/ and /it/ link to the one policy page.
+const POLICY_URL = new URL('../politica-de-cookies.html', import.meta.url).href;
 // How long a choice holds before the banner asks again (politica-de-confidentialitate.html, section 7, says 6 months).
 export const CONSENT_MAX_AGE_DAYS = 182;
 export const CONSENT_CATEGORIES = ['necessary', 'preferences', 'analytics', 'marketing'];
@@ -142,8 +144,17 @@ export function createConsentManager(options = {}) {
     return () => listeners.delete(fn);
   }
 
+  // While the banner is up, a focused control scrolls clear of its band, and the footer grows by the band
+  // so the last links can rise above it (WCAG 2.4.11).
+  const padForBanner = () => {
+    const band = bannerEl && !bannerEl.hidden ? `${innerHeight - bannerEl.getBoundingClientRect().top + 8}px` : '';
+    document.documentElement.style.scrollPaddingBottom = band;
+    document.documentElement.style.setProperty('--consent-band', band || '0px');
+  };
+
   function syncUi() {
     if (bannerEl) bannerEl.hidden = state.decided;
+    padForBanner();
     if (dialogEl) {
       for (const cat of ['preferences', 'analytics', 'marketing']) {
         const input = dialogEl.querySelector(`input[data-consent-cat="${cat}"]`);
@@ -152,23 +163,10 @@ export function createConsentManager(options = {}) {
     }
   }
 
-  function buildBanner() {
-    const el = document.createElement('section');
-    el.className = 'consent-banner';
-    el.setAttribute('role', 'region');
-    el.setAttribute('aria-label', t('Preferințe de confidențialitate'));
-    el.dataset.consentBanner = '';
-    el.hidden = state.decided;
-    el.innerHTML = `
-      <div>
-        <p class="consent-banner-title">${t('Preferințe privind cookies și serviciile externe')}</p>
-        <p class="consent-banner-text">${t('Folosim stocare strict necesară pentru funcționarea site-ului și a limbii alese. Serviciile opționale (hărți externe, analiză, marketing) se activează doar cu acordul tău.')} <a href="${options.policyUrl || 'politica-de-cookies.html'}">${t('Politica de cookies')}</a></p>
-      </div>
-      <div class="consent-actions">
-        <button type="button" class="btn consent-btn-equal" data-consent-accept>${t('Acceptă toate')}</button>
-        <button type="button" class="btn consent-btn-equal" data-consent-reject>${t('Refuză toate')}</button>
-        <button type="button" class="btn consent-btn-custom" data-consent-open>${t('Personalizează')}</button>
-      </div>`;
+  // The banner is written into each page, so it paints with the page instead of after the scripts; this wires its buttons.
+  function adoptBanner() {
+    const el = document.querySelector('[data-consent-banner]');
+    if (!el) return null;
     el.querySelector('[data-consent-accept]').addEventListener('click', () => acceptAll());
     el.querySelector('[data-consent-reject]').addEventListener('click', () => rejectAll());
     el.querySelector('[data-consent-open]').addEventListener('click', () => openPreferences());
@@ -212,7 +210,7 @@ export function createConsentManager(options = {}) {
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
           </button>
         </div>
-        <p class="consent-dialog-intro">${t('Alege ce categorii de servicii opționale permiți. Îți poți modifica sau retrage acordul oricând din linkul Preferințe cookies.')} <a href="${options.policyUrl || 'politica-de-cookies.html'}">${t('Vezi Politica de cookies')}</a></p>
+        <p class="consent-dialog-intro">${t('Alege ce categorii de servicii opționale permiți. Îți poți modifica sau retrage acordul oricând din linkul Preferințe cookies.')} <a href="${options.policyUrl || POLICY_URL}">${t('Vezi Politica de cookies')}</a></p>
         <div class="consent-cats">
           ${cats.map((c) => `
             <div class="consent-cat">
@@ -256,8 +254,9 @@ export function createConsentManager(options = {}) {
 
   function mount({ showBanner = false } = {}) {
     if (showBanner && !bannerEl) {
-      bannerEl = buildBanner();
-      document.body.append(bannerEl);
+      bannerEl = adoptBanner();
+      document.documentElement.classList.remove('consent-set'); // the head's quick guess steps aside: from here `hidden` decides
+      if (bannerEl) new ResizeObserver(padForBanner).observe(bannerEl);
     }
     ensureDialog();
     for (const btn of document.querySelectorAll('[data-open-consent]')) {
@@ -275,6 +274,7 @@ export function createConsentManager(options = {}) {
     bannerEl?.remove();
     dialogEl?.remove();
     bannerEl = null;
+    padForBanner();
     dialogEl = null;
     listeners.clear();
   }

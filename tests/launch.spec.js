@@ -1,7 +1,10 @@
 import { test, expect } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 
 const only = (name) => ({}, info) => test.skip(info.project.name !== name, `${name} only`);
 const SITE = 'https://cannoleriatitulescu.ro/';
+const SLUGS = ['', 'povestea', 'meniu', 'evenimente', 'galerie', 'contact'];
+const LOCS = SLUGS.flatMap((s) => ['', 'en/', 'it/'].map((l) => `${SITE}${l}${s}`));
 const LEGAL = ['informatii-juridice.html', 'politica-de-confidentialitate.html', 'politica-de-cookies.html', 'termeni-si-conditii.html', 'politica-de-rezervari.html', 'accesibilitate.html'];
 
 test.describe('ready to publish', () => {
@@ -16,19 +19,20 @@ test.describe('ready to publish', () => {
     expect(text).toContain(`Sitemap: ${SITE}sitemap.xml`);
   });
 
-  test('the sitemap lists the home page in its three languages; the legal pages stay out while they are noindex', async ({ request }) => {
-    const xml = await (await request.get('/sitemap.xml')).text();
+  test('the sitemap lists every page in its three languages; the legal pages stay out while they are noindex', async ({ request }) => {
+    const xml = readFileSync('dist/sitemap.xml', 'utf8');
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-    expect(locs).toEqual([SITE, `${SITE}?lang=en`, `${SITE}?lang=it`]);
-    expect(xml.match(/hreflang="x-default"/g)).toHaveLength(3); // every language entry lists all the others
+    expect(locs).toEqual(LOCS);
+    expect(xml.match(/hreflang="x-default"/g)).toHaveLength(LOCS.length); // every language entry lists all the others
     for (const f of LEGAL) {
       const noindex = /<meta name="robots" content="noindex/.test(await (await request.get(`/${f}`)).text());
       expect(noindex || xml.includes(SITE + f), `${f}: either noindex or in the sitemap`).toBe(true);
     }
-    for (const [lang, href] of [['ro', SITE], ['en', `${SITE}?lang=en`], ['it', `${SITE}?lang=it`], ['x-default', SITE]]) {
+    for (const [lang, href] of [['ro', SITE], ['en', `${SITE}en/`], ['it', `${SITE}it/`], ['x-default', SITE]]) {
       expect(xml).toContain(`hreflang="${lang}" href="${href}"`);
     }
-    for (const loc of locs) expect((await request.get(loc.replace(SITE, "/"))).ok()).toBe(true);
+    // /en/ and /it/ are written by the build, so only the published folder has them
+    for (const loc of locs.filter((l) => process.env.SITE_DIR === 'dist' || !/\/(en|it)\//.test(l))) expect((await request.get(loc.replace(SITE, "/"))).ok()).toBe(true);
   });
 
   test('a missing address gets a 404 page that leads home', async ({ page }) => {

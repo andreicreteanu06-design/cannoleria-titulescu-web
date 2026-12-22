@@ -1,11 +1,11 @@
 import { MENU_URL } from './config.js';
-import { t } from './i18n.js';
+import { t, lang } from './i18n.js';
 
-// One fetch per file, shared by the book, the recommender, the trays and the ticker.
+// One fetch per file, shared by the book, the recommender, and the trays.
 const cache = new Map();
 export function getJson(url) {
   if (!cache.has(url)) {
-    cache.set(url, fetch(url).then((r) => {
+    cache.set(url, fetch(new URL(`../${url}`, import.meta.url)).then((r) => { // beside js/, so en/ and it/ find it too
       if (!r.ok) throw new Error(`${url} ${r.status}`);
       return r.json();
     }));
@@ -21,9 +21,12 @@ export const getMenu = () => (menuCopy ??= getJson(MENU_URL).then((m) => ({
     name: t(c.name),
     sections: c.sections.map((s) => ({
       ...s,
+      key: s.title, // the Romanian title and ingredients stay beside the shown ones, for rules that read them
       title: t(s.title),
-      lead: s.lead && t(s.lead),
-      items: s.items.map((i) => ({ ...i, label: t(i.name), desc: i.desc && t(i.desc) })),
+      items: s.items.map((i) => { // a dish from the restaurant's Sheet brings its own translations
+        const own = i[lang] ?? {};
+        return { ...i, label: own.name || t(i.name), desc: i.desc && (own.desc || t(i.desc)), roDesc: i.desc };
+      }),
     })),
   })),
   allergens: m.allergens && { intro: t(m.allergens.intro), groups: m.allergens.groups.map((g) => t(g)), notice: t(m.allergens.notice) },
@@ -36,5 +39,5 @@ export function dishIndex(menu) {
   return out;
 }
 
-export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+export { esc } from './esc.js';
 export const price = (p) => `${p} lei`;

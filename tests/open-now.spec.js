@@ -24,7 +24,7 @@ test.describe('open now', () => {
   });
 
   test('knows the days Google Maps lists as closed', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/contact');
     const got = await page.evaluate(async () => {
       const { openStatus } = await import('/js/open-now.js');
       return ['2026-12-25T10:00:00Z', '2026-12-24T21:00:00Z'].map((iso) => openStatus(new Date(iso)));
@@ -47,7 +47,7 @@ test.describe('open now', () => {
 
   test('says it next to the hours in the contact section', async ({ page }) => {
     await page.clock.setFixedTime(new Date('2026-12-21T10:00:00Z'));
-    await page.goto('/');
+    await page.goto('/contact');
     await expect(page.locator('#contact [data-open-now]')).toHaveText('Deschis acum, până la 22:00');
   });
 });

@@ -10,7 +10,7 @@ function splitWords(el) {
 
 export function initMotion(gsap, ScrollTrigger) {
   const mm = gsap.matchMedia();
-  mm.add({ motion: '(prefers-reduced-motion: no-preference)', wide: '(min-width: 64rem)' }, ({ conditions: c }) => {
+  mm.add({ motion: '(prefers-reduced-motion: no-preference)' }, ({ conditions: c }) => {
     if (!c.motion) return;
     const once = (trigger, start = 'top 85%') => ({ trigger, start, once: true });
 
@@ -31,28 +31,13 @@ export function initMotion(gsap, ScrollTrigger) {
     // The neighbourhood line lights up word by word as it is read.
     for (const p of document.querySelectorAll('[data-highlight]')) {
       const words = splitWords(p);
-      gsap.fromTo(words, { opacity: 0.16 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: p, start: 'top 80%', end: 'bottom 50%', scrub: true } });
+      // unlit words still read at 3:1 (large text): the burgundy ink needs 55% of itself on the cream
+      gsap.fromTo(words, { opacity: 0.55 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: p, start: 'top 80%', end: 'bottom 50%', scrub: true } });
     }
 
     for (const g of document.querySelectorAll('[data-stagger]')) {
       const run = () => gsap.from(g.children, { y: 28, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.09, scrollTrigger: once(g) });
       g.children.length ? run() : g.addEventListener('filled', run, { once: true });
-    }
-
-    // Galerie: on wide screens the strip travels sideways while the section holds still.
-    if (c.wide) {
-      const section = document.getElementById('galerie');
-      const viewport = section.querySelector('[data-gallery]');
-      const track = viewport.firstElementChild;
-      const bar = section.querySelector('[data-gallery-progress]');
-      const distance = () => track.scrollWidth - viewport.clientWidth;
-      section.classList.add('is-pinned');
-      const tl = gsap.timeline({ scrollTrigger: { trigger: section, start: 'top top', end: () => `+=${distance()}`, pin: true, scrub: 0.6, invalidateOnRefresh: true } });
-      tl.to(track, { x: () => -distance(), ease: 'none' }, 0).fromTo(bar, { scaleX: 0 }, { scaleX: 1, ease: 'none' }, 0);
-      for (const img of track.querySelectorAll('img')) {
-        gsap.fromTo(img, { scale: 1.15 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: img.parentElement, containerAnimation: tl, start: 'left right', end: 'center center', scrub: true } });
-      }
-      return () => section.classList.remove('is-pinned');
     }
   });
 }
