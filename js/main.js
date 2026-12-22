@@ -1,6 +1,6 @@
 import { whatsappUrl } from './config.js';
 import { initNav, initHeaderState, initActionBar } from './nav.js';
-import { initHero } from './hero.js';
+import { initHero, warmFrames } from './hero.js';
 import { initMenu } from './menu.js';
 import { initTaste } from './taste.js';
 import { initTavolata } from './tavolata.js';
@@ -15,16 +15,16 @@ import { initContactForm } from './contact-form.js';
 import { getMenu } from './data.js';
 import { PRICE_ANSWER, pinsaPrices } from './pinsa-prices.js';
 
-// A link to a section (/#rezervare, from any page): the browser goes there before the film above it takes its full height,
-// so once the blocks are in place the page goes there again, unless the visitor has already moved.
+// A link to a section (/#rezervare, from any page): the browser goes there before the blocks above it are filled,
+// so once they are in place the page goes there again, unless the visitor has already moved.
 let moved = false;
 for (const e of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(e, () => { moved = true; }, { once: true, passive: true });
 const backToTarget = () => { if (!moved && location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' }); };
 
 // The page is already whole as HTML: let the browser show it before the work below. A tab in the background gets no frame, so it waits by the clock.
 await new Promise((r) => { requestAnimationFrame(() => setTimeout(r)); setTimeout(r, 200); });
-// GSAP measures the page as it starts, so it comes after that first view, and nothing but the motion waits for it. A file that does not arrive leaves the still page.
-const motionFiles = Promise.all(['gsap', 'ScrollTrigger'].map((name) => new Promise((done) => {
+// A file that does not arrive leaves the still page.
+const loadMotion = () => Promise.all(['gsap', 'ScrollTrigger'].map((name) => new Promise((done) => {
   const s = Object.assign(document.createElement('script'), { src: new URL(`../assets/vendor/${name}.min.js`, import.meta.url), async: false, onload: done, onerror: done });
   document.head.append(s);
 })));
@@ -35,15 +35,16 @@ await initLanguage(); // the words first, so every block below draws and measure
 for (const a of document.querySelectorAll('[data-whatsapp]')) a.href = whatsappUrl();
 consentManager.mount({ showBanner: true });
 await breath();
-initAssistant();
-initOpenNow();
 initNav();
 initHeaderState();
 initActionBar();
 await breath();
+initAssistant();
+await breath();
+initOpenNow();
+await breath();
 // Each page runs only the parts it holds.
 const has = (sel) => document.querySelector(sel);
-if (has('[data-planner]')) { initPlanner(); await breath(); }
 if (has('[data-contact-form]')) initContactForm();
 if (has('[data-pinsa-prices]')) getMenu().then((menu) => { const p = pinsaPrices(menu); if (p) has('[data-pinsa-prices]').textContent = t(PRICE_ANSWER, p); }, () => { /* the built page has its numbers */ });
 // Each photo deck fans out the first time it comes into view.
@@ -56,19 +57,40 @@ for (const deck of matchMedia('(prefers-reduced-motion: reduce)').matches ? [] :
     io.disconnect();
   }, { threshold: 0.35 }).observe(deck);
 }
+// Two heavy blocks of the home page wait until the reader is about a screen away; the CSS keeps their room.
+let settle = backToTarget; // with the motion running it also measures the page again
+async function buildNear(sel, init) {
+  if (!has(sel)) return;
+  await whenNear(has(sel));
+  const before = document.body.offsetHeight;
+  await init();
+  if (document.body.offsetHeight !== before) settle();
+}
+buildNear('#preferate', initFavorites);
+buildNear('[data-planner]', initPlanner);
 // Every block that fills itself from the data changes the page height; the scroll triggers measure again after.
 const filled = Promise.allSettled([
-  has('#preferate') && initFavorites(), has('[data-taste]') && initTaste(), (has('[data-trays]') || has('[data-group]')) && initTavolata(),
+  has('[data-taste]') && initTaste(), (has('[data-trays]') || has('[data-group]')) && initTavolata(),
 ]).then(() => {
   document.querySelector('[data-trays]')?.dispatchEvent(new Event('filled'));
 });
 const meniu = document.getElementById('meniu');
-const menuBuilt = meniu ? whenNear(meniu).then(async (asked) => {
+// A dish link builds the menu sooner; one that comes before the book is ready is kept and sent again.
+let asked;
+const dishAsked = new Promise((r) => { document.addEventListener('menu:goto', (e) => { asked = e.detail; r(); }); });
+const menuBuilt = meniu ? Promise.race([whenNear(meniu), dishAsked]).then(async () => {
   await initMenu();
   if (asked) document.dispatchEvent(new CustomEvent('menu:goto', { detail: asked }));
 }) : Promise.resolve();
 
-await motionFiles;
+// On the home page the motion starts with the visitor's first move: until then nothing would show it, and the phone stays free.
+// The still versions have nothing to wait for.
+if (has('#hero') && scrollY === 0 && !navigator.connection?.saveData && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const idle = () => (window.requestIdleCallback ?? setTimeout)(warmFrames);
+  document.readyState === 'complete' ? idle() : addEventListener('load', idle, { once: true });
+  await new Promise((r) => { for (const e of ['scroll', 'wheel', 'touchmove', 'pointermove', 'keydown']) addEventListener(e, r, { once: true, passive: true }); });
+}
+await loadMotion();
 const { gsap, ScrollTrigger } = window;
 if (gsap && ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
@@ -76,7 +98,7 @@ if (gsap && ScrollTrigger) {
   if (has('#hero')) { initHero(gsap, ScrollTrigger); await breath(); }
   initMotion(gsap, ScrollTrigger);
   initMagnetic(gsap);
-  const settle = () => { ScrollTrigger.refresh(); backToTarget(); };
+  settle = () => { ScrollTrigger.refresh(true); backToTarget(); }; // true: never in the middle of a scroll
   backToTarget();
   menuBuilt.then(settle);
   Promise.all([filled, document.fonts.ready]).then(settle); // measuring everything is slow on a phone: once for both
@@ -84,17 +106,12 @@ if (gsap && ScrollTrigger) {
   document.documentElement.classList.remove('js'); // no GSAP: fall back to the still hero
 }
 
-// The menu book is the heaviest block to build, so it waits until the reader is about a screen away (the menu is
-// already plain HTML in the built page). A dish link that asks for it sooner builds it, then is sent again.
+// Resolves when the section is about a screen away, so a heavy block is built only for someone who is getting there.
 function whenNear(section) {
-  let asked = null;
   return new Promise((resolve) => {
-    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) done(); }, { rootMargin: '100% 0px' });
-    const early = (e) => { asked = e.detail; done(); };
-    function done() { io.disconnect(); document.removeEventListener('menu:goto', early); resolve(); }
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); resolve(); } }, { rootMargin: '100% 0px' });
     io.observe(section);
-    document.addEventListener('menu:goto', early);
-  }).then(() => asked);
+  });
 }
 
 // Primary buttons lean a little toward a fine pointer. Press feedback stays on the CSS `scale` property.

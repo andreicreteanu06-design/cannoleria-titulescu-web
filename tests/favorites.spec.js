@@ -17,6 +17,7 @@ test.describe('favourites carousel', () => {
 
   test('sits right under the film and shows each dish with its ingredients, never a price', async ({ page }) => {
     await page.goto('/');
+    await page.locator('#preferate').scrollIntoViewIfNeeded(); // built when it is near
     expect(await page.evaluate(() => document.querySelectorAll('main section')[1].id)).toBe('preferate'); // the hero may sit in a pin spacer
     const s = page.locator('#preferate');
     await expect(s.getByRole('heading', { level: 2 })).toBeVisible();
@@ -32,6 +33,7 @@ test.describe('favourites carousel', () => {
 
   test('gives each table its own green column', async ({ page }) => {
     await page.goto('/');
+    await page.locator('#preferate').scrollIntoViewIfNeeded(); // built when it is near
     await expect(page.locator('#preferate [data-fav-column]')).toHaveCount(5);
     const greens = await page.locator('#preferate [data-fav-column]').evaluateAll((els) => els.map((e) => getComputedStyle(e).backgroundColor));
     expect(greens).toHaveLength(5);
@@ -41,6 +43,7 @@ test.describe('favourites carousel', () => {
 
   test('shows three dishes in front of the rays and turns on its own', async ({ page }) => {
     await page.goto('/');
+    await page.locator('#preferate').scrollIntoViewIfNeeded(); // built when it is near
     await page.locator('#preferate .favs-stage').scrollIntoViewIfNeeded();
     await expect(page.locator('#preferate .fav.is-current')).toHaveCount(1);
     const lit = await page.locator('#preferate [data-fav]').evaluateAll((els) => els.filter((e) => +getComputedStyle(e).opacity > 0.5).length);
@@ -64,6 +67,7 @@ test.describe('favourites carousel', () => {
 
   test('can be turned by hand and paused', async ({ page }) => {
     await page.goto('/');
+    await page.locator('#preferate').scrollIntoViewIfNeeded(); // built when it is near
     const s = page.locator('#preferate');
     await s.scrollIntoViewIfNeeded();
     await s.getByRole('button', { name: 'Oprește rotirea' }).click();
@@ -83,6 +87,7 @@ test.describe('favourites under reduced motion', () => {
   test.beforeEach(only('reduced-motion'));
   test('stays still until asked', async ({ page }) => {
     await page.goto('/');
+    await page.locator('#preferate').scrollIntoViewIfNeeded(); // built when it is near
     await page.locator('#preferate').scrollIntoViewIfNeeded();
     const a = await current(page);
     await page.waitForTimeout(5000);

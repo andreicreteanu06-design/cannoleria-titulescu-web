@@ -40,7 +40,7 @@ test.describe('open now', () => {
 
   test('the reservation calendar will not take a closed day', async ({ page }) => {
     await page.clock.setFixedTime(new Date('2026-12-20T08:00:00Z'));
-    await page.goto('/');
+    await page.goto('/#rezervare');
     for (const d of ['2026-12-25', '2026-12-26']) await expect(page.locator(`#rezervare [data-date="${d}"]`)).toBeDisabled();
     await expect(page.locator('#rezervare [data-date="2026-12-27"]')).toBeEnabled();
   });

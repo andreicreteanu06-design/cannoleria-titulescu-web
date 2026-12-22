@@ -16,7 +16,7 @@ test.describe('pages', () => {
 
   test('the home page shows the menu and the photos before the booking, and the questions last', async ({ page }) => {
     await page.goto('/');
-    expect(await page.locator('main > section, main > .pin-spacer > section').evaluateAll((s) => s.map((e) => e.id))).toEqual(['hero', 'preferate', 'meniu', 'galerie', 'cannoli', 'rezervare', 'intrebari']);
+    expect(await page.locator('main > section, main > .hero-track > section').evaluateAll((s) => s.map((e) => e.id))).toEqual(['hero', 'preferate', 'meniu', 'galerie', 'cannoli', 'rezervare', 'intrebari']);
   });
 
   test('the menu bar leads to separate pages', async ({ page }) => {
@@ -60,7 +60,6 @@ test.describe('pages', () => {
     await page.goto('/meniu');
     await page.locator('.nav-cta').click();
     await expect(page).toHaveURL(/\/#rezervare$/);
-    await page.waitForSelector('.pin-spacer'); // the film above has taken its place
     await expect(page.locator('#rezervare')).toBeInViewport();
     await page.waitForTimeout(1500);
     expect(Math.abs(await page.locator('#rezervare').evaluate((e) => e.getBoundingClientRect().top))).toBeLessThan(120);

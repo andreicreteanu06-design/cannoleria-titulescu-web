@@ -18,10 +18,11 @@ function collectErrors(page) {
 }
 
 // The film is drawn from still frames; the canvas says which one it shows and how many have loaded.
-const allFrames = (page) => page.waitForFunction(() => {
+// The film starts with the visitor's first move, so a small scroll comes first.
+const allFrames = async (page) => { await page.evaluate(() => window.scrollBy(0, 2)); return page.waitForFunction(() => {
   const c = document.querySelector('#hero .hero-frames');
   return Number(c.dataset.loaded) === Number(c.dataset.count);
-}, null, { timeout: 60_000 });
+}, null, { timeout: 60_000 }); };
 // Scrolls to a fraction of the pinned hero range and returns the film second on screen.
 async function scrubTo(page, fraction) {
   await page.evaluate((f) => {
@@ -123,7 +124,6 @@ test.describe('mobile', () => {
   test('scrubs the film with the scroll on a phone too, from tall frames', async ({ page }) => {
     const errors = collectErrors(page);
     await page.goto('/');
-    await expect(page.locator('.pin-spacer')).toHaveCount(1);
     await allFrames(page);
     expect(await page.locator('#hero .hero-frames').getAttribute('data-count')).toBe('120');
     const mid = await scrubTo(page, 0.5);
@@ -167,13 +167,29 @@ test.describe('reduced motion', () => {
   test('shows a still hero with every line readable and nothing pinned', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 }); // tall, where the opening has a picture of its own
     await page.goto('/');
-    await expect(page.locator('.pin-spacer')).toHaveCount(0);
+    expect(await page.locator('.hero-track').evaluate((t) => t.offsetHeight - t.firstElementChild.offsetHeight)).toBe(0);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Scopri il menù' })).toBeVisible();
     for (const s of STAGES) await expect(page.locator('#hero').getByText(s.name).first()).toBeVisible();
     await expect.poll(() => page.locator('#hero .hero-poster').evaluate((i) => i.currentSrc)).toMatch(/hero-poster-end\.webp$/);
     await expect(page.locator('#hero .hero-frames')).not.toHaveAttribute('data-frame', /./);
   });
+});
+
+test('the film waits for the first move, and the first scroll already holds it in place', async ({ page }, info) => {
+  test.skip(info.project.name === 'reduced-motion', 'no film');
+  await page.goto('/', { waitUntil: 'load' });
+  await page.waitForTimeout(2500);
+  const state = () => page.evaluate(() => ({ gsap: !!window.gsap, frames: new Set(performance.getEntriesByType('resource').filter((r) => /hero-frames/.test(r.name)).map((r) => r.name)).size, height: document.body.offsetHeight }));
+  const before = await state();
+  expect(before.gsap).toBe(false);
+  expect(before.frames).toBeGreaterThan(5); // a few spread through the film are ready for that first scroll
+  expect(before.frames).toBeLessThan(15);
+  const top = await page.evaluate(async () => { window.scrollTo(0, 200); await new Promise(requestAnimationFrame); return document.getElementById('hero').getBoundingClientRect().top; });
+  expect(top).toBe(0);
+  await expect.poll(async () => (await state()).gsap).toBe(true);
+  await page.waitForTimeout(800);
+  expect((await state()).height).toBe(before.height);
 });
 
 test('offers a table between the address and the hours, until the closing buttons take over', async ({ page }, info) => {

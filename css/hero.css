@@ -112,7 +112,9 @@
 
 /* Film version */
 @media (prefers-reduced-motion: no-preference) {
-  .js .hero { height: 100svh; min-height: 0; }
+  /* The film's scroll room is here from the first paint: the hero holds while the track passes, before any script runs. */
+  .js .hero-track { height: 360svh; background: var(--espresso); }
+  .js .hero { position: sticky; top: 0; height: 100svh; min-height: 0; }
   .js .hero-stage {
     height: 100%;
     min-height: 0;

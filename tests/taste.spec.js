@@ -45,4 +45,15 @@ test.describe('Cosa ti va', () => {
     await box.getByRole('button', { name: 'Vezi în meniu' }).click();
     await expect(page.locator('#meniu [data-page]:not([inert]) .dish-name', { hasText: first }).first()).toBeVisible();
   });
+
+  test('a dish asked for while the book is still being made opens once it is ready', async ({ page }) => {
+    await page.addInitScript(() => { const load = document.fonts.load.bind(document.fonts); document.fonts.load = async (...a) => { await new Promise((r) => { setTimeout(r, 2500); }); return load(...a); }; }); // the book waits for its fonts
+    await page.goto('/meniu');
+    const box = page.locator('#gusto');
+    await box.getByText('Fistic', { exact: true }).click();
+    const first = (await box.locator('.pick-name').first().textContent()).trim();
+    await box.getByRole('button', { name: 'Vezi în meniu' }).click();
+    await expect(page.locator('#meniu .book')).toHaveCount(0);
+    await expect(page.locator('#meniu [data-page]:not([inert]) .dish-name', { hasText: first }).first()).toBeVisible();
+  });
 });

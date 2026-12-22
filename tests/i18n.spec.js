@@ -17,6 +17,9 @@ async function visitEverything(page, lang) {
       await expect(page.locator('#gusto [data-pick]').first()).toBeVisible();
     }
     if (path === '/') {
+      await page.locator('#preferate').scrollIntoViewIfNeeded();
+      await expect(page.locator('[data-fav]').first()).toBeAttached();
+      await page.locator('#rezervare').scrollIntoViewIfNeeded();
       await page.locator('[data-planner] [data-slot]').first().click();
       await page.locator('[data-planner] [data-go]').click();
       await expect(page.locator('#pl-name')).toBeVisible();

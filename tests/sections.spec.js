@@ -295,6 +295,8 @@ test.describe('page on a phone', () => {
 
   test('fits the phone and keeps form text at 16px', async ({ page }) => {
     await page.goto('/');
+    await page.locator('#rezervare').scrollIntoViewIfNeeded();
+    await expect(page.locator('.cal-day').first()).toBeAttached();
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await page.waitForTimeout(800);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);

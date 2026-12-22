@@ -143,6 +143,7 @@ test.describe('lighthouse fixes', () => {
 
   test('the favourites carousel puts its slides in no list', async ({ page }) => {
     await page.goto('/');
+    await page.locator('#preferate').scrollIntoViewIfNeeded();
     await expect(page.locator('[data-fav]').first()).toBeAttached();
     expect(await page.locator('[data-fav]').evaluateAll((els) => els.filter((e) => e.tagName === 'LI' || e.closest('ul, ol, [role="list"]')).length)).toBe(0);
   });

@@ -8,6 +8,15 @@ const HOLD = 1; // the finished pinsa stays on screen for a beat before the page
 // wide screens get 16:9 frames at 15 per second, tall screens a centred 9:16 crop at 12 per second.
 const SETS = { wide: { dir: 'd', count: 151 }, tall: { dir: 'm', count: 120 } };
 
+const pickSet = () => (matchMedia('(max-aspect-ratio: 1/1)').matches ? SETS.tall : SETS.wide);
+const frameUrl = (set, i) => assetUrl(`assets/img/hero-frames/${set.dir}/${String(i).padStart(3, '0')}.webp`);
+
+// A few frames spread through the film, fetched while the page rests, so the first scroll has pictures to show.
+export function warmFrames() {
+  const set = pickSet();
+  for (let i = 0; i < set.count; i += 16) Object.assign(new Image(), { fetchPriority: 'low', src: frameUrl(set, i) });
+}
+
 export function initHero(gsap, ScrollTrigger) {
   const hero = document.getElementById('hero');
   const poster = hero.querySelector('.hero-poster');
@@ -58,7 +67,7 @@ export function initHero(gsap, ScrollTrigger) {
   };
 
   // --- the frames: drawn to a canvas, cover-fitted like the poster under it ---
-  const set = matchMedia('(max-aspect-ratio: 1/1)').matches ? SETS.tall : SETS.wide;
+  const set = pickSet();
   const frames = new Array(set.count);
   const ctx = canvas.getContext('2d');
   let want = 0;
@@ -115,7 +124,7 @@ export function initHero(gsap, ScrollTrigger) {
       const i = queue.shift();
       if (i === undefined) return;
       const img = new Image();
-      img.src = assetUrl(`assets/img/hero-frames/${set.dir}/${String(i).padStart(3, '0')}.webp`);
+      img.src = frameUrl(set, i);
       img.decode().then(() => {
         frames[i] = img;
         canvas.dataset.loaded = ++loaded;
@@ -133,7 +142,7 @@ export function initHero(gsap, ScrollTrigger) {
       if (conditions.reduce) return showStill();
       ScrollTrigger.config({ ignoreMobileResize: true }); // the phone's address bar sliding away is not a resize
       const tl = film((t) => { show(t); mark(t); });
-      ScrollTrigger.create({ trigger: hero, start: 'top top', end: '+=260%', pin: true, scrub: 0.5, animation: tl });
+      ScrollTrigger.create({ trigger: hero.parentElement, start: 'top top', end: 'bottom bottom', scrub: 0.5, animation: tl });
       addEventListener('resize', redraw);
       afterPageLoad(load);
       return () => removeEventListener('resize', redraw);

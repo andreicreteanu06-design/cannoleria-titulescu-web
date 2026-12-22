@@ -207,6 +207,8 @@
 .planner-summary dt { color: var(--espresso-soft); }
 .planner-summary dd { margin: 0; font-weight: 600; text-align: end; }
 .planner-main { min-width: 0; padding: var(--space-m); }
+/* Until js/planner.js has built the calendar, its room is kept. */
+.js .planner:not([data-step]) .planner-main { min-height: 78.375rem; }
 .planner-h { margin-bottom: var(--space-s); font-family: var(--font-display); font-size: 1.375rem; font-weight: 500; }
 .planner-pick { display: grid; gap: var(--space-l); }
 .people-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
@@ -292,6 +294,7 @@
 .planner-slots { container-type: inline-size; }
 @container (max-width: 12rem) { .slot-row.is-chosen { grid-template-columns: minmax(0, 1fr); } }
 @media (min-width: 36rem) {
+  .js .planner:not([data-step]) .planner-main { min-height: 38.375rem; }
   .planner-pick { grid-template-columns: minmax(21rem, 1fr) minmax(7rem, 15rem); align-items: start; column-gap: var(--space-m); }
   .planner-people { grid-column: 1 / -1; }
   .planner-slots { max-height: 27rem; overflow-y: auto; padding-right: 0.25rem; }
@@ -300,6 +303,7 @@
   .planner { grid-template-columns: 19rem minmax(0, 1fr); }
   .planner-side { border-bottom: 0; border-right: 1px solid rgb(36 33 31 / 0.1); }
   .planner-main { padding: var(--space-l); }
+  .js .planner:not([data-step]) .planner-main { min-height: 40.375rem; }
 }
 .planner-back {
   display: inline-flex;

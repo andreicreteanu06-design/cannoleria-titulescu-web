@@ -30,7 +30,7 @@ async function stubBooking(page, reply = { ok: true, status: 'confirmed' }, http
   return sent;
 }
 async function openPlanner(page, url = BOOKING) {
-  await page.goto('/');
+  await page.goto('/#rezervare'); // the calendar is built when it is near
   const s = page.locator('#rezervare');
   await s.locator('[data-planner]').evaluate((el, u) => { el.dataset.bookingUrl = u; }, url);
   return s;
@@ -52,6 +52,22 @@ async function toDetails(s, { guests = '4 persoane', day = nextDay(1), time = '1
   await s.getByRole('button', { name: 'Continuă' }).click();
 }
 
+test('the calendar and the favourites are built when they come near, in the room kept for them', async ({ page }, info) => {
+  test.skip(info.project.name === 'reduced-motion', 'the same on both screens');
+  await page.goto('/', { waitUntil: 'load' });
+  await page.waitForTimeout(1500);
+  await expect(page.locator('.cal-day')).toHaveCount(0);
+  await expect(page.locator('[data-fav]')).toHaveCount(0);
+  const tall = (sel) => page.locator(sel).evaluate((e) => e.offsetHeight);
+  const [planner, favs] = [await tall('.planner'), await tall('#preferate')];
+  await page.locator('#preferate').scrollIntoViewIfNeeded();
+  await expect(page.locator('[data-fav]')).toHaveCount(5);
+  await page.locator('#rezervare').scrollIntoViewIfNeeded();
+  await expect(page.locator('.cal-day').first()).toBeVisible();
+  expect(Math.abs(await tall('#preferate') - favs)).toBeLessThan(2);
+  expect(Math.abs(await tall('.planner') - planner)).toBeLessThan(60); // a month has four to six rows
+});
+
 test.describe('planner', () => {
   test.beforeEach(only('desktop'));
   // A test never books for real: the live web app writes the restaurant's Sheet and emails the guest.
@@ -67,6 +83,7 @@ test.describe('planner', () => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto('/');
       const s = page.locator('#rezervare');
+      await s.scrollIntoViewIfNeeded();
       await expect(s.locator('.cal-day').first()).toBeVisible();
       // both at once: the page above is still filling itself, and may move them between two questions
       const [cal, hours] = await s.evaluate((e) => ['.planner-cal', '.planner-slots'].map((q) => { const { x, y, width } = e.querySelector(q).getBoundingClientRect(); return { x, y, width }; }));

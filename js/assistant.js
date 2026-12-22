@@ -77,7 +77,7 @@ export function initAssistant() {
   const hero = document.getElementById('hero');
   let hintTimer;
   const place = () => {
-    const film = hero?.closest('.pin-spacer') ?? hero; // GSAP wraps the pinned hero; without the film it is the plain section
+    const film = hero?.parentElement; // the track the film plays along; without the film it is as tall as the hero
     const wait = !!film && box.hidden && scrollY + innerHeight < film.offsetTop + film.offsetHeight - 2;
     toggle.classList.toggle('assist-wait', wait);
     hint.classList.toggle('assist-wait', wait);
@@ -85,7 +85,7 @@ export function initAssistant() {
   };
   addEventListener('scroll', place, { passive: true });
   addEventListener('resize', place);
-  new ResizeObserver(place).observe(document.body); // GSAP pins the hero after this runs, which makes the page taller
+  new ResizeObserver(place).observe(document.body); // the page grows as its blocks are built
   place();
   hint.querySelector('.assist-hint-open').addEventListener('click', () => { dismiss(); setOpen(true); });
   hint.querySelector('.assist-hint-close').addEventListener('click', dismiss);

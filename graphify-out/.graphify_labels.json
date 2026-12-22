@@ -1,13 +1,1 @@
-{
-  "1": "Favourites tests and vendor script",
-  "2": "Start-up, language and legal-page translations (main.js, i18n.js, legal.js)",
-  "3": "Table planner, calendar and closed days (planner.js)",
-  "4": "Cookie consent and 6-month renewal (consent.js)",
-  "6": "npm package and dependencies",
-  "7": "Third-party integrations behind consent (integrations.js)",
-  "8": "Product brief (PRODUCT.md)",
-  "13": "Legal and open-now tests",
-  "14": "Agent guide (AGENTS.md)",
-  "15": "Hero tests (hero.spec.js)",
-  "16": "Translation tests (i18n.spec.js)"
-}
+{"0": "assistant-answers.js", "1": "esc", "2": "main.js", "3": "planner.js", "4": "t", "5": "build.mjs", "6": "createConsentManager", "7": "package.json", "8": "i18n.js", "9": "integrations.js", "10": "@playwright/test", "11": "serve.mjs", "12": "Product", "13": "Legal and open-now tests", "14": "menu.spec.js", "15": "planner.spec.js", "16": "ref_node_fs", "17": "seo.spec.js", "18": "Rezervări și meniu: Google Sheets", "19": "SEO după publicare: pașii din afara site-ului", "20": "Cum schimbi meniul de pe site", "21": "menu-sheet.spec.js", "22": "hero.spec.js", "23": "i18n.spec.js", "24": "favorites.spec.js", "25": "sections.spec.js", "26": "assistant.spec.js", "27": "polish.spec.js", "28": "contact.spec.js"}

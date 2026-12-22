@@ -314,6 +314,7 @@ test.describe('the site with a changed menu', () => {
     await page.goto('/');
     await expect(page.locator('[data-faq="price"] p')).toContainText('Pinsa romana costă între 41 și 75 de lei');
     const favs = page.locator('#preferate [data-fav-name]');
+    await page.locator('#preferate').scrollIntoViewIfNeeded();
     await expect(favs).toHaveCount(4); // the renamed one has lost its photo, the others stay
     await page.goto('/contact'); // the assistant's button waits behind the film on the home page
     await page.getByRole('button', { name: 'Asistentul Cannoleria' }).click();
@@ -330,6 +331,7 @@ test.describe('the site with a changed menu', () => {
     m.chapters = m.chapters.filter((c) => c.id === 'caffe');
     await serve(page, m);
     await page.goto('/');
+    await page.evaluate(() => document.getElementById('preferate').scrollIntoView());
     await expect(page.locator('#preferate')).toBeHidden();
     await expect(page.locator('[data-trays]')).toBeHidden();
     await page.goto('/meniu');

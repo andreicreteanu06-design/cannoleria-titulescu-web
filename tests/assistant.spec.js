@@ -80,8 +80,7 @@ test.describe('site assistant', () => {
 
   test('answers in the language the visitor chose', async ({ page }) => {
     await page.goto('/?lang=en');
-    await page.waitForSelector('.pin-spacer');
-    await page.evaluate(() => { const e = document.querySelector('#hero').closest('.pin-spacer'); window.scrollTo(0, e.offsetTop + e.offsetHeight); }); // past the film, where the button shows
+    await page.evaluate(() => { const e = document.querySelector('.hero-track'); window.scrollTo(0, e.offsetTop + e.offsetHeight); }); // past the film, where the button shows
     await page.getByRole('button', { name: 'The Cannoleria assistant' }).click();
     const box = page.locator('[data-assist]');
     await box.getByLabel('Your question').fill('what are your opening hours?');
@@ -134,7 +133,7 @@ test('on the home page it waits until the film has played through', async ({ pag
   await expect(toggle).toBeHidden();
   await page.waitForTimeout(5500); // the hint's usual delay passes: it waits too
   await expect(page.locator('[data-assist-hint]')).toBeHidden();
-  const end = await page.evaluate(() => { const e = document.querySelector('#hero').closest('.pin-spacer') ?? document.querySelector('#hero'); return e.offsetTop + e.offsetHeight - innerHeight; });
+  const end = await page.evaluate(() => { const e = document.querySelector('.hero-track'); return e.offsetTop + e.offsetHeight - innerHeight; });
   await page.evaluate((y) => window.scrollTo(0, y - 200), end);
   await expect(toggle).toBeHidden();
   await page.evaluate((y) => window.scrollTo(0, y + 20), end);
