@@ -130,8 +130,7 @@
 @media (hover: hover) and (pointer: fine) {
   .tray:hover { translate: 0 -3px; box-shadow: 0 1px 0 rgb(36 33 31 / 0.06), 0 1.75rem 3rem -1.5rem rgb(36 33 31 / 0.45); }
 }
-.tray-price { font-family: var(--font-display); font-size: clamp(2.5rem, 1.6rem + 2.4vw, 3.5rem); font-weight: 500; line-height: 1; color: var(--burgundy); font-variant-numeric: tabular-nums; }
-.tray-name { margin-top: var(--space-xs); font-size: var(--step-1); font-weight: 600; }
+.tray-name { font-size: var(--step-1); font-weight: 600; }
 .tray-desc { margin-top: 0.25rem; color: var(--espresso-soft); }
 
 /* Evenimente: what is coming beside what has been. One poster per event, olive and burgundy in turn, with the rays that stand
@@ -207,8 +206,8 @@
 .planner-summary dt { color: var(--espresso-soft); }
 .planner-summary dd { margin: 0; font-weight: 600; text-align: end; }
 .planner-main { min-width: 0; padding: var(--space-m); }
-/* Until js/planner.js has built the calendar, its room is kept. */
-.js .planner:not([data-step]) .planner-main { min-height: 78.375rem; }
+/* Until js/planner.js has built the calendar, its room is kept: on phones, that of a weekday with all its hours free. */
+.js .planner:not([data-step]) .planner-main { min-height: 117.75rem; }
 .planner-h { margin-bottom: var(--space-s); font-family: var(--font-display); font-size: 1.375rem; font-weight: 500; }
 .planner-pick { display: grid; gap: var(--space-l); }
 .people-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
@@ -696,7 +695,6 @@ main > section:first-child:not(.hero) { padding-top: calc(var(--header-h) + var(
 .cannoli-home .gallery-deck li { margin-inline: calc(var(--w) * -0.06); }
 .cannoli-home .trays { margin-block: var(--space-m); grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-s); max-width: 30rem; }
 .cannoli-home .tray { padding: var(--space-s) var(--space-m); }
-.cannoli-home .tray-price { font-size: clamp(1.75rem, 1.3rem + 1.2vw, 2.25rem); }
 .cannoli-home .tray-name { font-size: var(--step-0); }
 @media (min-width: 64rem) { .cannoli-grid:has(.gallery-deck) { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } } /* the photo column returns with a real tray photo */
 

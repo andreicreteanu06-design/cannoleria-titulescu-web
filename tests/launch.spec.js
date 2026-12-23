@@ -5,7 +5,7 @@ const only = (name) => ({}, info) => test.skip(info.project.name !== name, `${na
 const SITE = 'https://cannoleriatitulescu.ro/';
 const SLUGS = ['', 'povestea', 'meniu', 'evenimente', 'galerie', 'contact'];
 const LOCS = SLUGS.flatMap((s) => ['', 'en/', 'it/'].map((l) => `${SITE}${l}${s}`));
-const LEGAL = ['informatii-juridice.html', 'politica-de-confidentialitate.html', 'politica-de-cookies.html', 'termeni-si-conditii.html', 'politica-de-rezervari.html', 'accesibilitate.html'];
+const LEGAL = ['informatii-juridice.html', 'politica-de-cookies.html', 'termeni-si-conditii.html', 'politica-de-rezervari.html', 'accesibilitate.html'];
 
 test.describe('ready to publish', () => {
   test.beforeEach(only('desktop'));
@@ -63,9 +63,6 @@ test.describe('ready to publish', () => {
     await expect(page.locator('.legal-doc')).toContainText('Luni–vineri 10:30–22:00, sâmbătă–duminică 12:30–22:00');
     await page.goto('/accesibilitate.html');
     await expect(page.locator('.legal-doc')).toContainText('5 salariați');
-    await page.goto('/politica-de-confidentialitate.html');
-    await expect(page.locator('#retentie + ul')).toContainText('cel mult o zi');
-    await expect(page.locator('#retentie + ul')).toContainText('6 luni');
     await page.goto('/termeni-si-conditii.html');
     await expect(page.locator('.legal-doc')).toContainText('Prețurile includ TVA');
   });

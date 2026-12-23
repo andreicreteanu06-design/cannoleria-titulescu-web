@@ -174,11 +174,12 @@ test.describe('menu book on mobile', () => {
     await book(page).evaluate((b) => b.scrollIntoView({ block: 'center', behavior: 'instant' }));
     const box = await book(page).boundingBox();
     const [x, y] = [box.x + box.width * 0.5, box.y + box.height / 2];
-    // 30px thrown to the right: too short for a drag, but quick, so it goes back (a tap there would go forward)
-    await page.mouse.move(x, y);
-    await page.mouse.down();
-    await page.mouse.move(x + 30, y);
-    await page.mouse.up();
+    // 30px thrown to the right: too short for a drag, but quick, so it goes back (a tap there would go forward).
+    // Sent from inside the page: with separate mouse calls a busy computer stretches the throw past what counts as quick.
+    await page.evaluate(([x, y]) => {
+      const el = document.elementFromPoint(x, y);
+      for (const [type, at] of [['pointerdown', x], ['pointerup', x + 30], ['click', x + 30]]) el.dispatchEvent(new PointerEvent(type, { bubbles: true, clientX: at, clientY: y }));
+    }, [x, y]);
     await expect(status(page)).toHaveText(/^Pagina 2 din \d+$/);
   });
 

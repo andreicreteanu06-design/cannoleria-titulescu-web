@@ -4,7 +4,8 @@ import { assetUrl } from './config.js';
 const STARTS = [0, 1.6, 4.2, 7.0];
 const FILM_END = 10; // the film runs 10.03 s; stop just short of the last frame
 const HOLD = 1; // the finished pinsa stays on screen for a beat before the page moves on
-// The film as still frames cut from the client's video, so the scroll can stop on any moment on any device:
+// The film as still frames cut from the client's video (the oven shot, wide 063-092 and tall 050-073, is a made picture of an
+// electric oven, because the restaurant has no wood-fired one), so the scroll can stop on any moment on any device:
 // wide screens get 16:9 frames at 15 per second, tall screens a centred 9:16 crop at 12 per second.
 const SETS = { wide: { dir: 'd', count: 151 }, tall: { dir: 'm', count: 120 } };
 

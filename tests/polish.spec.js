@@ -83,10 +83,13 @@ test.describe('with the cookie banner up', () => {
     await expect(banner).toBeVisible();
     await page.keyboard.press('Tab');
     const link = page.locator('.site-footer a').last();
-    await link.focus();
     const top = (await banner.boundingBox()).y;
-    // focus scrolls smoothly here, so wait for it to settle
-    await expect.poll(async () => { const l = await link.boundingBox(); return l.y + l.height; }, { timeout: 4000 }).toBeLessThanOrEqual(top);
+    // focus scrolls smoothly here, so wait for it to settle; a page still starting up can cut the scroll short, so focus again
+    await expect(async () => {
+      await link.blur();
+      await link.focus();
+      await expect.poll(async () => { const l = await link.boundingBox(); return l.y + l.height; }, { timeout: 3000 }).toBeLessThanOrEqual(top);
+    }).toPass({ timeout: 15_000 });
   });
 });
 

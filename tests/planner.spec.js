@@ -54,6 +54,7 @@ async function toDetails(s, { guests = '4 persoane', day = nextDay(1), time = '1
 
 test('the calendar and the favourites are built when they come near, in the room kept for them', async ({ page }, info) => {
   test.skip(info.project.name === 'reduced-motion', 'the same on both screens');
+  await page.clock.setFixedTime(new Date('2027-01-12T09:00:00')); // a weekday morning: later in the day fewer hours are left and the list is shorter
   await page.goto('/', { waitUntil: 'load' });
   await page.waitForTimeout(1500);
   await expect(page.locator('.cal-day')).toHaveCount(0);
@@ -133,7 +134,6 @@ test.describe('planner', () => {
     await know.getByRole('button', { name: 'Vin cu copii' }).click();
     await know.getByRole('button', { name: 'Cineva are o alergie' }).click();
     await expect(s.getByText('ești de acord să folosim informația')).toBeVisible(); // an allergy is health data: the form says so where it is given
-    await expect(s.getByRole('link', { name: 'politica de confidențialitate' })).toHaveAttribute('href', /politica-de-confidentialitate/);
     await know.getByRole('button', { name: 'Vin cu copii' }).click();
     await s.getByLabel(/Ceva ce trebuie să știm/).fill('Tort adus de noi');
     await book.click();

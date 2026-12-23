@@ -142,7 +142,7 @@ export function initPlanner() {
       <button type="submit" class="btn btn-primary planner-send">${t('Rezervă masa')}</button>
       <p class="planner-error" role="alert" data-error></p>
       <p class="planner-fine">${t('Confirmarea îți vine pe email imediat. Pentru grupuri de peste 8 persoane, te contactăm noi.')}</p>
-      <p class="planner-fine">${t('Folosim datele doar pentru rezervare. Dacă ne spui despre o alergie, ești de acord să folosim informația ca să pregătim masa. Detalii în')} <a class="link-quiet" href="${new URL('../politica-de-confidentialitate.html', import.meta.url)}" target="_blank" rel="noopener">${t('politica de confidențialitate')}</a>.</p>
+      <p class="planner-fine">${t('Folosim datele doar pentru rezervare. Dacă ne spui despre o alergie, ești de acord să folosim informația ca să pregătim masa.')}</p>
       <div class="planner-direct">
         <p>${t('Preferi să vorbim?')}</p>
         <button type="button" class="btn btn-whatsapp" data-wa>${WA_ICON}${t('Contactează-ne direct')}</button>

@@ -2,7 +2,6 @@ import { test, expect } from '@playwright/test';
 
 const LEGAL_PAGES = [
   'informatii-juridice.html',
-  'politica-de-confidentialitate.html',
   'politica-de-cookies.html',
   'termeni-si-conditii.html',
   'politica-de-rezervari.html',
@@ -20,6 +19,12 @@ const FORBIDDEN_TRACKERS = [
 const only = (name) => ({}, info) => test.skip(info.project.name !== name, `${name} only`);
 
 test.describe('legal documents', () => {
+  // The owner took the privacy policy off for now; it waits in docs/ and nothing on the site may link to it.
+  test('the withdrawn privacy policy is neither served nor linked', async ({ request }) => {
+    expect((await request.get('/politica-de-confidentialitate.html')).status()).toBe(404);
+    for (const f of ['index.html', 'meniu.html', 'contact.html', ...LEGAL_PAGES]) expect(await (await request.get(`/${f}`)).text(), f).not.toContain('politica-de-confidentialitate');
+  });
+
   for (const file of LEGAL_PAGES) {
     test(`${file} loads cleanly, has valid internal links, no SOL/ODR, no trackers, no overflow`, async ({ page }, info) => {
       const consoleErrors = [];
@@ -137,9 +142,6 @@ test.describe('legal documents', () => {
   test('the policies say what the forms do with the data', async ({ page }) => {
     test.skip(test.info().project.name !== 'desktop', 'desktop only');
     const text = async (file) => { await page.goto(`/${file}`); return (await page.locator('.legal-doc').textContent()).replace(/\s+/g, ' '); };
-    const privacy = await text('politica-de-confidentialitate.html');
-    for (const fact of ['Google Sheets', 'Google Apps Script', 'Gmail', 'acordul explicit', 'după 30 de zile', 'cel mult 6 ore', 'Cineva are o alergie']) expect(privacy).toContain(fact);
-    expect(privacy).not.toMatch(/pe viitor printr-un formular|eventuală stocare viitoare|nu introduci/);
     const booking = await text('politica-de-rezervari.html');
     for (const fact of ['confirmarea este automată', 'Masa e rezervată', 'cel mult 8 persoane', '60 de zile']) expect(booking).toContain(fact);
     expect(booking + await text('termeni-si-conditii.html')).not.toMatch(/Nu există confirmare automată|confirmarea manuală|pregătește un mesaj în WhatsApp/);

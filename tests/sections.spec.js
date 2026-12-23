@@ -131,8 +131,8 @@ test.describe('page on desktop', () => {
     await page.goto('/');
     const s = page.locator('#cannoli');
     await s.scrollIntoViewIfNeeded();
-    await expect(s).toContainText('100 lei');
-    await expect(s).toContainText('140 lei');
+    await expect(s.locator('.tray')).toHaveCount(2);
+    await expect(s).not.toContainText('lei'); // the owner wants no prices here; the menu keeps them
     // the brand's own mini cannoli photos (a tray and a box), never the big cannoli passed off as small ones
     const imgs = s.locator('.gallery-deck img');
     expect(await imgs.evaluateAll((els) => els.map((e) => e.getAttribute('src').split('/').pop()))).toEqual(['mini-cannoli-tava.webp', 'mini-cannoli-cutie.webp']);

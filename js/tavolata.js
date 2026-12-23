@@ -1,4 +1,4 @@
-import { getMenu, getJson, esc, price } from './data.js';
+import { getMenu, getJson, esc } from './data.js';
 import { waUrl, assetUrl } from './config.js';
 import { upcoming, past, eventsHtml, pastHtml, today } from './events.js';
 import { t, locale } from './i18n.js';
@@ -16,7 +16,6 @@ export async function initTavolata() {
     const items = menu.chapters.flatMap((c) => c.sections.flatMap((s) => s.items)).filter((i) => i.name.startsWith('Mini cannoli'));
     trays.hidden = !items.length;
     trays.innerHTML = items.map((i) => `<article class="tray">
-      <p class="tray-price">${esc(price(i.price))}</p>
       <h3 class="tray-name">${esc(i.label.replace(/^Mini cannoli,\s*/i, ''))}</h3>
       ${i.desc ? `<p class="tray-desc">${esc(i.desc)}</p>` : ''}
     </article>`).join('');

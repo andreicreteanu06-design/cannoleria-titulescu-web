@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 // The security headers in _headers, met in a real browser. scripts/serve.mjs sends them as Cloudflare Pages does.
-const PAGES = ['/', '/povestea', '/meniu', '/evenimente', '/galerie', '/contact', '/politica-de-cookies', '/politica-de-confidentialitate', '/informatii-juridice', '/nu-exista'];
+const PAGES = ['/', '/povestea', '/meniu', '/evenimente', '/galerie', '/contact', '/politica-de-cookies', '/informatii-juridice', '/nu-exista'];
 
 test.describe('security headers', () => {
   test.beforeEach(async ({ page }, info) => {

@@ -7,7 +7,7 @@ export const CONSENT_STORAGE_KEY = 'cannoleria_consent_v1';
 export const CONSENT_VERSION = 1;
 // Beside the site root, so /en/ and /it/ link to the one policy page.
 const POLICY_URL = new URL('../politica-de-cookies.html', import.meta.url).href;
-// How long a choice holds before the banner asks again (politica-de-confidentialitate.html, section 7, says 6 months).
+// How long a choice holds before the banner asks again (docs/politica-de-confidentialitate.html, section 7, says 6 months).
 export const CONSENT_MAX_AGE_DAYS = 182;
 export const CONSENT_CATEGORIES = ['necessary', 'preferences', 'analytics', 'marketing'];
 
